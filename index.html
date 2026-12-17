@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac &amp; Windows</title>
-  <meta name="description" content="Free, 100% local PDF and OFD desktop suite for Mac and Windows in 12 interface languages with Arabic RTL. Edit, e-sign with easy signature import, convert Office files, translate while keeping layout, run offline OCR, grade with red-pen tools, and open OFD documents." />
+  <meta name="description" content="Free, 100% local PDF and OFD desktop suite for Mac and Windows in 12 languages. Edit, e-sign with easy signature import, convert Office files, translate while keeping layout, run offline OCR, grade with red-pen tools, and open OFD documents." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PDF-OFD Pro" />
   <meta property="og:url" content="https://mjqsk.github.io/pdf-ofd-pro-site/" />
   <meta property="og:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac &amp; Windows" />
-  <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, convert Office files, translate while keeping layout, run offline OCR, grade, and open OFD documents in 12 languages + Arabic RTL." />
-  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=151c" />
+  <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, convert Office files, translate while keeping layout, run offline OCR, grade, and open OFD documents in 12 languages." />
+  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=151d" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="PDF-OFD Pro v1.5.1 global PDF and OFD desktop suite preview card" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac &amp; Windows" />
-  <meta name="twitter:description" content="100% local, zero subscription, zero ads. Complete PDF &amp; OFD suite in 12 languages + Arabic RTL for Mac and Windows." />
-  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=151c" />
+  <meta name="twitter:description" content="100% local, zero subscription, zero ads. Complete PDF &amp; OFD suite in 12 languages for Mac and Windows." />
+  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=151d" />
   <meta name="theme-color" content="#322096" />
   <link rel="canonical" href="https://mjqsk.github.io/pdf-ofd-pro-site/" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -43,7 +43,23 @@
         <a href="support.html" data-i18n="nav_support">Support</a>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="lang-btn" id="btnLangToggle" aria-label="Switch language">中文</button>
+        <div class="lang-picker" id="langPicker">
+          <button type="button" class="lang-btn" id="btnLangMenu" aria-haspopup="listbox" aria-expanded="false" aria-controls="langDropdown" aria-label="Select language">🌐 EN ▾</button>
+          <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Languages">
+            <button type="button" class="lang-option active" role="option" aria-selected="true" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-Hans"><span>简体中文</span><span class="lang-code">简</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-Hant"><span>繁體中文</span><span class="lang-code">繁</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><span>Español</span><span class="lang-code">ES</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="de"><span>Deutsch</span><span class="lang-code">DE</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ru"><span>Русский</span><span class="lang-code">RU</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ar"><span dir="rtl">العربية</span><span class="lang-code">AR</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="vi"><span>Tiếng Việt</span><span class="lang-code">VI</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="th"><span>ไทย</span><span class="lang-code">TH</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="hi"><span>हिन्दी</span><span class="lang-code">HI</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="tl"><span>Tagalog</span><span class="lang-code">TL</span></button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="km"><span>ខ្មែរ</span><span class="lang-code">KM</span></button>
+          </div>
+        </div>
         <a class="btn btn-primary btn-sm" href="#downloads" data-i18n="nav_get">Download Free</a>
       </div>
     </div>
@@ -73,7 +89,7 @@
             <span class="pill green" data-i18n="badge_notarized">Apple Notarized</span>
             <span class="pill" data-i18n="badge_private">Zero Cloud Uploads</span>
             <span class="pill" data-i18n="badge_ads">No Ads or Sign-In</span>
-            <span class="pill" data-i18n="badge_langs">12 UI Languages + RTL</span>
+            <span class="pill" data-i18n="badge_langs">12 Languages</span>
           </div>
         </div>
 
@@ -129,7 +145,7 @@
       </div>
       <div class="stat">
         <div class="stat-val">12</div>
-        <div class="stat-lbl" data-i18n="stat_langs">Interface languages with full Arabic RTL</div>
+        <div class="stat-lbl" data-i18n="stat_langs">Languages built in</div>
       </div>
       <div class="stat">
         <div class="stat-val green">$0</div>
@@ -226,7 +242,7 @@
         <div class="feat-card">
           <div class="feat-icon" aria-hidden="true">🌐</div>
           <h3 data-i18n="f3_t">Layout-Preserving Translation &amp; 12 Languages</h3>
-          <p data-i18n="f3_d">Translate full PDFs in-place or generate side-by-side bilingual PDFs and Word documents while preserving fonts, tables, cards, and colors. Switch the app interface live across 12 languages with full Arabic RTL support.</p>
+          <p data-i18n="f3_d">Translate full PDFs in-place or generate side-by-side bilingual PDFs and Word documents while preserving fonts, tables, cards, and colors. Switch the app interface live across 12 languages.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon" aria-hidden="true">📄</div>
@@ -257,23 +273,23 @@
         <div class="lang-head">
           <div>
             <h2 data-i18n="lang_h">Built for Global Teams &amp; Multilingual Workflows</h2>
-            <p data-i18n="lang_sub">Switch the entire workspace live across 12 native interface languages (including full right-to-left Arabic), translate full PDFs while preserving layout, and run offline OCR or word-highlighted Read Aloud in 14 languages.</p>
+            <p data-i18n="lang_sub">Switch the entire workspace live across 12 native languages, translate full PDFs while preserving layout, and run offline OCR or word-highlighted Read Aloud in 14 languages.</p>
           </div>
-          <span class="pill green" data-i18n="lang_badge">12 UI Languages · Full RTL</span>
+          <span class="pill green" data-i18n="lang_badge">12 Languages Built In</span>
         </div>
         <div class="lang-pills" aria-label="Supported interface languages">
-          <span class="lang-pill">English</span>
-          <span class="lang-pill">简体中文</span>
-          <span class="lang-pill">繁體中文</span>
-          <span class="lang-pill">Español</span>
-          <span class="lang-pill">Deutsch</span>
-          <span class="lang-pill">Русский</span>
-          <span class="lang-pill" dir="rtl">العربية (RTL)</span>
-          <span class="lang-pill">Tiếng Việt</span>
-          <span class="lang-pill">ไทย</span>
-          <span class="lang-pill">हिन्दी</span>
-          <span class="lang-pill">Tagalog</span>
-          <span class="lang-pill">ខ្មែរ</span>
+          <button type="button" class="lang-pill active" data-set-lang="en">English</button>
+          <button type="button" class="lang-pill" data-set-lang="zh-Hans">简体中文</button>
+          <button type="button" class="lang-pill" data-set-lang="zh-Hant">繁體中文</button>
+          <button type="button" class="lang-pill" data-set-lang="es">Español</button>
+          <button type="button" class="lang-pill" data-set-lang="de">Deutsch</button>
+          <button type="button" class="lang-pill" data-set-lang="ru">Русский</button>
+          <button type="button" class="lang-pill" data-set-lang="ar" dir="rtl">العربية</button>
+          <button type="button" class="lang-pill" data-set-lang="vi">Tiếng Việt</button>
+          <button type="button" class="lang-pill" data-set-lang="th">ไทย</button>
+          <button type="button" class="lang-pill" data-set-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-pill" data-set-lang="tl">Tagalog</button>
+          <button type="button" class="lang-pill" data-set-lang="km">ខ្មែរ</button>
         </div>
         <div class="lang-meta-row">
           <div class="lang-meta-item"><strong data-i18n="lm_1_t">Layout-Preserving Translation</strong><span data-i18n="lm_1_s">In-place PDF, side-by-side bilingual spreads, and Word (.docx) export. Supports online engines or 100% offline local AI (Ollama / LM Studio).</span></div>
@@ -324,7 +340,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="q5">Which languages are supported for the interface and translation?</summary>
-          <p data-i18n="a5">The desktop interface switches live across 12 languages: English, Simplified Chinese, Traditional Chinese, Spanish, German, Russian, Arabic (full RTL layout), Vietnamese, Thai, Hindi, Tagalog, and Khmer. Document translation supports 21+ languages in-place or side-by-side while preserving original fonts, tables, and colors.</p>
+          <p data-i18n="a5">The desktop interface switches live across 12 languages: English, Simplified Chinese, Traditional Chinese, Spanish, German, Russian, Arabic, Vietnamese, Thai, Hindi, Tagalog, and Khmer. Document translation supports 21+ languages in-place or side-by-side while preserving original fonts, tables, and colors.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="q4">What is OFD, and how does the Fapiao Ledger work?</summary>
