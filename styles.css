@@ -54,9 +54,10 @@ a:hover { text-decoration: underline; }
   outline-offset: 2px;
 }
 .skip-link {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
+  inset-inline-start: 12px;
   top: 8px;
+  transform: translateY(-200%);
   z-index: 100;
   padding: 8px 14px;
   border-radius: 8px;
@@ -64,9 +65,10 @@ a:hover { text-decoration: underline; }
   color: #ffffff;
   font-weight: 700;
   font-size: 13px;
+  transition: transform 0.14s ease;
 }
 .skip-link:focus {
-  left: 12px;
+  transform: translateY(0);
 }
 
 .wrap {
