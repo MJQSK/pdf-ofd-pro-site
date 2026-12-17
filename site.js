@@ -14,7 +14,7 @@
       hero_eyebrow: '100% 本地运行 · 免费桌面套件',
       hero_h1_top: '全能 PDF 与 OFD 桌面套件',
       hero_h1_accent: '告别昂贵订阅费',
-      hero_sub: '集文字与图片编辑、轻松导入电子签名、Office 互转、保留排版翻译、离线 OCR、红笔批改及原生 OFD 与电子发票处理于一体。内置 12 种界面语言与阿拉伯语 RTL，全部在 Mac 与 Windows 本地运行。',
+      hero_sub: '专业 PDF 工作站应有的一切功能，全部在您的本地电脑私密运行。编辑与导入签名、Office 双向互转、离线 OCR、保留原排版翻译、红笔批改及 OFD 电子发票整理，一款极速应用全搞定，支持 Mac、Windows 与 12 种语言。',
       hero_cta_primary: '下载 Mac 版 (Apple M 系列) ↓',
       hero_cta_all: '全部版本 (Intel Mac 与 Windows)',
       badge_notarized: 'Apple 官方公证',
