@@ -622,6 +622,70 @@ a:hover { text-decoration: underline; }
   line-height: 1.6;
 }
 
+/* Global Languages Showcase */
+.lang-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px 28px;
+}
+.lang-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.lang-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.lang-head p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  max-width: 720px;
+}
+.lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.lang-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(139, 124, 255, 0.14);
+  border: 1px solid rgba(139, 124, 255, 0.36);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lang-meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.lang-meta-item strong {
+  display: block;
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+.lang-meta-item span {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
 /* Story / Why Box */
 .story-card {
   background: linear-gradient(135deg, rgba(50, 32, 150, 0.24), rgba(14, 20, 34, 0.92));
@@ -724,7 +788,7 @@ a:hover { text-decoration: underline; }
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid, .story-card { grid-template-columns: 1fr; }
-  .dl-grid, .feat-grid { grid-template-columns: 1fr; }
+  .dl-grid, .feat-grid, .lang-meta-row { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
 }
@@ -757,6 +821,7 @@ a:hover { text-decoration: underline; }
   .p-foot { flex-wrap: wrap; gap: 6px 10px; }
   .win-strip { grid-template-columns: repeat(2, 1fr); }
   .p-bilingual { grid-template-columns: 1fr; }
+  .lang-card, .story-card { padding: 20px 18px; }
   .hero { padding-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {

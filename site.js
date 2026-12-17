@@ -5,29 +5,30 @@
   var STRINGS = {
     zh: {
       nav_features: '核心功能',
+      nav_languages: '多语言支持',
       nav_downloads: '版本下载',
       nav_why: '开发初衷',
       nav_faq: '常见问题',
       nav_support: '帮助支持',
       nav_get: '免费下载',
       hero_eyebrow: '100% 本地运行 · 免费桌面套件',
-      hero_h1_top: '全能 PDF 与 OFD 工具',
+      hero_h1_top: '全能 PDF 与 OFD 桌面套件',
       hero_h1_accent: '告别昂贵订阅费',
-      hero_sub: '集 PDF 编辑、轻松导入电子签名、Office 互转、保留排版翻译、红笔批改、离线 OCR 与中国 OFD 发票台账于一体。全部在您自己的电脑上本地运行，无广告、无需登录。',
+      hero_sub: '集文字与图片编辑、轻松导入电子签名、Office 互转、保留排版翻译、离线 OCR、红笔批改及原生 OFD 与电子发票处理于一体。内置 12 种界面语言与阿拉伯语 RTL，全部在 Mac 与 Windows 本地运行。',
       hero_cta_primary: '下载 Mac 版 (Apple M 系列) ↓',
       hero_cta_all: '全部版本 (Intel Mac 与 Windows)',
       badge_notarized: 'Apple 官方公证',
       badge_private: '文件绝不上传云端',
       badge_ads: '无广告 · 免注册登录',
       badge_langs: '12 种界面语言 + RTL',
-      tab_fapiao: '发票台账',
+      tab_fapiao: 'OFD 与发票',
       tab_translate: '排版翻译',
       tab_sign: '编辑与签名',
       tab_grade: '红笔批改',
-      chip_fapiao_t: '发票台账',
-      chip_fapiao_s: 'Excel · Word · PDF',
+      chip_fapiao_t: 'OFD 与发票',
+      chip_fapiao_s: '台账 · Excel · Word',
       chip_tr_t: '保留排版翻译',
-      chip_tr_s: '原位与双语对照',
+      chip_tr_s: '12 种语言与双语对照',
       chip_sign_t: '编辑与签名',
       chip_sign_s: '轻松导入个人签名',
       chip_grade_t: '红笔批改',
@@ -55,19 +56,28 @@
       feat_sub: '基于自研 PDF-OFD Engine Pro 纯净本地引擎打造，兼顾速度、准确度与隐私安全。',
       f1_t: 'PDF 编辑、填表与轻松电子签名',
       f1_d: '支持文字与图片编辑、合并、拆分、旋转、裁剪、压缩及永久涂黑脱敏。支持手写、输入或一键导入个人签名图片，完整支持表单填写、PKCS#7 数字证书签章及一键设为默认 PDF / OFD 应用。',
-      f2_t: '中国 OFD 与侧边发票台账',
-      f2_d: '原生打开 .ofd 与数电 PDF 发票，精准提取价税合计、不含税金额、税额、购销方名称、税号及航班行程；可逐张保存到侧边发票台账，一键导出 Excel、Word、PDF 或双拼/四拼 A4 打印单。',
-      f3_t: '保留原排版的文档翻译',
-      f3_d: '支持整份 PDF 原位替换翻译，或生成左右双语对照 PDF 与 Word 文档，完整保留原有字体、表格、卡片与配色。支持 12 种界面语言与阿拉伯语 RTL 排版。',
-      f4_t: '红笔批改与 IB 题目分值评分',
-      f4_d: '专为教学打造的红笔批注、IB 1–10 题目分值面板（支持 1/2 分数、纯数字、+ 加分与 − 扣分）、自动总分与百分比统计、一键盖总分章、IB 指令词库及 9 大学科符号库。',
-      f5_t: '本地离线 OCR 与语音朗读',
+      f2_t: '原生 OFD 与电子发票台账',
+      f2_d: '无需插件即可原生打开官方 .ofd 文档与数电 PDF 发票，精准提取价税合计、不含税金额、税额、购销方名称、税号及航班行程；可逐张保存到侧边发票台账，一键导出 Excel、Word、PDF 或双拼/四拼 A4 打印单。',
+      f3_t: '保留原排版翻译与 12 种语言',
+      f3_d: '支持整份 PDF 原位替换翻译，或生成左右双语对照 PDF 与 Word 文档，完整保留原有字体、表格、卡片与配色。支持 12 种原生界面语言即时切换，含完整阿拉伯语 RTL 排版。',
+      f4_t: '红笔批改与教学评分工作室',
+      f4_d: '专为教学打造的红笔批注、IB 与通用 1–10 题目分值面板（支持 1/2 分数、纯数字、+ 加分与 − 扣分）、自动总分与百分比统计、一键盖总分章、指令词库及 9 大学科符号库。',
+      f5_t: '本地离线 OCR 与 14 语种朗读',
       f5_d: 'Mac 采用 Apple Vision，Windows 采用 RapidOCR，无需联网即可将扫描件转换为可搜索文本，并支持 14 种语言的逐词高亮朗读。',
       f6_t: 'Office 双向格式转换',
       f6_d: '支持将 Word (.docx)、Excel (.xlsx)、PowerPoint (.pptx)、Markdown、HTML、SVG 及图片转为高清 PDF，也可将 PDF 导出为可编辑的 Word、Excel、PPT 或图片。',
+      lang_h: '面向全球团队与多语言办公打造',
+      lang_sub: '整个界面支持 12 种原生语言即时切换（含完整阿拉伯语 RTL 镜像排版），整份 PDF 保留版式翻译，并内置离线 OCR 与 14 语种逐词高亮朗读。',
+      lang_badge: '12 种界面语言 · 完整 RTL',
+      lm_1_t: '保留排版文档翻译',
+      lm_1_s: '支持原位替换 PDF、左右双语对照与 Word (.docx) 导出，可选在线翻译或 Ollama / LM Studio 100% 本地离线 AI。',
+      lm_2_t: '14 语种自然语音朗读',
+      lm_2_s: '调用系统本地语音引擎，支持在 PDF 页面上实时逐句与逐词高亮跟读。',
+      lm_3_t: '多语言本地离线 OCR',
+      lm_3_s: 'Mac 原生调用 Apple Vision，Windows 内置 RapidOCR 模型，无需上传任何扫描件到云端。',
       why_h: '为什么开发 PDF-OFD Pro',
-      why_p1: '最初开发这款工具，是因为我想取消昂贵却始终无法满足全部需求的 PDF 订阅软件，尤其是处理中国 OFD 发票、保留排版的双语翻译以及高效教学批改。',
-      why_p2: '而网上大多数所谓的“免费”PDF 网站和软件充斥着广告、弹窗与 Bug，将私人文件上传到陌生服务器也让人不放心。PDF-OFD Pro 让所有操作都在您的本地电脑上完成，免费分享给大家。',
+      why_p1: '最初开发这款工具，是因为我想取消昂贵却始终无法满足全部需求的 PDF 订阅软件：干净地编辑和签名文档、不破坏原排版的多语言翻译、高效的教学批改以及原生处理 OFD 电子发票。',
+      why_p2: '而网上大多数所谓的「免费」PDF 网站和软件充斥着广告、弹窗与 Bug，将私人文件上传到陌生服务器也让人不放心。PDF-OFD Pro 让所有操作都在您的本地电脑上完成，免费分享给全球用户。',
       chk_1: '所有文件 100% 保留在您的本地电脑',
       chk_2: '零订阅费、零广告、无需注册账号',
       chk_3: '已通过 Apple 开发者签名与官方公证',
@@ -75,12 +85,14 @@
       faq_heading: '常见问题',
       q1: 'Mac 应该下载 Apple 芯片版还是 Intel 版？',
       a1: '点击 Mac 屏幕左上角苹果图标 →「关于本机」。如果「芯片」显示 Apple M1 / M2 / M3 / M4 / M5 或更新型号（2020 年底及之后的大多数新款 Mac），请下载 Apple 芯片版 .dmg；如果「处理器」显示 Intel，请下载 Intel 版 .dmg。',
-      q2: '软件会把我的 PDF 或发票上传到云端吗？',
+      q2: '软件会把我的 PDF 或文档上传到云端吗？',
       a2: '不会。打开、编辑、签名、脱敏、OCR、OFD 转换及发票台账均 100% 在本地运行。仅在您主动点击时才会联网：在线文档翻译（同样支持通过 Ollama / LM Studio 完全离线运行）和手动「检查更新」。',
       q3: '为什么 Windows 首次打开会提示 SmartScreen？',
       a3: 'Mac 安装包已通过 Apple 公证，而免费的 Windows 绿色便携版暂未购买商业代码签名。请先全部解压缩后，在首次启动提示窗口点击「更多信息」→「仍要运行」即可正常使用。',
-      q4: '侧边发票台账如何汇总多张发票？',
-      a4: '打开任意 PDF 或 OFD 发票，点击「提取发票信息」后再点击「保存到台账」。逐张浏览保存后，侧边台账会自动查重并统计不含税合计、税额与总金额，支持添加备注、搜索排序，并一键导出 Excel、Word 或 PDF 报销单。',
+      q5: '软件界面和文档翻译支持哪些语言？',
+      a5: '桌面界面支持 12 种语言即时切换：英语、简体中文、繁体中文、西班牙语、德语、俄语、阿拉伯语（完整 RTL 排版）、越南语、泰语、印地语、他加禄语和高棉语。文档翻译支持 21+ 种语言原位或双语对照输出，完整保留原有排版。',
+      q4: '什么是 OFD？侧边发票台账如何汇总多张发票？',
+      a4: 'OFD（开放版式文档）是中国官方电子公文与发票标准。PDF-OFD Pro 可在 Mac 与 Windows 上原生打开 .ofd 发票，提取金额、税额、购销方与行程，并逐张保存到本地台账，一键导出 Excel、Word 或 PDF 报销单。',
       footer_copy: '© 2026 PDF-OFD Pro · 免费独立桌面工具。',
       foot_support: '关于与帮助',
       foot_privacy: '隐私政策',
@@ -149,7 +161,7 @@
   };
 
   var enOriginals = {};
-  var activePreview = 'fapiao';
+  var activePreview = 'sign';
   var EN_TITLE = document.title;
 
   function captureOriginals() {
@@ -183,7 +195,7 @@
     lang = nextLang;
     document.documentElement.lang = (lang === 'zh') ? 'zh-Hans' : 'en';
     document.title = (lang === 'zh')
-      ? 'PDF-OFD Pro | 免费本地 PDF、OFD 与发票桌面套件'
+      ? 'PDF-OFD Pro | 免费本地 PDF 与 OFD 桌面套件 (Mac 与 Windows)'
       : EN_TITLE;
     var btn = document.getElementById('btnLangToggle');
     if (btn) {
@@ -312,7 +324,7 @@
       });
     });
 
-    renderPreview('fapiao');
+    renderPreview('sign');
     highlightVisitorOS();
 
     try {

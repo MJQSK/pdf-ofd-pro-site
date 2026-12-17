@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF-OFD Pro | Free Local PDF, OFD &amp; Fapiao Desktop Suite</title>
-  <meta name="description" content="Free, local desktop PDF and Chinese OFD suite for Mac and Windows. Edit, e-sign with easy signature import, translate preserving layout, grade with red-pen tools, run offline OCR, and manage Chinese Fapiaos in a built-in ledger." />
+  <title>PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac &amp; Windows</title>
+  <meta name="description" content="Free, 100% local PDF and OFD desktop suite for Mac and Windows in 12 interface languages with Arabic RTL. Edit, e-sign with easy signature import, convert Office files, translate while keeping layout, run offline OCR, grade with red-pen tools, and open OFD documents." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PDF-OFD Pro" />
   <meta property="og:url" content="https://mjqsk.github.io/pdf-ofd-pro-site/" />
-  <meta property="og:title" content="PDF-OFD Pro | Free Local PDF, OFD &amp; Fapiao Desktop Suite" />
-  <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, OCR, translate, grade with IB 1-10 scores, and track Chinese OFD fapiaos on Mac and Windows." />
+  <meta property="og:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac &amp; Windows" />
+  <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, convert Office files, translate while keeping layout, run offline OCR, grade, and open OFD documents in 12 languages + Arabic RTL." />
   <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="PDF-OFD Pro v1.5.1 desktop workstation preview card" />
+  <meta property="og:image:alt" content="PDF-OFD Pro v1.5.1 global PDF and OFD desktop suite preview card" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PDF-OFD Pro | Free Local PDF, OFD &amp; Fapiao Desktop Suite" />
-  <meta name="twitter:description" content="100% local, zero subscription, zero ads. Free PDF &amp; Chinese OFD suite for Mac and Windows." />
+  <meta name="twitter:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac &amp; Windows" />
+  <meta name="twitter:description" content="100% local, zero subscription, zero ads. Complete PDF &amp; OFD suite in 12 languages + Arabic RTL for Mac and Windows." />
   <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png" />
   <meta name="theme-color" content="#322096" />
   <link rel="canonical" href="https://mjqsk.github.io/pdf-ofd-pro-site/" />
@@ -36,6 +36,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#languages" data-i18n="nav_languages">Languages</a>
         <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
         <a href="#why" data-i18n="nav_why">Why Local</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
@@ -58,11 +59,11 @@
             <span data-i18n="hero_eyebrow">100% Local &amp; Free Desktop Suite</span>
           </div>
           <h1>
-            <span data-i18n="hero_h1_top">Complete PDF &amp; OFD</span>
+            <span data-i18n="hero_h1_top">Complete PDF &amp; OFD Suite</span>
             <span class="accent" data-i18n="hero_h1_accent">Without the Subscription</span>
           </h1>
           <p class="hero-sub" data-i18n="hero_sub">
-            Edit, e-sign with easy signature import, convert Office files, translate while keeping your layout, grade with red-pen tools, run offline OCR, and organize Chinese OFD fapiaos in a built-in ledger. Everything runs locally on your own computer.
+            Edit text and images, e-sign with easy signature import, convert Office files, translate documents while keeping your layout, run offline OCR, grade with red-pen tools, and natively open OFD documents and e-invoices. Built in 12 interface languages with Arabic RTL, running 100% locally on Mac and Windows.
           </p>
           <div class="hero-ctas">
             <a class="btn btn-primary" id="heroPrimaryBtn" href="#downloads" data-i18n="hero_cta_primary">Download for Mac (M-Series) ↓</a>
@@ -85,30 +86,30 @@
               <span class="dot g"></span>
             </div>
             <div class="win-tabs" role="tablist" aria-label="Feature previews">
-              <button type="button" class="win-tab active" id="tab-fapiao" data-preview="fapiao" role="tab" aria-selected="true" aria-controls="previewPaper" tabindex="0" data-i18n="tab_fapiao">Fapiao Ledger</button>
+              <button type="button" class="win-tab active" id="tab-sign" data-preview="sign" role="tab" aria-selected="true" aria-controls="previewPaper" tabindex="0" data-i18n="tab_sign">Edit &amp; Sign</button>
               <button type="button" class="win-tab" id="tab-translate" data-preview="translate" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_translate">Translation</button>
-              <button type="button" class="win-tab" id="tab-sign" data-preview="sign" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_sign">Edit &amp; Sign</button>
               <button type="button" class="win-tab" id="tab-grade" data-preview="grade" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_grade">Red-Pen</button>
+              <button type="button" class="win-tab" id="tab-fapiao" data-preview="fapiao" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_fapiao">OFD &amp; Fapiao</button>
             </div>
           </div>
           <div class="win-body">
-            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-fapiao" tabindex="0"></div>
+            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-sign" tabindex="0"></div>
             <div class="win-strip">
-              <button type="button" class="win-chip active" data-preview="fapiao" aria-pressed="true">
-                <strong data-i18n="chip_fapiao_t">Fapiao Ledger</strong>
-                <span data-i18n="chip_fapiao_s">Excel · Word · PDF</span>
+              <button type="button" class="win-chip active" data-preview="sign" aria-pressed="true">
+                <strong data-i18n="chip_sign_t">Edit &amp; Sign</strong>
+                <span data-i18n="chip_sign_s">Easy Signature Import</span>
               </button>
               <button type="button" class="win-chip" data-preview="translate" aria-pressed="false">
                 <strong data-i18n="chip_tr_t">Translate</strong>
-                <span data-i18n="chip_tr_s">In-Place &amp; Bilingual</span>
-              </button>
-              <button type="button" class="win-chip" data-preview="sign" aria-pressed="false">
-                <strong data-i18n="chip_sign_t">Edit &amp; Sign</strong>
-                <span data-i18n="chip_sign_s">Easy Signature Import</span>
+                <span data-i18n="chip_tr_s">12 UI Langs &amp; Bilingual</span>
               </button>
               <button type="button" class="win-chip" data-preview="grade" aria-pressed="false">
                 <strong data-i18n="chip_grade_t">Red-Pen</strong>
                 <span data-i18n="chip_grade_s">IB Scores &amp; 9 Banks</span>
+              </button>
+              <button type="button" class="win-chip" data-preview="fapiao" aria-pressed="false">
+                <strong data-i18n="chip_fapiao_t">OFD &amp; Fapiao</strong>
+                <span data-i18n="chip_fapiao_s">Ledger · Excel · Word</span>
               </button>
             </div>
           </div>
@@ -223,29 +224,61 @@
           <p data-i18n="f1_d">Edit text and images, merge, split, rotate, crop, compress, and redact permanently. Draw, type, or import your signature image easily, fill interactive forms, sign with PKCS#7 certificates, and set as your default PDF / OFD app in one click.</p>
         </div>
         <div class="feat-card">
-          <div class="feat-icon" aria-hidden="true">🧾</div>
-          <h3 data-i18n="f2_t">Chinese OFD &amp; Side Fapiao Ledger</h3>
-          <p data-i18n="f2_d">Open official .ofd and PDF e-Fapiaos natively, extract totals, subtotals, tax, buyer/seller, tax IDs, and flight itineraries, save multiple invoices to the persistent side ledger, and export to Excel, Word, PDF, or 2-up/4-up A4 sheets.</p>
-        </div>
-        <div class="feat-card">
           <div class="feat-icon" aria-hidden="true">🌐</div>
-          <h3 data-i18n="f3_t">Layout-Preserving Translation</h3>
-          <p data-i18n="f3_d">Translate full PDFs in-place or generate side-by-side bilingual PDFs and Word documents while preserving fonts, tables, cards, and colors. Includes 12 interface languages with full Arabic RTL support.</p>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon" aria-hidden="true">🖍️</div>
-          <h3 data-i18n="f4_t">Red-Pen Grading &amp; IB Question Scores</h3>
-          <p data-i18n="f4_d">Mark student work with red-pen annotations, IB 1-10 question score stamps (1/2 fractions, plain scores, + bonus, or - deductions), auto-tallying totals with Stamp Total, IB command terms, and 9 subject symbol banks.</p>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon" aria-hidden="true">🔍</div>
-          <h3 data-i18n="f5_t">Offline OCR &amp; Read Aloud</h3>
-          <p data-i18n="f5_d">Turn scanned PDFs and photos into searchable text completely offline using Apple Vision on macOS and RapidOCR on Windows. Listen to documents with word-highlighted read-aloud across 14 languages.</p>
+          <h3 data-i18n="f3_t">Layout-Preserving Translation &amp; 12 Languages</h3>
+          <p data-i18n="f3_d">Translate full PDFs in-place or generate side-by-side bilingual PDFs and Word documents while preserving fonts, tables, cards, and colors. Switch the app interface live across 12 languages with full Arabic RTL support.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon" aria-hidden="true">📄</div>
           <h3 data-i18n="f6_t">Two-Way Office Conversion</h3>
           <p data-i18n="f6_d">Convert Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Markdown, HTML, SVG, and images into clean PDFs, or export PDFs back into editable Word, Excel, PowerPoint, text, and PNGs.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🔍</div>
+          <h3 data-i18n="f5_t">Offline OCR &amp; 14-Language Read Aloud</h3>
+          <p data-i18n="f5_d">Turn scanned PDFs and photos into searchable text completely offline using Apple Vision on macOS and RapidOCR on Windows. Listen to documents with word-highlighted read-aloud across 14 languages.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🖍️</div>
+          <h3 data-i18n="f4_t">Red-Pen Grading &amp; Educator Studio</h3>
+          <p data-i18n="f4_d">Mark student work with red-pen annotations, IB and general 1-10 question score stamps (1/2 fractions, plain scores, + bonus, or - deductions), auto-tallying totals with Stamp Total, command terms, and 9 subject symbol banks.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🧾</div>
+          <h3 data-i18n="f2_t">Native OFD &amp; E-Invoice Ledger</h3>
+          <p data-i18n="f2_d">Open official .ofd documents and Chinese PDF e-Fapiaos natively without plugins, extract totals, subtotals, tax, buyer/seller, tax IDs, and flight itineraries into a persistent side ledger, and export to Excel, Word, PDF, or 2-up/4-up A4 sheets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Languages Showcase -->
+    <section class="section" id="languages">
+      <div class="lang-card">
+        <div class="lang-head">
+          <div>
+            <h2 data-i18n="lang_h">Built for Global Teams &amp; Multilingual Workflows</h2>
+            <p data-i18n="lang_sub">Switch the entire workspace live across 12 native interface languages (including full right-to-left Arabic), translate full PDFs while preserving layout, and run offline OCR or word-highlighted Read Aloud in 14 languages.</p>
+          </div>
+          <span class="pill green" data-i18n="lang_badge">12 UI Languages · Full RTL</span>
+        </div>
+        <div class="lang-pills" aria-label="Supported interface languages">
+          <span class="lang-pill">English</span>
+          <span class="lang-pill">简体中文</span>
+          <span class="lang-pill">繁體中文</span>
+          <span class="lang-pill">Español</span>
+          <span class="lang-pill">Deutsch</span>
+          <span class="lang-pill">Русский</span>
+          <span class="lang-pill" dir="rtl">العربية (RTL)</span>
+          <span class="lang-pill">Tiếng Việt</span>
+          <span class="lang-pill">ไทย</span>
+          <span class="lang-pill">हिन्दी</span>
+          <span class="lang-pill">Tagalog</span>
+          <span class="lang-pill">ខ្មែរ</span>
+        </div>
+        <div class="lang-meta-row">
+          <div class="lang-meta-item"><strong data-i18n="lm_1_t">Layout-Preserving Translation</strong><span data-i18n="lm_1_s">In-place PDF, side-by-side bilingual spreads, and Word (.docx) export. Supports online engines or 100% offline local AI (Ollama / LM Studio).</span></div>
+          <div class="lang-meta-item"><strong data-i18n="lm_2_t">14-Language Read Aloud</strong><span data-i18n="lm_2_s">Natural local voices with real-time sentence and word highlighting directly on the PDF page.</span></div>
+          <div class="lang-meta-item"><strong data-i18n="lm_3_t">Multilingual Offline OCR</strong><span data-i18n="lm_3_s">Native Apple Vision OCR on macOS and bundled RapidOCR ONNX models on Windows, zero cloud uploads.</span></div>
         </div>
       </div>
     </section>
@@ -256,10 +289,10 @@
         <div>
           <h2 data-i18n="why_h">Why I Built PDF-OFD Pro</h2>
           <p data-i18n="why_p1">
-            I started building PDF-OFD Pro because I wanted to cancel an expensive PDF software subscription that still did not cover everything I needed for daily work, including Chinese OFD invoices, accurate layout translation, and quick classroom grading.
+            I started building PDF-OFD Pro because I wanted to cancel an expensive PDF software subscription that still did not cover everything I needed for daily work: editing and signing documents cleanly, translating multilingual files without breaking the layout, grading student work, and opening OFD e-invoices.
           </p>
           <p data-i18n="why_p2">
-            At the same time, most "free" PDF websites and tools online are filled with bugs, pop-up ads, and paywalls, and require uploading private documents to unknown servers. PDF-OFD Pro keeps everything on your own computer, free to use.
+            At the same time, most "free" PDF websites and tools online are filled with bugs, pop-up ads, and paywalls, and require uploading private documents to unknown servers. PDF-OFD Pro keeps everything on your own computer, free to use for anyone.
           </p>
         </div>
         <div class="story-checks">
@@ -282,16 +315,20 @@
           <p data-i18n="a1">Click the Apple icon at the top-left of your Mac and choose About This Mac. If Chip says Apple M1, M2, M3, M4, M5, or newer (most Macs bought from late 2020 onward), download the Apple Silicon .dmg. If Processor says Intel, download the Intel .dmg.</p>
         </details>
         <details class="faq-item">
-          <summary data-i18n="q2">Does PDF-OFD Pro upload my PDFs or invoices to the cloud?</summary>
-          <p data-i18n="a2">No. Opening, editing, signing, redacting, OCR, OFD conversion, and the Fapiao Ledger all run 100% locally on your computer. Optional network features are strictly user-initiated: online document translation (which also supports offline local AI via Ollama / LM Studio) and manual Check for Updates.</p>
+          <summary data-i18n="q2">Does PDF-OFD Pro upload my PDFs or documents to the cloud?</summary>
+          <p data-i18n="a2">No. Opening, editing, signing, redacting, OCR, OFD conversion, and the invoice ledger all run 100% locally on your computer. Optional network features are strictly user-initiated: online document translation (which also supports offline local AI via Ollama / LM Studio) and manual Check for Updates.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="q3">Why does Windows SmartScreen show a warning on first launch?</summary>
           <p data-i18n="a3">The Mac installers are Apple-notarized, while the free Windows portable ZIP is unsigned. After extracting all files from the ZIP, click More info and then Run anyway on first launch to start the app normally.</p>
         </details>
         <details class="faq-item">
-          <summary data-i18n="q4">How does the Fapiao Ledger work across multiple invoices?</summary>
-          <p data-i18n="a4">Open any Chinese PDF or OFD invoice, click Extract Fapiao Details, and click Save to Ledger. As you open more invoices, they accumulate in your local Saved Ledger with live subtotal, tax, and grand totals, duplicate detection, custom notes, and one-click export to Excel, Word, or PDF.</p>
+          <summary data-i18n="q5">Which languages are supported for the interface and translation?</summary>
+          <p data-i18n="a5">The desktop interface switches live across 12 languages: English, Simplified Chinese, Traditional Chinese, Spanish, German, Russian, Arabic (full RTL layout), Vietnamese, Thai, Hindi, Tagalog, and Khmer. Document translation supports 21+ languages in-place or side-by-side while preserving original fonts, tables, and colors.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q4">What is OFD, and how does the Fapiao Ledger work?</summary>
+          <p data-i18n="a4">OFD (Open Fixed-layout Document) is China's official e-document and tax invoice standard. PDF-OFD Pro opens .ofd files natively on Mac and Windows, extracts invoice totals, tax, buyer/seller details, and itineraries, and lets you save multiple invoices into a local ledger for one-click Excel, Word, or PDF export.</p>
         </details>
       </div>
     </section>
