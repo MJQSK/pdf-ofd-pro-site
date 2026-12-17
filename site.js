@@ -65,7 +65,7 @@
       f5_t: '本地离线 OCR 与 14 语种朗读',
       f5_d: 'Mac 采用 Apple Vision，Windows 采用 RapidOCR，无需联网即可将扫描件转换为可搜索文本，并支持 14 种语言的逐词高亮朗读。',
       f6_t: 'Office 双向格式转换',
-      f6_d: '支持将 Word (.docx)、Excel (.xlsx)、PowerPoint (.pptx)、Markdown、HTML、SVG 及图片转为高清 PDF，也可将 PDF 导出为可编辑的 Word、Excel、PPT 或图片。',
+      f6_d: '支持将 Word (.docx)、Excel (.xlsx)、PowerPoint (.pptx)、CSV、Markdown、HTML、纯文本及图片转为高清 PDF，也可将 PDF 导出为可编辑的 Word、Excel、PPT 或图片。',
       lang_h: '面向全球团队与多语言办公打造',
       lang_sub: '整个界面支持 12 种原生语言即时切换（含完整阿拉伯语 RTL 镜像排版），整份 PDF 保留版式翻译，并内置离线 OCR 与 14 语种逐词高亮朗读。',
       lang_badge: '12 种界面语言 · 完整 RTL',

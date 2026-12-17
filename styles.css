@@ -486,7 +486,7 @@ a:hover { text-decoration: underline; }
   max-width: 680px;
 }
 
-/* Downloads Grid (HyperStocks-inspired) */
+/* Downloads Grid */
 .dl-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
