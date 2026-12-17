@@ -82,7 +82,7 @@ window.__PDF_OFD_SITE_LANGS__['ar'] = {
     chk_1: 'تبقى ملفاتك 100% على جهازك الخاص',
     chk_2: 'بلا اشتراكات، بلا إعلانات، بلا حسابات',
     chk_3: 'موقّع بـ Apple Developer ID وموثّق',
-    chk_4: 'صفر تتبّع وبيانات استخدام',
+    chk_4: 'صفر تتبّع أو جمع لبيانات الاستخدام',
     faq_heading: 'الأسئلة الشائعة',
     q1: 'أي نسخة Mac أختار: Apple Silicon أم Intel؟',
     a1: 'افتح قائمة Apple أعلى الشاشة ثم اختر "حول هذا الـ Mac". إذا ظهر معالج Apple (M1 أو M2 أو M3 أو M4 أو M5 أو أحدث)، فاختر نسخة Apple Silicon .dmg. وإذا ظهر معالج Intel، فاختر نسخة Intel .dmg.',
@@ -114,7 +114,7 @@ window.__PDF_OFD_SITE_LANGS__['ar'] = {
     translate: {
       title: 'ترجمة ثنائية اللغة جنباً إلى جنب',
       sub: 'تحافظ على أحجام الخطوط والبطاقات والجداول والألوان',
-      badge: 'EN → العربية',
+      badge: 'من الإنجليزية إلى العربية',
       origLbl: 'الأصل',
       trLbl: 'المترجم',
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',

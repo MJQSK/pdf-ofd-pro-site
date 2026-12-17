@@ -74,7 +74,7 @@ window.__PDF_OFD_SITE_LANGS__['tl'] = {
     lm_1_s: 'In-place PDF, magkatabing bilingual spread, at Word (.docx) export. Sumusuporta sa online engines o 100% offline local AI (Ollama / LM Studio).',
     lm_2_t: '14-Wikang Read Aloud',
     lm_2_s: 'Natural na lokal na boses na may real-time na highlight ng pangungusap at salita sa mismong pahina ng PDF.',
-    lm_3_t: 'Multilingual Offline OCR',
+    lm_3_t: 'Offline OCR sa Maraming Wika',
     lm_3_s: 'Native Apple Vision OCR sa macOS at nakapaloob na RapidOCR ONNX models sa Windows, walang cloud upload.',
     why_h: 'Bakit Ko Ginawa ang PDF-OFD Pro',
     why_p1: 'Sinimulan kong buuin ang PDF-OFD Pro dahil pagod na akong magbayad para sa mamahaling PDF software subscription na hindi pa rin sumasaklaw sa lahat ng kailangan ko araw-araw: malinis na pag-edit at pagpirma ng dokumento, pagsasalin ng multilingual files nang hindi nasisira ang layout, pagmamarka ng gawa ng estudyante, pagbukas ng OFD files, at pag-aayos ng mga resibo at fapiao para sa reimbursement.',
@@ -119,7 +119,7 @@ window.__PDF_OFD_SITE_LANGS__['tl'] = {
       trLbl: 'Salin',
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',
       trText: 'Ang CloudBite Bakery ay isang mabilis lumagong panaderya na kilala sa malutong na French pastry at espesyal na latte.',
-      footLeft: 'In-Place PDF · Bilingual Spread · Word (.docx)',
+      footLeft: 'Direktang PDF · Magkatabing Salin · Word (.docx)',
       footRight: '12 Katutubong Wika'
     },
     grade: {
@@ -135,8 +135,8 @@ window.__PDF_OFD_SITE_LANGS__['tl'] = {
       footRight: '319 Malinaw na Vector Symbols'
     },
     fapiao: {
-      title: 'Fapiao Reimbursement Ledger (3)',
-      sub: 'Native OFD at PDF E-Invoices · Auto Duplicate Check',
+      title: 'Talaan ng Reimbursement ng Fapiao (3)',
+      sub: 'Katutubong OFD at PDF na Resibo · Awtomatikong Pagsuri ng Doble',
       badge: 'Kabuuan ¥3,560.15',
       rows: [
         ['✈️ Air China · CA101 / CA112 (OFD)', '¥2,958.00'],

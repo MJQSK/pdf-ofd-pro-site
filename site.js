@@ -76,8 +76,12 @@
       .replace(/"/g, '&quot;');
   }
 
+  function hasOwn(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
   function getPack(code) {
-    if (!code || code === 'en') return null;
+    if (!code || code === 'en' || !hasOwn(window.__PDF_OFD_SITE_LANGS__, code)) return null;
     return window.__PDF_OFD_SITE_LANGS__[code] || null;
   }
 
@@ -105,8 +109,8 @@
       return (
         '<div class="p-head"><div><div class="p-title">' + escHtml(d.title) + '</div><div class="p-sub">' + escHtml(d.sub) + '</div></div><span class="stamp-green">' + escHtml(d.badge) + '</span></div>' +
         '<div class="p-bilingual">' +
-          '<div class="p-col"><div class="p-col-lbl">' + escHtml(d.origLbl) + '</div>' + escHtml(d.origText) + '</div>' +
-          '<div class="p-col"><div class="p-col-lbl">' + escHtml(d.trLbl) + '</div>' + escHtml(d.trText) + '</div>' +
+          '<div class="p-col" dir="ltr"><div class="p-col-lbl" dir="auto">' + escHtml(d.origLbl) + '</div>' + escHtml(d.origText) + '</div>' +
+          '<div class="p-col" dir="auto"><div class="p-col-lbl">' + escHtml(d.trLbl) + '</div>' + escHtml(d.trText) + '</div>' +
         '</div>' +
         '<div class="p-foot"><span>' + escHtml(d.footLeft) + '</span><strong>' + escHtml(d.footRight) + '</strong></div>'
       );
@@ -138,6 +142,8 @@
   };
 
   var enOriginals = {};
+  var HTML_KEYS = { dl_install_note: true };
+  var pendingLoads = {};
   var activePreview = 'sign';
   var EN_TITLE = document.title;
   var langLoadSeq = 0;
@@ -145,7 +151,9 @@
   function captureOriginals() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
-      if (k && !(k in enOriginals)) enOriginals[k] = el.innerHTML;
+      if (k && !hasOwn(enOriginals, k)) {
+        enOriginals[k] = hasOwn(HTML_KEYS, k) ? el.innerHTML : el.textContent;
+      }
     });
   }
 
@@ -173,26 +181,39 @@
     var c = String(code).trim();
     if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
     if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
-    if (c in LANG_META) return c;
+    if (hasOwn(LANG_META, c)) return c;
     var base = c.toLowerCase().split(/[-_]/)[0];
     if (base === 'zh') return 'zh-Hans';
     if (base === 'fil') return 'tl';
-    if (base in LANG_META) return base;
+    if (hasOwn(LANG_META, base)) return base;
     return 'en';
   }
 
   function loadLangPack(code) {
-    if (code === 'en' || window.__PDF_OFD_SITE_LANGS__[code]) {
-      return Promise.resolve(window.__PDF_OFD_SITE_LANGS__[code] || null);
+    if (code === 'en') return Promise.resolve(null);
+    if (hasOwn(window.__PDF_OFD_SITE_LANGS__, code)) {
+      return Promise.resolve(window.__PDF_OFD_SITE_LANGS__[code]);
     }
-    return new Promise(function (resolve) {
+    if (hasOwn(pendingLoads, code)) {
+      return pendingLoads[code];
+    }
+    var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151d';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151e';
       s.async = true;
-      s.onload = function () { resolve(window.__PDF_OFD_SITE_LANGS__[code] || null); };
-      s.onerror = function () { resolve(null); };
+      s.onload = function () {
+        delete pendingLoads[code];
+        resolve(hasOwn(window.__PDF_OFD_SITE_LANGS__, code) ? window.__PDF_OFD_SITE_LANGS__[code] : null);
+      };
+      s.onerror = function () {
+        delete pendingLoads[code];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        resolve(null);
+      };
       document.head.appendChild(s);
     });
+    pendingLoads[code] = p;
+    return p;
   }
 
   function setDropdownOpen(isOpen) {
@@ -228,7 +249,8 @@
 
     loadLangPack(target).then(function (pack) {
       if (mySeq !== langLoadSeq) return;
-      if (target !== 'en' && !pack) target = 'en';
+      var loadFailed = (target !== 'en' && !pack);
+      if (loadFailed) target = 'en';
       lang = target;
       var strings = (pack && pack.strings) || {};
       var isRtl = !!RTL_LANGS[lang];
@@ -240,17 +262,17 @@
 
       document.querySelectorAll('[data-i18n]').forEach(function (el) {
         var k = el.getAttribute('data-i18n');
-        if (lang !== 'en' && strings[k]) {
-          el.innerHTML = strings[k];
-        } else if (k in enOriginals) {
-          el.innerHTML = enOriginals[k];
+        var val = (lang !== 'en' && hasOwn(strings, k)) ? strings[k] : (hasOwn(enOriginals, k) ? enOriginals[k] : null);
+        if (val !== null) {
+          if (hasOwn(HTML_KEYS, k)) el.innerHTML = val;
+          else el.textContent = val;
         }
       });
 
       renderPreview(activePreview);
       highlightVisitorOS();
 
-      if (persist !== false) {
+      if (persist !== false && !loadFailed) {
         try { localStorage.setItem('pdf_ofd_site_lang', lang); } catch (_) {}
       }
     });
@@ -321,9 +343,10 @@
     var tabEls = Array.prototype.slice.call(document.querySelectorAll('.win-tab[role="tab"]'));
     tabEls.forEach(function (tab, idx) {
       tab.addEventListener('keydown', function (e) {
+        var isRtl = document.documentElement.dir === 'rtl';
         var next = null;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabEls.length;
-        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabEls.length) % tabEls.length;
+        if (e.key === 'ArrowRight') next = (idx + (isRtl ? -1 : 1) + tabEls.length) % tabEls.length;
+        else if (e.key === 'ArrowLeft') next = (idx + (isRtl ? 1 : -1) + tabEls.length) % tabEls.length;
         else if (e.key === 'Home') next = 0;
         else if (e.key === 'End') next = tabEls.length - 1;
         if (next !== null) {
@@ -344,15 +367,41 @@
     var langBtn = document.getElementById('btnLangMenu');
     var langDd = document.getElementById('langDropdown');
     if (langBtn && langDd) {
+      var optEls = Array.prototype.slice.call(langDd.querySelectorAll('.lang-option'));
       langBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        setDropdownOpen(!langDd.classList.contains('open'));
+        var willOpen = !langDd.classList.contains('open');
+        setDropdownOpen(willOpen);
+        if (willOpen) {
+          var activeOpt = langDd.querySelector('.lang-option.active') || optEls[0];
+          if (activeOpt) activeOpt.focus();
+        }
       });
-      langDd.querySelectorAll('.lang-option').forEach(function (opt) {
+      langBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          setDropdownOpen(true);
+          var activeOpt = langDd.querySelector('.lang-option.active') || optEls[0];
+          if (activeOpt) activeOpt.focus();
+        }
+      });
+      optEls.forEach(function (opt, idx) {
         opt.addEventListener('click', function () {
           var code = opt.getAttribute('data-lang');
           setDropdownOpen(false);
+          langBtn.focus();
           if (code) applyLang(code, true);
+        });
+        opt.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowDown') next = (idx + 1) % optEls.length;
+          else if (e.key === 'ArrowUp') next = (idx - 1 + optEls.length) % optEls.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = optEls.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            optEls[next].focus();
+          }
         });
       });
       document.addEventListener('click', function (e) {
@@ -399,21 +448,25 @@
     highlightVisitorOS();
     updateLangControls('en');
 
+    var urlLang = null;
     try {
       var params = new URLSearchParams(window.location.search || '');
-      var urlLang = params.get('lang');
-      var saved = localStorage.getItem('pdf_ofd_site_lang');
-      if (urlLang) {
-        var normUrl = normalizeLang(urlLang);
-        if (normUrl !== 'en') applyLang(normUrl, false);
-      } else if (saved) {
-        var normSaved = normalizeLang(saved);
-        if (normSaved !== 'en') applyLang(normSaved, false);
-      } else if (navigator.language) {
-        var normNav = normalizeLang(navigator.language);
-        if (normNav !== 'en') applyLang(normNav, false);
-      }
+      urlLang = params.get('lang');
     } catch (_) {}
+    var saved = null;
+    try {
+      saved = localStorage.getItem('pdf_ofd_site_lang');
+    } catch (_) {}
+    if (urlLang) {
+      var normUrl = normalizeLang(urlLang);
+      if (normUrl !== 'en') applyLang(normUrl, false);
+    } else if (saved) {
+      var normSaved = normalizeLang(saved);
+      if (normSaved !== 'en') applyLang(normSaved, false);
+    } else if (navigator.language) {
+      var normNav = normalizeLang(navigator.language);
+      if (normNav !== 'en') applyLang(normNav, false);
+    }
   }
 
   if (document.readyState === 'loading') {

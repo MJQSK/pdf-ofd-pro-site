@@ -52,7 +52,7 @@ window.__PDF_OFD_SITE_LANGS__['hi'] = {
     dl_win_btn: 'Windows .zip डाउनलोड ↓',
     copy_sha: 'कॉपी करें',
     copied_sha: 'कॉपी किया ✓',
-    dl_install_note: '<strong>त्वरित इंस्टॉलेशन:</strong> Mac पर .dmg खोलें, PDF-OFD Pro को Applications में खींचें (बिना Gatekeeper चेतावनी) और फ़ाइल मेनू से एक क्लिक में डिफ़ॉल्ट PDF / OFD ऐप सेट करें। Windows पर .zip पर राइट-क्लिक कर <strong>Extract All</strong> चुनें और <strong>Start PDF-OFD Pro.vbs</strong> चलाएँ (SmartScreen दिखने पर <a href="support.html">सहायता</a> देखें)। डाउनलोड कर आप <a href="terms.html">नियम और अस्वीकरण</a> से सहमत होते हैं।',
+    dl_install_note: '<strong>त्वरित इंस्टॉलेशन:</strong> Mac पर .dmg खोलें, PDF-OFD Pro को Applications में खींचें (बिना Gatekeeper चेतावनी) और फ़ाइल मेनू से एक क्लिक में डिफ़ॉल्ट PDF / OFD ऐप सेट करें। Windows पर .zip पर राइट-क्लिक कर <strong>Extract All</strong> चुनें और <strong>Start PDF-OFD Pro.vbs</strong> चलाएँ (SmartScreen दिखने पर <a href="support.html">सहायता</a> देखें)। डाउनलोड करके आप <a href="terms.html">नियम और अस्वीकरण</a> से सहमत होते हैं।',
     feat_heading: 'आपकी हर ज़रूरत एक ही लोकल ऐप में',
     feat_sub: 'PDF-OFD Engine Pro पर निर्मित, गति, सटीकता और गोपनीयता के लिए बनाया गया स्वच्छ लोकल इंजन।',
     f1_t: 'PDF संपादन, फ़ॉर्म और आसान हस्ताक्षर',

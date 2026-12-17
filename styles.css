@@ -570,6 +570,7 @@ a:hover { text-decoration: underline; }
   border-radius: var(--radius);
   background: var(--bg-card);
   border: 1px solid var(--border);
+  scroll-margin-top: 76px;
   transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 .dl-card:hover {
@@ -837,6 +838,7 @@ a:hover { text-decoration: underline; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after {
@@ -875,21 +877,25 @@ a:hover { text-decoration: underline; }
 .footer-links a { color: var(--text-muted); }
 
 /* Responsive */
+@media (max-width: 1120px) {
+  .nav-links { gap: 14px; font-size: 13px; }
+}
 @media (max-width: 960px) {
-  .hero-grid, .story-card { grid-template-columns: 1fr; }
-  .dl-grid, .feat-grid, .lang-meta-row { grid-template-columns: 1fr; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .story-card { grid-template-columns: minmax(0, 1fr); }
+  .dl-grid, .feat-grid, .lang-meta-row { grid-template-columns: minmax(0, 1fr); }
+  .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-links { display: none; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .nav-inner { height: 58px; gap: 8px; }
-  .brand { font-size: 16.5px; gap: 8px; }
-  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .nav-inner { height: 58px; gap: 6px; }
+  .brand { font-size: 15.5px; gap: 7px; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; }
   .brand-ver { display: none; }
-  .nav-actions { gap: 7px; }
-  .lang-btn { padding: 6px 9px; font-size: 12px; }
-  .nav-actions .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .nav-actions { gap: 6px; min-width: 0; }
+  .lang-btn { padding: 5px 8px; font-size: 11.5px; }
+  .btn { white-space: normal; text-align: center; line-height: 1.3; }
+  .nav-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; white-space: nowrap; }
   .win-top { height: auto; padding: 10px; justify-content: center; }
   .win-top .dots { display: none; }
   .win-tabs {
@@ -901,8 +907,10 @@ a:hover { text-decoration: underline; }
   }
   .win-tab {
     text-align: center;
-    padding: 6px 8px;
+    padding: 6px 6px;
     font-size: 11.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .paper { padding: 14px 15px; }
   .p-head { flex-wrap: wrap; gap: 8px; }
