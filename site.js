@@ -227,7 +227,9 @@
     var meta = LANG_META[code] || LANG_META.en;
     var btn = document.getElementById('btnLangMenu');
     if (btn) {
-      btn.textContent = '🌐 ' + meta.short + ' ▾';
+      var lbl = btn.querySelector('.lang-btn-text');
+      if (lbl) lbl.textContent = meta.short;
+      else btn.textContent = meta.short;
       btn.setAttribute('aria-label', 'Language: ' + meta.label);
     }
     document.querySelectorAll('.lang-option').forEach(function (opt) {
