@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF-OFD Pro | Free Local PDF, OFD &amp; Fapiao Desktop Suite</title>
+  <meta name="description" content="Free, local desktop PDF and Chinese OFD suite for Mac and Windows. Edit, e-sign with easy signature import, translate preserving layout, grade with red-pen tools, run offline OCR, and manage Chinese Fapiaos in a built-in ledger." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PDF-OFD Pro" />
+  <meta property="og:url" content="https://mjqsk.github.io/pdf-ofd-pro-site/" />
+  <meta property="og:title" content="PDF-OFD Pro | Free Local PDF, OFD &amp; Fapiao Desktop Suite" />
+  <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, OCR, translate, grade with IB 1-10 scores, and track Chinese OFD fapiaos on Mac and Windows." />
+  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PDF-OFD Pro v1.5.1 desktop workstation preview card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PDF-OFD Pro | Free Local PDF, OFD &amp; Fapiao Desktop Suite" />
+  <meta name="twitter:description" content="100% local, zero subscription, zero ads. Free PDF &amp; Chinese OFD suite for Mac and Windows." />
+  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png" />
+  <meta name="theme-color" content="#322096" />
+  <link rel="canonical" href="https://mjqsk.github.io/pdf-ofd-pro-site/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="icon-128.png" width="34" height="34" decoding="async" alt="" />
+        <span>PDF-OFD Pro</span>
+        <span class="brand-ver">v1.5.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
+        <a href="#why" data-i18n="nav_why">Why Local</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="btnLangToggle" aria-label="Switch language">中文</button>
+        <a class="btn btn-primary btn-sm" href="#downloads" data-i18n="nav_get">Download Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">100% Local &amp; Free Desktop Suite</span>
+          </div>
+          <h1>
+            <span data-i18n="hero_h1_top">Complete PDF &amp; OFD</span>
+            <span class="accent" data-i18n="hero_h1_accent">Without the Subscription</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            Edit, e-sign with easy signature import, convert Office files, translate while keeping your layout, grade with red-pen tools, run offline OCR, and organize Chinese OFD fapiaos in a built-in ledger. Everything runs locally on your own computer.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" id="heroPrimaryBtn" href="#downloads" data-i18n="hero_cta_primary">Download for Mac (M-Series) ↓</a>
+            <a class="btn btn-ghost" id="heroSecondaryBtn" href="#downloads" data-i18n="hero_cta_all">All Platforms (Intel Mac &amp; Windows)</a>
+          </div>
+          <div class="hero-badges">
+            <span class="pill green" data-i18n="badge_notarized">Apple Notarized</span>
+            <span class="pill" data-i18n="badge_private">Zero Cloud Uploads</span>
+            <span class="pill" data-i18n="badge_ads">No Ads or Sign-In</span>
+            <span class="pill" data-i18n="badge_langs">12 UI Languages + RTL</span>
+          </div>
+        </div>
+
+        <!-- Interactive App Preview -->
+        <div class="win" aria-label="Interactive PDF-OFD Pro Preview">
+          <div class="win-top">
+            <div class="dots" aria-hidden="true">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+            </div>
+            <div class="win-tabs" role="tablist" aria-label="Feature previews">
+              <button type="button" class="win-tab active" id="tab-fapiao" data-preview="fapiao" role="tab" aria-selected="true" aria-controls="previewPaper" tabindex="0" data-i18n="tab_fapiao">Fapiao Ledger</button>
+              <button type="button" class="win-tab" id="tab-translate" data-preview="translate" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_translate">Translation</button>
+              <button type="button" class="win-tab" id="tab-sign" data-preview="sign" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_sign">Edit &amp; Sign</button>
+              <button type="button" class="win-tab" id="tab-grade" data-preview="grade" role="tab" aria-selected="false" aria-controls="previewPaper" tabindex="-1" data-i18n="tab_grade">Red-Pen</button>
+            </div>
+          </div>
+          <div class="win-body">
+            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-fapiao" tabindex="0"></div>
+            <div class="win-strip">
+              <button type="button" class="win-chip active" data-preview="fapiao" aria-pressed="true">
+                <strong data-i18n="chip_fapiao_t">Fapiao Ledger</strong>
+                <span data-i18n="chip_fapiao_s">Excel · Word · PDF</span>
+              </button>
+              <button type="button" class="win-chip" data-preview="translate" aria-pressed="false">
+                <strong data-i18n="chip_tr_t">Translate</strong>
+                <span data-i18n="chip_tr_s">In-Place &amp; Bilingual</span>
+              </button>
+              <button type="button" class="win-chip" data-preview="sign" aria-pressed="false">
+                <strong data-i18n="chip_sign_t">Edit &amp; Sign</strong>
+                <span data-i18n="chip_sign_s">Easy Signature Import</span>
+              </button>
+              <button type="button" class="win-chip" data-preview="grade" aria-pressed="false">
+                <strong data-i18n="chip_grade_t">Red-Pen</strong>
+                <span data-i18n="chip_grade_s">IB Scores &amp; 9 Banks</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="stats-bar" aria-label="Key benchmarks">
+      <div class="stat">
+        <div class="stat-val green">75.7 MB</div>
+        <div class="stat-lbl" data-i18n="stat_size">Compact notarized Mac app (all-in-one)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val violet">0.71 s</div>
+        <div class="stat-lbl" data-i18n="stat_boot">Fast local repeat startup (zero cloud lag)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">12</div>
+        <div class="stat-lbl" data-i18n="stat_langs">Interface languages with full Arabic RTL</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val green">$0</div>
+        <div class="stat-lbl" data-i18n="stat_cost">Free forever, no account, no ads</div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section" id="downloads">
+      <div class="sec-head">
+        <h2 data-i18n="dl_heading">Download PDF-OFD Pro v1.5.1</h2>
+        <p data-i18n="dl_sub">Self-contained standalone installers. Nothing extra to configure or install.</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card recommended" id="cardArm64">
+          <span class="dl-rec-tag" id="recTagMac" data-i18n="dl_rec_mac">Recommended for Newer Macs</span>
+          <div class="dl-top">
+            <h3 class="dl-title" data-i18n="dl_arm_t">macOS (Apple Silicon)</h3>
+            <span class="dl-ext">.dmg</span>
+          </div>
+          <div class="dl-desc" data-i18n="dl_arm_d">
+            For all Apple M-series Macs (M1, M2, M3, M4, M5, and newer). Developer ID signed, Apple-notarized, with built-in Apple Vision OCR.
+          </div>
+          <div class="dl-meta">
+            <span>75.7 MB</span>
+            <span>macOS 13+</span>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.1/PDF-OFD_Pro-1.5.1-arm64-Shareable.dmg" data-i18n="dl_arm_btn">Download Apple Silicon .dmg ↓</a>
+          <button type="button" class="sha-btn" aria-label="Copy macOS Apple Silicon DMG SHA-256 checksum" data-sha="c0ee0e6fbc117a10b6b96357c7dcbe4c12f5935efbf391656158091b84f3833e">
+            <span>SHA-256: c0ee0e6f…4f3833e</span>
+            <span data-i18n="copy_sha">Copy</span>
+          </button>
+        </article>
+
+        <article class="dl-card" id="cardX86">
+          <div class="dl-top">
+            <h3 class="dl-title" data-i18n="dl_x86_t">macOS (Intel)</h3>
+            <span class="dl-ext">.dmg</span>
+          </div>
+          <div class="dl-desc" data-i18n="dl_x86_d">
+            For older Intel-based Macs (x86_64). Developer ID signed and Apple-notarized, with full native offline Apple Vision OCR.
+          </div>
+          <div class="dl-meta">
+            <span>91.6 MB</span>
+            <span>macOS 13+</span>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.1/PDF-OFD_Pro-1.5.1-x86_64-Shareable.dmg" data-i18n="dl_x86_btn">Download Intel Mac .dmg ↓</a>
+          <button type="button" class="sha-btn" aria-label="Copy macOS Intel DMG SHA-256 checksum" data-sha="09f9bb478e54ce17b21557cb0f6b70b4601c3a89da27688964335c8406d4e7d7">
+            <span>SHA-256: 09f9bb47…6d4e7d7</span>
+            <span data-i18n="copy_sha">Copy</span>
+          </button>
+        </article>
+
+        <article class="dl-card" id="cardWin64">
+          <span class="dl-rec-tag" id="recTagWin" style="display:none" data-i18n="dl_rec_win">Recommended for Your PC</span>
+          <div class="dl-top">
+            <h3 class="dl-title" data-i18n="dl_win_t">Windows 10 / 11 (64-bit)</h3>
+            <span class="dl-ext">.zip</span>
+          </div>
+          <div class="dl-desc" data-i18n="dl_win_d">
+            Portable 64-bit Windows bundle with RapidOCR ONNX models included. Extract all files first, then double-click Start PDF-OFD Pro.vbs.
+          </div>
+          <div class="dl-meta">
+            <span>137.3 MB</span>
+            <span>Win 10 / 11 x64</span>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.1/PDF-OFD_Pro-1.5.1-win64-Shareable.zip" data-i18n="dl_win_btn">Download Windows .zip ↓</a>
+          <button type="button" class="sha-btn" aria-label="Copy Windows 64-bit ZIP SHA-256 checksum" data-sha="2f2915e64677853cda3e5b714bb4f26adf68a207cb1fd85027fff88ea06a8283">
+            <span>SHA-256: 2f2915e6…06a8283</span>
+            <span data-i18n="copy_sha">Copy</span>
+          </button>
+        </article>
+      </div>
+
+      <div class="notice-box" data-i18n="dl_install_note">
+        <strong>Quick Install:</strong> On Mac, open the .dmg, drag PDF-OFD Pro into Applications (zero Gatekeeper warnings), and optionally set it as your default PDF / OFD app in one click from the File menu. On Windows, right-click the .zip, choose <strong>Extract All</strong>, and run <strong>Start PDF-OFD Pro.vbs</strong> (see <a href="support.html">Support</a> if SmartScreen appears). By downloading, you agree to the <a href="terms.html">Terms &amp; Disclaimer</a>.
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="sec-head">
+        <h2 data-i18n="feat_heading">Everything You Need in One Local App</h2>
+        <p data-i18n="feat_sub">Built on PDF-OFD Engine Pro, a clean-room local engine designed for speed, accuracy, and privacy.</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">✍️</div>
+          <h3 data-i18n="f1_t">PDF Editing, Forms &amp; Easy Signing</h3>
+          <p data-i18n="f1_d">Edit text and images, merge, split, rotate, crop, compress, and redact permanently. Draw, type, or import your signature image easily, fill interactive forms, sign with PKCS#7 certificates, and set as your default PDF / OFD app in one click.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🧾</div>
+          <h3 data-i18n="f2_t">Chinese OFD &amp; Side Fapiao Ledger</h3>
+          <p data-i18n="f2_d">Open official .ofd and PDF e-Fapiaos natively, extract totals, subtotals, tax, buyer/seller, tax IDs, and flight itineraries, save multiple invoices to the persistent side ledger, and export to Excel, Word, PDF, or 2-up/4-up A4 sheets.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🌐</div>
+          <h3 data-i18n="f3_t">Layout-Preserving Translation</h3>
+          <p data-i18n="f3_d">Translate full PDFs in-place or generate side-by-side bilingual PDFs and Word documents while preserving fonts, tables, cards, and colors. Includes 12 interface languages with full Arabic RTL support.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🖍️</div>
+          <h3 data-i18n="f4_t">Red-Pen Grading &amp; IB Question Scores</h3>
+          <p data-i18n="f4_d">Mark student work with red-pen annotations, IB 1-10 question score stamps (1/2 fractions, plain scores, + bonus, or - deductions), auto-tallying totals with Stamp Total, IB command terms, and 9 subject symbol banks.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">🔍</div>
+          <h3 data-i18n="f5_t">Offline OCR &amp; Read Aloud</h3>
+          <p data-i18n="f5_d">Turn scanned PDFs and photos into searchable text completely offline using Apple Vision on macOS and RapidOCR on Windows. Listen to documents with word-highlighted read-aloud across 14 languages.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" aria-hidden="true">📄</div>
+          <h3 data-i18n="f6_t">Two-Way Office Conversion</h3>
+          <p data-i18n="f6_d">Convert Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Markdown, HTML, SVG, and images into clean PDFs, or export PDFs back into editable Word, Excel, PowerPoint, text, and PNGs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story / Why Local -->
+    <section class="section" id="why">
+      <div class="story-card">
+        <div>
+          <h2 data-i18n="why_h">Why I Built PDF-OFD Pro</h2>
+          <p data-i18n="why_p1">
+            I started building PDF-OFD Pro because I wanted to cancel an expensive PDF software subscription that still did not cover everything I needed for daily work, including Chinese OFD invoices, accurate layout translation, and quick classroom grading.
+          </p>
+          <p data-i18n="why_p2">
+            At the same time, most "free" PDF websites and tools online are filled with bugs, pop-up ads, and paywalls, and require uploading private documents to unknown servers. PDF-OFD Pro keeps everything on your own computer, free to use.
+          </p>
+        </div>
+        <div class="story-checks">
+          <div class="check-item"><span class="check-mark" aria-hidden="true">✓</span><span data-i18n="chk_1">Files stay 100% on your computer</span></div>
+          <div class="check-item"><span class="check-mark" aria-hidden="true">✓</span><span data-i18n="chk_2">Zero subscriptions, zero ads, zero accounts</span></div>
+          <div class="check-item"><span class="check-mark" aria-hidden="true">✓</span><span data-i18n="chk_3">Apple Developer ID signed &amp; notarized</span></div>
+          <div class="check-item"><span class="check-mark" aria-hidden="true">✓</span><span data-i18n="chk_4">Zero telemetry or usage tracking</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="sec-head">
+        <h2 data-i18n="faq_heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="q1">Which Mac version do I need: Apple Silicon or Intel?</summary>
+          <p data-i18n="a1">Click the Apple icon at the top-left of your Mac and choose About This Mac. If Chip says Apple M1, M2, M3, M4, M5, or newer (most Macs bought from late 2020 onward), download the Apple Silicon .dmg. If Processor says Intel, download the Intel .dmg.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q2">Does PDF-OFD Pro upload my PDFs or invoices to the cloud?</summary>
+          <p data-i18n="a2">No. Opening, editing, signing, redacting, OCR, OFD conversion, and the Fapiao Ledger all run 100% locally on your computer. Optional network features are strictly user-initiated: online document translation (which also supports offline local AI via Ollama / LM Studio) and manual Check for Updates.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q3">Why does Windows SmartScreen show a warning on first launch?</summary>
+          <p data-i18n="a3">The Mac installers are Apple-notarized, while the free Windows portable ZIP is unsigned. After extracting all files from the ZIP, click More info and then Run anyway on first launch to start the app normally.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q4">How does the Fapiao Ledger work across multiple invoices?</summary>
+          <p data-i18n="a4">Open any Chinese PDF or OFD invoice, click Extract Fapiao Details, and click Save to Ledger. As you open more invoices, they accumulate in your local Saved Ledger with live subtotal, tax, and grand totals, duplicate detection, custom notes, and one-click export to Excel, Word, or PDF.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div data-i18n="footer_copy">© 2026 PDF-OFD Pro · Independent free desktop software.</div>
+      <div class="footer-links">
+        <a href="support.html" data-i18n="foot_support">About &amp; Support</a>
+        <a href="privacy.html" data-i18n="foot_privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="foot_terms">Terms &amp; Disclaimer</a>
+        <a href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
