@@ -7,8 +7,15 @@
     'zh-Hans': { short: '简体', label: '简体中文' },
     'zh-Hant': { short: '繁體', label: '繁體中文' },
     'es': { short: 'ES', label: 'Español' },
+    'fr': { short: 'FR', label: 'Français' },
     'de': { short: 'DE', label: 'Deutsch' },
+    'nl': { short: 'NL', label: 'Nederlands' },
     'ru': { short: 'RU', label: 'Русский' },
+    'ja': { short: 'JA', label: '日本語' },
+    'ko': { short: 'KO', label: '한국어' },
+    'id': { short: 'ID', label: 'Bahasa Indonesia' },
+    'ms': { short: 'MS', label: 'Bahasa Melayu' },
+    'af': { short: 'AF', label: 'Afrikaans' },
     'ar': { short: 'AR', label: 'العربية' },
     'vi': { short: 'VI', label: 'Tiếng Việt' },
     'th': { short: 'TH', label: 'ไทย' },
@@ -40,7 +47,7 @@
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',
       trText: 'CloudBite 面包店是一家快速发展的连锁面包店，以酥脆的法式早餐糕点和特色拿铁闻名。',
       footLeft: 'In-Place PDF · Bilingual Spread · Word (.docx)',
-      footRight: '12 Native Languages'
+      footRight: '19 Native Languages'
     },
     grade: {
       title: 'Red-Pen Grading & 9 Subject Banks',
@@ -185,6 +192,7 @@
     var base = c.toLowerCase().split(/[-_]/)[0];
     if (base === 'zh') return 'zh-Hans';
     if (base === 'fil') return 'tl';
+    if (base === 'in') return 'id';
     if (hasOwn(LANG_META, base)) return base;
     return 'en';
   }
@@ -199,7 +207,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151e';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151h';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];
