@@ -1,7 +1,7 @@
-/* PDF-OFD Pro Website: 23-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
+/* PDF-OFD Pro Website: 31-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
 (function () {
   var lang = 'en';
-  var RTL_LANGS = { ar: true };
+  var RTL_LANGS = { ar: true, ur: true, he: true };
   var LANG_META = {
     'en': { short: 'EN', label: 'English' },
     'zh-Hans': { short: '简体', label: '简体中文' },
@@ -12,7 +12,11 @@
     'de': { short: 'DE', label: 'Deutsch' },
     'it': { short: 'IT', label: 'Italiano' },
     'nl': { short: 'NL', label: 'Nederlands' },
+    'no': { short: 'NO', label: 'Norsk' },
     'pl': { short: 'PL', label: 'Polski' },
+    'cs': { short: 'CS', label: 'Čeština' },
+    'hu': { short: 'HU', label: 'Magyar' },
+    'el': { short: 'EL', label: 'Ελληνικά' },
     'tr': { short: 'TR', label: 'Türkçe' },
     'ru': { short: 'RU', label: 'Русский' },
     'ja': { short: 'JA', label: '日本語' },
@@ -20,10 +24,14 @@
     'id': { short: 'ID', label: 'Bahasa Indonesia' },
     'ms': { short: 'MS', label: 'Bahasa Melayu' },
     'af': { short: 'AF', label: 'Afrikaans' },
+    'sw': { short: 'SW', label: 'Kiswahili' },
     'ar': { short: 'AR', label: 'العربية' },
+    'ur': { short: 'UR', label: 'اردو' },
+    'he': { short: 'HE', label: 'עברית' },
     'vi': { short: 'VI', label: 'Tiếng Việt' },
     'th': { short: 'TH', label: 'ไทย' },
     'hi': { short: 'HI', label: 'हिन्दी' },
+    'bn': { short: 'BN', label: 'বাংলা' },
     'tl': { short: 'TL', label: 'Tagalog' },
     'km': { short: 'KM', label: 'ខ្មែរ' }
   };
@@ -51,7 +59,7 @@
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',
       trText: 'CloudBite 面包店是一家快速发展的连锁面包店，以酥脆的法式早餐糕点和特色拿铁闻名。',
       footLeft: 'In-Place PDF · Bilingual Spread · Word (.docx)',
-      footRight: '23 Native Languages'
+      footRight: '31 Native Languages'
     },
     grade: {
       title: 'Red-Pen Grading & 9 Subject Banks',
@@ -197,6 +205,8 @@
     if (base === 'zh') return 'zh-Hans';
     if (base === 'fil') return 'tl';
     if (base === 'in') return 'id';
+    if (base === 'nb' || base === 'nn') return 'no';
+    if (base === 'iw') return 'he';
     if (hasOwn(LANG_META, base)) return base;
     return 'en';
   }
@@ -211,7 +221,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151i';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151j';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];
