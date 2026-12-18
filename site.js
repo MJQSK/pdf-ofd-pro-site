@@ -1,7 +1,7 @@
-/* PDF-OFD Pro Website: 31-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
+/* PDF-OFD Pro Website: 42-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
 (function () {
   var lang = 'en';
-  var RTL_LANGS = { ar: true, ur: true, he: true };
+  var RTL_LANGS = { ar: true, fa: true, ur: true, he: true };
   var LANG_META = {
     'en': { short: 'EN', label: 'English' },
     'zh-Hans': { short: '简体', label: '简体中文' },
@@ -16,8 +16,13 @@
     'pl': { short: 'PL', label: 'Polski' },
     'cs': { short: 'CS', label: 'Čeština' },
     'hu': { short: 'HU', label: 'Magyar' },
+    'ro': { short: 'RO', label: 'Română' },
+    'sr': { short: 'SR', label: 'Srpski' },
     'el': { short: 'EL', label: 'Ελληνικά' },
     'tr': { short: 'TR', label: 'Türkçe' },
+    'az': { short: 'AZ', label: 'Azərbaycanca' },
+    'uz': { short: 'UZ', label: 'Oʻzbek' },
+    'kk': { short: 'KK', label: 'Қазақша' },
     'ru': { short: 'RU', label: 'Русский' },
     'ja': { short: 'JA', label: '日本語' },
     'ko': { short: 'KO', label: '한국어' },
@@ -25,13 +30,19 @@
     'ms': { short: 'MS', label: 'Bahasa Melayu' },
     'af': { short: 'AF', label: 'Afrikaans' },
     'sw': { short: 'SW', label: 'Kiswahili' },
+    'am': { short: 'AM', label: 'አማርኛ' },
     'ar': { short: 'AR', label: 'العربية' },
+    'fa': { short: 'FA', label: 'فارسی' },
     'ur': { short: 'UR', label: 'اردو' },
     'he': { short: 'HE', label: 'עברית' },
     'vi': { short: 'VI', label: 'Tiếng Việt' },
     'th': { short: 'TH', label: 'ไทย' },
+    'my': { short: 'MY', label: 'မြန်မာဘာသာ' },
     'hi': { short: 'HI', label: 'हिन्दी' },
     'bn': { short: 'BN', label: 'বাংলা' },
+    'ta': { short: 'TA', label: 'தமிழ்' },
+    'ne': { short: 'NE', label: 'नेपाली' },
+    'si': { short: 'SI', label: 'සිංහල' },
     'tl': { short: 'TL', label: 'Tagalog' },
     'km': { short: 'KM', label: 'ខ្មែរ' }
   };
@@ -53,13 +64,13 @@
     translate: {
       title: 'Side-by-Side Bilingual Translation',
       sub: 'Preserves font sizing, cards, tables, and colors',
-      badge: 'EN → 21+ Langs',
+      badge: 'EN → 40+ Langs',
       origLbl: 'Original',
       trLbl: 'Translated',
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',
       trText: 'CloudBite 面包店是一家快速发展的连锁面包店，以酥脆的法式早餐糕点和特色拿铁闻名。',
       footLeft: 'In-Place PDF · Bilingual Spread · Word (.docx)',
-      footRight: '31 Native Languages'
+      footRight: '42 Native Languages'
     },
     grade: {
       title: 'Red-Pen Grading & 9 Subject Banks',
@@ -207,6 +218,8 @@
     if (base === 'in') return 'id';
     if (base === 'nb' || base === 'nn') return 'no';
     if (base === 'iw') return 'he';
+    if (base === 'hr' || base === 'bs' || base === 'sh') return 'sr';
+    if (base === 'prs' || base === 'pes') return 'fa';
     if (hasOwn(LANG_META, base)) return base;
     return 'en';
   }
@@ -221,7 +234,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151j';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151l';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];
