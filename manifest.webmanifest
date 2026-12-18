@@ -1,7 +1,7 @@
 {
   "name": "PDF-OFD Pro",
   "short_name": "PDF-OFD Pro",
-  "description": "Free local PDF & OFD desktop suite in 42 languages for Mac and Windows.",
+  "description": "Free local PDF & OFD desktop suite in 43 languages for Mac and Windows.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#080b14",
