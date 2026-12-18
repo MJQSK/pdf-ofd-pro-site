@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['ja'] = {
     stat_boot: 'クラウド待ちゼロの高速ローカル起動',
     stat_langs: '種類の内蔵 UI 言語',
     stat_cost: '永久無料・アカウント不要・広告なし',
-    dl_heading: 'PDF-OFD Pro v1.5.1 をダウンロード',
+    dl_heading: 'PDF-OFD Pro v1.5.2 をダウンロード',
     dl_sub: '追加設定不要のスタンドアロン版。ダウンロード後すぐにお使いいただけます。',
     dl_rec_mac: '新しい Mac におすすめ',
     dl_rec_win: 'お使いの PC におすすめ',

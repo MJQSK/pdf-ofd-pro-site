@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['cs'] = {
     stat_boot: 'Okamžité lokální spuštění bez prodlevy cloudu',
     stat_langs: 'Integrovaných jazyků',
     stat_cost: 'Navždy zdarma, bez účtu a bez reklam',
-    dl_heading: 'Stáhnout PDF-OFD Pro v1.5.1',
+    dl_heading: 'Stáhnout PDF-OFD Pro v1.5.2',
     dl_sub: 'Samostatné instalátory připravené k okamžitému použití. Žádné další nastavování.',
     dl_rec_mac: 'Doporučeno pro novější Mac',
     dl_rec_win: 'Doporučeno pro váš PC',

@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['vi'] = {
     stat_boot: 'Khởi chạy cục bộ cực nhanh, không độ trễ mạng',
     stat_langs: 'Ngôn ngữ tích hợp sẵn',
     stat_cost: 'Miễn phí mãi mãi, không tài khoản, không quảng cáo',
-    dl_heading: 'Tải PDF-OFD Pro v1.5.1',
+    dl_heading: 'Tải PDF-OFD Pro v1.5.2',
     dl_sub: 'Bộ cài đặt độc lập sẵn sàng sử dụng ngay, không cần cài thêm thành phần.',
     dl_rec_mac: 'Khuyên dùng cho Mac đời mới',
     dl_rec_win: 'Khuyên dùng cho PC của bạn',

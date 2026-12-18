@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['ar'] = {
     stat_boot: 'تشغيل محلي فائق السرعة دون تأخير سحابي',
     stat_langs: 'لغة مدمجة',
     stat_cost: 'مجاني للأبد، بلا حساب وبلا إعلانات',
-    dl_heading: 'تنزيل PDF-OFD Pro v1.5.1',
+    dl_heading: 'تنزيل PDF-OFD Pro v1.5.2',
     dl_sub: 'مثبّتات مستقلة جاهزة للعمل مباشرة دون أي إعداد إضافي.',
     dl_rec_mac: 'موصى به لأجهزة Mac الحديثة',
     dl_rec_win: 'موصى به لجهازك',

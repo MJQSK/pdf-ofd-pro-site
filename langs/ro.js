@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['ro'] = {
     stat_boot: 'Pornire locală instantanee, fără latență cloud',
     stat_langs: 'Limbi integrate',
     stat_cost: 'Gratuit pentru totdeauna, fără cont și fără reclame',
-    dl_heading: 'Descarcă PDF-OFD Pro v1.5.1',
+    dl_heading: 'Descarcă PDF-OFD Pro v1.5.2',
     dl_sub: 'Pachete autonome gata de rulare. Nu necesită configurări suplimentare.',
     dl_rec_mac: 'Recomandat pentru Mac-uri moderne',
     dl_rec_win: 'Recomandat pentru PC-ul tău',

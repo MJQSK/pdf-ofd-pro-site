@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['tr'] = {
     stat_boot: 'Bulut gecikmesi olmadan anında yerel açılış',
     stat_langs: 'Yerleşik arayüz dili',
     stat_cost: 'Ömür boyu ücretsiz, hesap ve reklam yok',
-    dl_heading: 'PDF-OFD Pro v1.5.1 İndir',
+    dl_heading: 'PDF-OFD Pro v1.5.2 İndir',
     dl_sub: 'Kullanıma hazır bağımsız kurulum dosyaları. Ek yapılandırma gerekmez.',
     dl_rec_mac: 'Güncel Mac bilgisayarlar için önerilen',
     dl_rec_win: 'Bilgisayarınız için önerilen',

@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['am'] = {
     stat_boot: 'ያለ ደመና መዘግየት ፈጣን አካባቢያዊ አጀማመር',
     stat_langs: 'የተካተቱ ቋንቋዎች',
     stat_cost: 'ለዘላለም ነፃ፣ ያለ መለያ እና ማስታወቂያ',
-    dl_heading: 'PDF-OFD Pro v1.5.1 አውርድ',
+    dl_heading: 'PDF-OFD Pro v1.5.2 አውርድ',
     dl_sub: 'ለመጠቀም ዝግጁ የሆኑ ራሳቸውን የቻሉ ጫኚዎች። ተጨማሪ ቅንብር አያስፈልግም።',
     dl_rec_mac: 'ለዘመናዊ Mac ኮምፒውተሮች የሚመከር',
     dl_rec_win: 'ለኮምፒውተርዎ የሚመከር',

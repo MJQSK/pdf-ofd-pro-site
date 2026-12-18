@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['af'] = {
     stat_boot: 'Vinnige plaaslike opstart sonder wolkvertraging',
     stat_langs: 'Ingeboude tale',
     stat_cost: 'Gratis vir altyd, geen rekening, geen advertensies',
-    dl_heading: 'Laai PDF-OFD Pro v1.5.1 af',
+    dl_heading: 'Laai PDF-OFD Pro v1.5.2 af',
     dl_sub: 'Selfstandige installeerders. Geen ekstra opstelling nodig nie.',
     dl_rec_mac: 'Aanbeveel vir Nuwer Macs',
     dl_rec_win: 'Aanbeveel vir Jou Rekenaar',

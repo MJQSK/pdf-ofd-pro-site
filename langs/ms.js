@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['ms'] = {
     stat_boot: 'Permulaan tempatan pantas tanpa kelewatan awan',
     stat_langs: 'Bahasa terbina dalam',
     stat_cost: 'Percuma selamanya, tiada akaun, tiada iklan',
-    dl_heading: 'Muat Turun PDF-OFD Pro v1.5.1',
+    dl_heading: 'Muat Turun PDF-OFD Pro v1.5.2',
     dl_sub: 'Pemasang kendiri sedia guna. Tiada konfigurasi tambahan diperlukan.',
     dl_rec_mac: 'Disyorkan untuk Mac Baharu',
     dl_rec_win: 'Disyorkan untuk PC Anda',

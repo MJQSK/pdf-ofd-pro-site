@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['tl'] = {
     stat_boot: 'Mabilis na lokal na pagbukas nang walang cloud lag',
     stat_langs: 'Mga wikang nakapaloob',
     stat_cost: 'Libre habangbuhay, walang account, walang ads',
-    dl_heading: 'I-download ang PDF-OFD Pro v1.5.1',
+    dl_heading: 'I-download ang PDF-OFD Pro v1.5.2',
     dl_sub: 'Kumpleto at standalone na mga installer. Walang dagdag na kailangang i-setup.',
     dl_rec_mac: 'Inirerekomenda para sa mga bagong Mac',
     dl_rec_win: 'Inirerekomenda para sa iyong PC',

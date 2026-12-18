@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['nl'] = {
     stat_boot: 'Razendsnelle lokale start zonder cloudvertraging',
     stat_langs: 'Ingebouwde talen',
     stat_cost: 'Voor altijd gratis, geen account, geen reclame',
-    dl_heading: 'Download PDF-OFD Pro v1.5.1',
+    dl_heading: 'Download PDF-OFD Pro v1.5.2',
     dl_sub: 'Zelfstandige installatiepakketten. Geen extra instellingen nodig.',
     dl_rec_mac: 'Aanbevolen voor nieuwere Macs',
     dl_rec_win: 'Aanbevolen voor jouw pc',

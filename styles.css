@@ -461,6 +461,7 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px dashed #e2e8f0;
 }
 .p-row:last-child { border-bottom: none; }
+.p-row strong { white-space: nowrap; flex-shrink: 0; }
 .p-amt { font-weight: 800; color: #15803d; font-variant-numeric: tabular-nums; }
 .p-bilingual {
   display: grid;

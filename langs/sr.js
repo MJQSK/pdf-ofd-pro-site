@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['sr'] = {
     stat_boot: 'Trenutno lokalno pokretanje bez kašnjenja iz oblaka',
     stat_langs: 'Ugrađeni jezici',
     stat_cost: 'Besplatno zauvek, bez naloga i reklama',
-    dl_heading: 'Preuzmite PDF-OFD Pro v1.5.1',
+    dl_heading: 'Preuzmite PDF-OFD Pro v1.5.2',
     dl_sub: 'Samostalni instalacioni paketi spremni za rad. Nije potrebno dodatno podešavanje.',
     dl_rec_mac: 'Preporučeno za novije Mac računare',
     dl_rec_win: 'Preporučeno za vaš PC',

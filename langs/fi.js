@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['fi'] = {
     stat_boot: 'Välitön paikallinen käynnistys ilman pilviviivettä',
     stat_langs: 'Sisäänrakennettua kieltä',
     stat_cost: 'Aina maksuton, ilman tiliä tai mainoksia',
-    dl_heading: 'Lataa PDF-OFD Pro v1.5.1',
+    dl_heading: 'Lataa PDF-OFD Pro v1.5.2',
     dl_sub: 'Itsenäiset asennuspaketit heti käyttövalmiina. Ei lisämäärityksiä.',
     dl_rec_mac: 'Suositeltu uudemmille Maceille',
     dl_rec_win: 'Suositeltu PC:llesi',

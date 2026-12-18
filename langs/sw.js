@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['sw'] = {
     stat_boot: 'Kufunguka papo hapo kwenye kifaa bila kuchelewa kwa wingu',
     stat_langs: 'Lugha zilizojengwa ndani',
     stat_cost: 'Bure milele, bila akaunti wala matangazo',
-    dl_heading: 'Pakua PDF-OFD Pro v1.5.1',
+    dl_heading: 'Pakua PDF-OFD Pro v1.5.2',
     dl_sub: 'Visakinishi vinavyojitegemea vilivyo tayari kutumika. Hakuna usanidi wa ziada unaohitajika.',
     dl_rec_mac: 'Inapendekezwa kwa Mac mpya',
     dl_rec_win: 'Inapendekezwa kwa PC yako',

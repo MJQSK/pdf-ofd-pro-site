@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['sv'] = {
     stat_boot: 'Omedelbar lokal start utan molnfördröjning',
     stat_langs: 'Inbyggda språk',
     stat_cost: 'Gratis för alltid, utan konto eller reklam',
-    dl_heading: 'Ladda ner PDF-OFD Pro v1.5.1',
+    dl_heading: 'Ladda ner PDF-OFD Pro v1.5.2',
     dl_sub: 'Fristående installationspaket redo att användas direkt. Ingen extra konfiguration krävs.',
     dl_rec_mac: 'Rekommenderas för nyare Mac-datorer',
     dl_rec_win: 'Rekommenderas för din PC',

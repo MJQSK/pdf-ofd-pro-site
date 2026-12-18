@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['yo'] = {
     stat_boot: 'Ìbẹ̀rẹ̀ lẹ́sẹ̀kẹsẹ̀ lórí ẹ̀rọ láìsí ìdádúró ìkùukùu',
     stat_langs: 'Àwọn èdè inú áàpù',
     stat_cost: 'Ọ̀fẹ́ títí láé, láìsí àkọọ́lẹ̀ tàbí ìpolówó',
-    dl_heading: 'Gba PDF-OFD Pro v1.5.1 sílẹ̀',
+    dl_heading: 'Gba PDF-OFD Pro v1.5.2 sílẹ̀',
     dl_sub: 'Àwọn olùfisílẹ̀ aládàáṣe tó ṣetán láti lò. Kò nílò ètò àfikún kankan.',
     dl_rec_mac: 'A ṣedúró fún àwọn Mac tuntun',
     dl_rec_win: 'A ṣedúró fún kọ̀ǹpútà rẹ',

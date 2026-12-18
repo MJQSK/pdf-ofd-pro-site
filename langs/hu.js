@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['hu'] = {
     stat_boot: 'Azonnali helyi indulás felhős késleltetés nélkül',
     stat_langs: 'Beépített nyelv',
     stat_cost: 'Örökre ingyenes, fiók és reklám nélkül',
-    dl_heading: 'PDF-OFD Pro v1.5.1 letöltése',
+    dl_heading: 'PDF-OFD Pro v1.5.2 letöltése',
     dl_sub: 'Önálló, azonnal használható telepítők. Nincs szükség további beállításra.',
     dl_rec_mac: 'Ajánlott újabb Macekhez',
     dl_rec_win: 'Ajánlott az Ön PC-jéhez',

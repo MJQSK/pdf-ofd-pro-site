@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['uz'] = {
     stat_boot: 'Bulut kutishisiz bir zumda mahalliy ishga tushish',
     stat_langs: 'Oʻrnatilgan tillar',
     stat_cost: 'Umrbod bepul, hisob va reklamasiz',
-    dl_heading: 'PDF-OFD Pro v1.5.1 yuklab olish',
+    dl_heading: 'PDF-OFD Pro v1.5.2 yuklab olish',
     dl_sub: 'Ishga tayyor mustaqil oʻrnatgichlar. Qoʻshimcha sozlash talab qilinmaydi.',
     dl_rec_mac: 'Zamonaviy Mac uchun tavsiya etiladi',
     dl_rec_win: 'Kompyuteringiz uchun tavsiya etiladi',

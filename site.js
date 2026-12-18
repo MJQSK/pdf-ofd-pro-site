@@ -259,7 +259,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151o';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152a';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];

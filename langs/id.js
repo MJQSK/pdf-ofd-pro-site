@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['id'] = {
     stat_boot: 'Buka lokal super cepat tanpa jeda cloud',
     stat_langs: 'Bahasa bawaan',
     stat_cost: 'Gratis selamanya, tanpa akun, tanpa iklan',
-    dl_heading: 'Unduh PDF-OFD Pro v1.5.1',
+    dl_heading: 'Unduh PDF-OFD Pro v1.5.2',
     dl_sub: 'Installer mandiri siap pakai. Tidak perlu pengaturan tambahan.',
     dl_rec_mac: 'Disarankan untuk Mac Baru',
     dl_rec_win: 'Disarankan untuk PC Anda',

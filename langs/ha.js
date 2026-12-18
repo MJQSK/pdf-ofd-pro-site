@@ -37,7 +37,7 @@ window.__PDF_OFD_SITE_LANGS__['ha'] = {
     stat_boot: 'Farawa nan take a na\'ura ba tare da jinkirin intanet ba',
     stat_langs: 'Harsunan da ke ciki',
     stat_cost: 'Kyauta har abada, ba asusu kuma ba talla',
-    dl_heading: 'Sauke PDF-OFD Pro v1.5.1',
+    dl_heading: 'Sauke PDF-OFD Pro v1.5.2',
     dl_sub: 'Manhajojin sakawa masu zaman kansu a shirye don amfani. Ba a buƙatar ƙarin saiti ba.',
     dl_rec_mac: 'An ba da shawarar wannan don sabbin Mac',
     dl_rec_win: 'An ba da shawarar wannan don kwamfutarka',
