@@ -172,11 +172,22 @@
     },
     fapiao: function () {
       var d = getPreviewData('fapiao');
+      var planeSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:5px" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg>';
+      var carSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:5px" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.7 10l-1.9-4.2C16.5 5.3 16 5 15.4 5H8.6c-.6 0-1.1.3-1.4.8L5.3 10l-1.8 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>';
       return (
         '<div class="p-head"><div><div class="p-title">' + escHtml(d.title) + '</div><div class="p-sub">' + escHtml(d.sub) + '</div></div><span class="stamp-green">' + escHtml(d.badge) + '</span></div>' +
         '<div class="p-box">' +
           d.rows.map(function (r) {
-            return '<div class="p-row"><span>' + escHtml(r[0]) + '</span><span class="p-amt" dir="ltr">' + escHtml(r[1]) + '</span></div>';
+            var label = String(r[0] || '');
+            var ico = '';
+            if (label.indexOf('✈') !== -1) {
+              ico = planeSvg;
+              label = label.replace(/✈️?\s*/g, '');
+            } else if (label.indexOf('🚕') !== -1) {
+              ico = carSvg;
+              label = label.replace(/🚕\s*/g, '');
+            }
+            return '<div class="p-row"><span>' + ico + escHtml(label) + '</span><span class="p-amt" dir="ltr">' + escHtml(r[1]) + '</span></div>';
           }).join('') +
         '</div>' +
         '<div class="p-foot"><span>' + escHtml(d.footLeft) + '</span><strong>' + escHtml(d.footRight) + '</strong></div>'
@@ -248,7 +259,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151n';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=151o';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];
