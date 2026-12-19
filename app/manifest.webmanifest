@@ -1,0 +1,106 @@
+{
+  "id": "./",
+  "name": "PDF-OFD Pro",
+  "short_name": "PDF-OFD Pro",
+  "description": "100% Local & Offline PDF and OFD e-Fapiao Suite across 108 languages for Chromebook (ChromeOS).",
+  "start_url": "./index.html?source=chromebook-pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "orientation": "any",
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
+  "categories": [
+    "productivity",
+    "utilities",
+    "education",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./index.html?source=file-handler",
+      "name": "Open in PDF-OFD Pro",
+      "accept": {
+        "application/pdf": [
+          ".pdf"
+        ],
+        "application/ofd": [
+          ".ofd"
+        ],
+        "application/xml": [
+          ".xml"
+        ],
+        "text/xml": [
+          ".xml"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/webp": [
+          ".webp"
+        ]
+      },
+      "launch_type": "single-client"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Create Blank PDF",
+      "short_name": "Blank PDF",
+      "description": "Start a new blank A4 PDF document offline",
+      "url": "./index.html?action=blank",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "OFD & e-Fapiao Inspector",
+      "short_name": "OFD Ledger",
+      "description": "Inspect Chinese OFD and XML e-Fapiao invoices offline",
+      "url": "./index.html?action=ofd",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -519,17 +519,23 @@
     var cardX86 = document.getElementById('cardX86');
     var cardWin = document.getElementById('cardWin64');
     var cardLin = document.getElementById('cardLinux64');
+    var cardCros = document.getElementById('cardChromebook');
+    var cardAnd = document.getElementById('cardAndroid');
     var tagMac = document.getElementById('recTagMac');
     var tagWin = document.getElementById('recTagWin');
     var tagLin = document.getElementById('recTagLin');
+    var tagCros = document.getElementById('recTagCros');
+    var tagAnd = document.getElementById('recTagAnd');
     var pack = getPack(lang);
     var strings = (pack && pack.strings) || {};
-    var isMobile = /android|iphone|ipad|ipod|mobile|phone|tablet|harmonyos|openharmony/i.test(ua) ||
-      (ua.indexOf('macintosh') >= 0 && navigator.maxTouchPoints > 1);
-    var isWin = !isMobile && ua.indexOf('windows') >= 0;
-    var isLin = !isWin && !isMobile && ua.indexOf('linux') >= 0 &&
+    var isCrOS = /cros/i.test(ua);
+    var isAndroid = !isCrOS && /android/i.test(ua);
+    var isMobile = !isCrOS && (/android|iphone|ipad|ipod|mobile|phone|tablet|harmonyos|openharmony/i.test(ua) ||
+      (ua.indexOf('macintosh') >= 0 && navigator.maxTouchPoints > 1));
+    var isWin = !isCrOS && !isMobile && ua.indexOf('windows') >= 0;
+    var isLin = !isCrOS && !isWin && !isMobile && ua.indexOf('linux') >= 0 &&
       !/android|harmonyos|openharmony|mobile|phone|tablet|ipad|iphone|cros|aarch64|arm64|armv/i.test(ua);
-    var isMac = !isMobile && !isWin && !isLin && (ua.indexOf('macintosh') >= 0 || ua.indexOf('mac os x') >= 0);
+    var isMac = !isCrOS && !isMobile && !isWin && !isLin && (ua.indexOf('macintosh') >= 0 || ua.indexOf('mac os x') >= 0);
 
     var setCardPrimary = function (card, on) {
       if (!card) return;
@@ -541,14 +547,44 @@
       }
     };
 
-    if (isMobile) {
+    var clearAllRec = function () {
       setCardPrimary(cardArm, false);
       setCardPrimary(cardX86, false);
       setCardPrimary(cardWin, false);
       setCardPrimary(cardLin, false);
+      setCardPrimary(cardCros, false);
+      setCardPrimary(cardAnd, false);
       if (tagMac) tagMac.style.display = 'none';
       if (tagWin) tagWin.style.display = 'none';
       if (tagLin) tagLin.style.display = 'none';
+      if (tagCros) tagCros.style.display = 'none';
+      if (tagAnd) tagAnd.style.display = 'none';
+    };
+
+    if (isCrOS && cardCros) {
+      clearAllRec();
+      setCardPrimary(cardCros, true);
+      if (tagCros) tagCros.style.display = 'inline-block';
+      if (heroBtn) {
+        heroBtn.textContent = 'Open & Install on Chromebook →';
+        heroBtn.setAttribute('href', 'app/');
+      }
+      if (heroSec) {
+        heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
+      }
+    } else if (isAndroid && cardAnd) {
+      clearAllRec();
+      setCardPrimary(cardAnd, true);
+      if (tagAnd) tagAnd.style.display = 'inline-block';
+      if (heroBtn) {
+        heroBtn.textContent = 'Download Android .apk ↓';
+        heroBtn.setAttribute('href', '#cardAndroid');
+      }
+      if (heroSec) {
+        heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
+      }
+    } else if (isMobile) {
+      clearAllRec();
       if (heroBtn) {
         heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.2';
         heroBtn.setAttribute('href', '#downloads');
@@ -557,13 +593,9 @@
         heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
       }
     } else if (isWin && cardWin && cardArm) {
-      setCardPrimary(cardArm, false);
-      setCardPrimary(cardX86, false);
+      clearAllRec();
       setCardPrimary(cardWin, true);
-      setCardPrimary(cardLin, false);
-      if (tagMac) tagMac.style.display = 'none';
       if (tagWin) tagWin.style.display = 'inline-block';
-      if (tagLin) tagLin.style.display = 'none';
       if (heroBtn) {
         heroBtn.textContent = strings.win_cta_primary || 'Download for Windows 10/11 ↓';
         heroBtn.setAttribute('href', '#cardWin64');
@@ -572,12 +604,8 @@
         heroSec.textContent = strings.win_cta_all || 'All Platforms (Mac & Linux)';
       }
     } else if (isLin && cardLin && cardArm) {
-      setCardPrimary(cardArm, false);
-      setCardPrimary(cardX86, false);
-      setCardPrimary(cardWin, false);
+      clearAllRec();
       setCardPrimary(cardLin, true);
-      if (tagMac) tagMac.style.display = 'none';
-      if (tagWin) tagWin.style.display = 'none';
       if (tagLin) tagLin.style.display = 'inline-block';
       if (heroBtn) {
         heroBtn.textContent = strings.lin_cta_primary || 'Download for Linux (x86_64) ↓';
@@ -587,13 +615,8 @@
         heroSec.textContent = strings.lin_cta_all || 'All Platforms (Mac & Windows)';
       }
     } else if (isMac && macArch === 'x86' && cardX86 && cardArm) {
-      setCardPrimary(cardArm, false);
+      clearAllRec();
       setCardPrimary(cardX86, true);
-      setCardPrimary(cardWin, false);
-      setCardPrimary(cardLin, false);
-      if (tagMac) tagMac.style.display = 'none';
-      if (tagWin) tagWin.style.display = 'none';
-      if (tagLin) tagLin.style.display = 'none';
       if (heroBtn) {
         heroBtn.textContent = strings.dl_x86_btn || enOriginals.dl_x86_btn || 'Download Intel Mac .dmg ↓';
         heroBtn.setAttribute('href', '#cardX86');

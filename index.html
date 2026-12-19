@@ -31,7 +31,7 @@
     "@type": "SoftwareApplication",
     "name": "PDF-OFD Pro",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "macOS 13+, Windows 10, Windows 11, Linux x86_64",
+    "operatingSystem": "macOS 13+, Windows 10, Windows 11, Linux x86_64, ChromeOS, Android 8+",
     "softwareVersion": "1.5.2",
     "url": "https://mjqsk.github.io/pdf-ofd-pro-site/",
     "downloadUrl": "https://github.com/MJQSK/pdf-ofd-pro-site/releases/tag/v1.5.2",
@@ -364,10 +364,50 @@
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
+
+        <article class="dl-card" id="cardChromebook">
+          <span class="dl-rec-tag" id="recTagCros" style="display:none">Recommended for Your Chromebook</span>
+          <div class="dl-top">
+            <h3 class="dl-title">Chromebook (ChromeOS)</h3>
+            <span class="dl-ext" dir="ltr">Offline App</span>
+          </div>
+          <div class="dl-desc">
+            1-click installable offline app for personal and school-managed Chromebooks (Intel, AMD, and ARM). Works 100% offline with ChromeOS Files integration, direct Save, keyboard shortcuts, and 108 languages.
+          </div>
+          <div class="dl-meta" dir="ltr">
+            <span>4.0 MB cached</span>
+            <span>ChromeOS (All Models)</span>
+          </div>
+          <a class="btn btn-ghost" href="app/">Open &amp; Install Chromebook App →</a>
+          <a class="sha-btn" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-Chromebook-App.zip" style="text-decoration:none;">
+            <span dir="ltr">Offline Self-Host .zip (4.0 MB)</span>
+            <span>Download ↓</span>
+          </a>
+        </article>
+
+        <article class="dl-card" id="cardAndroid">
+          <span class="dl-rec-tag" id="recTagAnd" style="display:none">Recommended for Android</span>
+          <div class="dl-top">
+            <h3 class="dl-title">Android (Phones &amp; Tablets)</h3>
+            <span class="dl-ext" dir="ltr">.apk</span>
+          </div>
+          <div class="dl-desc">
+            Direct-install signed APK for Android 8+ phones and tablets. Zero network permission, built-in offline ML Kit OCR (Chinese &amp; Latin), PDF &amp; OFD viewer, signatures, red-pen grading, and 108 languages.
+          </div>
+          <div class="dl-meta" dir="ltr">
+            <span>14.8 MB</span>
+            <span>Android 8+</span>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-android-universal.apk">Download Android .apk ↓</a>
+          <button type="button" class="sha-btn" aria-label="Copy Android APK SHA-256 checksum" data-sha="bd91e7c3a620326718f48099b7a45a52723e4f94106b30b6472301e145ebd14c">
+            <span dir="ltr">SHA-256: bd91e7c3…5ebd14c</span>
+            <span data-i18n="copy_sha">Copy</span>
+          </button>
+        </article>
       </div>
 
       <div class="notice-box" data-i18n="dl_install_note">
-        <strong>Quick Install:</strong> On Mac, open the .dmg and drag PDF-OFD Pro into Applications (zero Gatekeeper warnings). On Windows, right-click the .zip, choose <strong>Extract All</strong>, and run <strong>Start PDF-OFD Pro.vbs</strong> (see <a href="support.html">Support</a> if SmartScreen appears). On Linux, extract the .tar.gz and run <strong>./start-pdf-ofd-pro.sh</strong> (or <strong>./install-desktop-shortcut.sh</strong> for an app menu launcher). By downloading, you agree to the <a href="terms.html">Terms &amp; Disclaimer</a>.
+        <strong>Quick Install:</strong> On Mac, open the .dmg and drag PDF-OFD Pro into Applications (zero Gatekeeper warnings). On Windows, right-click the .zip, choose <strong>Extract All</strong>, and run <strong>Start PDF-OFD Pro.vbs</strong> (see <a href="support.html">Support</a> if SmartScreen appears). On Linux, extract the .tar.gz and run <strong>./start-pdf-ofd-pro.sh</strong>. On Chromebook, open the <strong>Chromebook App</strong> and click <strong>Install</strong> in the top bar or Chrome address bar to pin it to your Shelf for 100% offline use. On Android, open the <strong>.apk</strong> to install directly. By downloading, you agree to the <a href="terms.html">Terms &amp; Disclaimer</a>.
       </div>
       <span class="sr-only" id="copyStatusLive" aria-live="polite"></span>
     </section>
@@ -617,6 +657,6 @@
     </div>
   </footer>
 
-  <script src="site.js?v=152f" defer></script>
+  <script src="site.js?v=152g" defer></script>
 </body>
 </html>

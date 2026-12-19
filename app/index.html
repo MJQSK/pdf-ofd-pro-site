@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PDF-OFD Pro - Chromebook Offline PDF &amp; OFD Suite</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="stylesheet" href="./mobile.css" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; connect-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' blob: data:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' blob: 'wasm-unsafe-eval'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./chromebook.css" />
+</head>
+<body data-lang="en">
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <img src="./logo-128.png" alt="PDF-OFD Pro" class="app-logo" />
+        <div class="title-stack">
+          <div class="doc-title-row">
+            <span class="doc-title" id="docTitle" data-no-i18n="true">PDF-OFD Pro</span>
+            <span class="dirty-dot" id="dirtyDot" hidden title="Unsaved changes"></span>
+          </div>
+          <span class="doc-subtitle" id="docSubtitle">100% Local · Offline Ready</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnChromeosInstall" type="button" class="chromeos-install-btn" hidden title="Install on Chromebook" aria-label="Install on Chromebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Install</span>
+        </button>
+        <button class="icon-btn primary" id="btnSaveShare" title="Save / Share" aria-label="Save / Share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </button>
+        <button class="icon-btn" id="btnThemeToggle" title="Switch Dark Gray / Light Gray Theme" aria-label="Switch Dark Gray / Light Gray Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18V3Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="icon-btn" id="btnLangToggle" title="Language / 语言 / 語言 / Язык" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList" data-no-i18n="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity="0.16"/><path d="M2.8 12h18.4"/><path d="M12 2.8a13.5 13.5 0 0 1 3.6 9.2A13.5 13.5 0 0 1 12 21.2 13.5 13.5 0 0 1 8.4 12 13.5 13.5 0 0 1 12 2.8Z"/></svg>
+          <span id="langBadgeText">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 108-Language Dropdown (bound automatically by ./i18n/i18n.js) -->
+    <div class="dropdown-menu lang-dropdown" id="langDropdown" data-no-i18n="true" aria-label="Interface Languages">
+      <div class="lang-search-wrap">
+        <input type="search" id="langSearchInput" class="lang-search-input" dir="auto" placeholder="Search 108 languages…" aria-label="Filter languages" autocomplete="off" />
+      </div>
+      <div class="lang-list" id="langList" role="listbox" aria-label="Languages">
+        <button class="menu-item active" data-lang="en" role="option" aria-selected="true"><span>English</span><span class="lang-chk">✓</span></button>
+        <button class="menu-item" data-lang="zh-Hans" role="option" aria-selected="false"><span>简体中文</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="zh-Hant" role="option" aria-selected="false"><span>繁體中文</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="yue" role="option" aria-selected="false"><span>粵語</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ru" role="option" aria-selected="false"><span>Русский</span><span class="lang-chk"></span></button>
+        <div class="menu-sep" role="separator"></div>
+        <button class="menu-item" data-lang="es" role="option" aria-selected="false"><span>Español</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="pt" role="option" aria-selected="false"><span>Português</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="fr" role="option" aria-selected="false"><span>Français</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="de" role="option" aria-selected="false"><span>Deutsch</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="it" role="option" aria-selected="false"><span>Italiano</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="nl" role="option" aria-selected="false"><span>Nederlands</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sv" role="option" aria-selected="false"><span>Svenska</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="da" role="option" aria-selected="false"><span>Dansk</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="no" role="option" aria-selected="false"><span>Norsk</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="fi" role="option" aria-selected="false"><span>Suomi</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="is" role="option" aria-selected="false"><span>Íslenska</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ga" role="option" aria-selected="false"><span>Gaeilge</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ca" role="option" aria-selected="false"><span>Català</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="eu" role="option" aria-selected="false"><span>Euskara</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="gl" role="option" aria-selected="false"><span>Galego</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mt" role="option" aria-selected="false"><span>Malti</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="pl" role="option" aria-selected="false"><span>Polski</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="cs" role="option" aria-selected="false"><span>Čeština</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sk" role="option" aria-selected="false"><span>Slovenčina</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="hu" role="option" aria-selected="false"><span>Magyar</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ro" role="option" aria-selected="false"><span>Română</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="bg" role="option" aria-selected="false"><span>Български</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="hr" role="option" aria-selected="false"><span>Hrvatski</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="bs" role="option" aria-selected="false"><span>Bosanski</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sl" role="option" aria-selected="false"><span>Slovenščina</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sr" role="option" aria-selected="false"><span>Srpski</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mk" role="option" aria-selected="false"><span>Македонски</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sq" role="option" aria-selected="false"><span>Shqip</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="lt" role="option" aria-selected="false"><span>Lietuvių</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="lv" role="option" aria-selected="false"><span>Latviešu</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="et" role="option" aria-selected="false"><span>Eesti</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="el" role="option" aria-selected="false"><span>Ελληνικά</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="tr" role="option" aria-selected="false"><span>Türkçe</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="az" role="option" aria-selected="false"><span>Azərbaycanca</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="uz" role="option" aria-selected="false"><span>Oʻzbek</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="kk" role="option" aria-selected="false"><span>Қазақша</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ky" role="option" aria-selected="false"><span>Кыргызча</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="tg" role="option" aria-selected="false"><span>Тоҷикӣ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="tk" role="option" aria-selected="false"><span>Türkmençe</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mn" role="option" aria-selected="false"><span>Монгол</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ka" role="option" aria-selected="false"><span>ქართული</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="hy" role="option" aria-selected="false"><span>Հայերեն</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ku" role="option" aria-selected="false"><span>Kurdî</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ja" role="option" aria-selected="false"><span>日本語</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ko" role="option" aria-selected="false"><span>한국어</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="id" role="option" aria-selected="false"><span>Bahasa Indonesia</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ms" role="option" aria-selected="false"><span>Bahasa Melayu</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="jv" role="option" aria-selected="false"><span>Basa Jawa</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="su" role="option" aria-selected="false"><span>Basa Sunda</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="tl" role="option" aria-selected="false"><span>Tagalog</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ceb" role="option" aria-selected="false"><span>Binisaya</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ilo" role="option" aria-selected="false"><span>Ilokano</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="hmn" role="option" aria-selected="false"><span>Hmoob</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mi" role="option" aria-selected="false"><span>Te Reo Māori</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="vi" role="option" aria-selected="false"><span>Tiếng Việt</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="th" role="option" aria-selected="false"><span>ไทย</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="lo" role="option" aria-selected="false"><span>ລາວ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="my" role="option" aria-selected="false"><span>မြန်မာဘာသာ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="km" role="option" aria-selected="false"><span>ខ្មែរ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="hi" role="option" aria-selected="false"><span>हिन्दी</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="bho" role="option" aria-selected="false"><span>भोजपुरी</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mai" role="option" aria-selected="false"><span>मैथिली</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="bn" role="option" aria-selected="false"><span>বাংলা</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="as" role="option" aria-selected="false"><span>অসমীয়া</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="or" role="option" aria-selected="false"><span>ଓଡ଼ିଆ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="pa" role="option" aria-selected="false"><span>ਪੰਜਾਬੀ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mr" role="option" aria-selected="false"><span>मराठी</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="gu" role="option" aria-selected="false"><span>ગુજરાતી</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="te" role="option" aria-selected="false"><span>తెలుగు</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ta" role="option" aria-selected="false"><span>தமிழ்</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="kn" role="option" aria-selected="false"><span>ಕನ್ನಡ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ml" role="option" aria-selected="false"><span>മലയാളം</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ne" role="option" aria-selected="false"><span>नेपाली</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="si" role="option" aria-selected="false"><span>සිංහල</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ar" lang="ar" role="option" aria-selected="false"><span dir="rtl">العربية</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="fa" lang="fa" role="option" aria-selected="false"><span dir="rtl">فارسی</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ps" lang="ps" role="option" aria-selected="false"><span dir="rtl">پښتو</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ur" lang="ur" role="option" aria-selected="false"><span dir="rtl">اردو</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sd" lang="sd" role="option" aria-selected="false"><span dir="rtl">سنڌي</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="he" lang="he" role="option" aria-selected="false"><span dir="rtl">עברית</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="af" role="option" aria-selected="false"><span>Afrikaans</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sw" role="option" aria-selected="false"><span>Kiswahili</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ha" role="option" aria-selected="false"><span>Hausa</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="yo" role="option" aria-selected="false"><span>Yorùbá</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ig" role="option" aria-selected="false"><span>Igbo</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ak" role="option" aria-selected="false"><span>Twi</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="wo" role="option" aria-selected="false"><span>Wolof</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ln" role="option" aria-selected="false"><span>Lingála</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="lg" role="option" aria-selected="false"><span>Luganda</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ny" role="option" aria-selected="false"><span>Chichewa</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="am" role="option" aria-selected="false"><span>አማርኛ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ti" role="option" aria-selected="false"><span>ትግርኛ</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="om" role="option" aria-selected="false"><span>Afaan Oromoo</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="so" role="option" aria-selected="false"><span>Soomaali</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="rw" role="option" aria-selected="false"><span>Kinyarwanda</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="zu" role="option" aria-selected="false"><span>isiZulu</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="xh" role="option" aria-selected="false"><span>isiXhosa</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="st" role="option" aria-selected="false"><span>Sesotho</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="sn" role="option" aria-selected="false"><span>chiShona</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="mg" role="option" aria-selected="false"><span>Malagasy</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="ht" role="option" aria-selected="false"><span>Kreyòl Ayisyen</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="qu" role="option" aria-selected="false"><span>Runasimi</span><span class="lang-chk"></span></button>
+        <button class="menu-item" data-lang="gn" role="option" aria-selected="false"><span>Avañe'ẽ</span><span class="lang-chk"></span></button>
+      </div>
+      <div class="lang-empty" id="langEmpty" role="status" aria-live="polite" hidden>No matching languages</div>
+    </div>
+
+    <!-- Hidden File Inputs for Browser / Fallback -->
+    <input type="file" id="openFileInput" hidden accept=".pdf,.ofd,.xml,.png,.jpg,.jpeg,.webp" />
+    <input type="file" id="combineFileInput" hidden multiple accept=".pdf,.png,.jpg,.jpeg,.webp" />
+    <input type="file" id="insertFileInput" hidden accept=".pdf,.png,.jpg,.jpeg,.webp" />
+    <input type="file" id="sigPhotoInput" hidden accept="image/png,image/jpeg,image/webp" />
+    <input type="file" id="ofdFileInput" hidden accept=".ofd,.xml" />
+
+    <!-- Main Workspace (6 Tab Views) -->
+    <main class="workspace">
+      <!-- 1. FILES TAB -->
+      <section class="tab-view active" id="view-files" data-view="files">
+        <div class="scroll-pane">
+          <div class="privacy-badge">
+            <div>
+              <div class="privacy-pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>100% Local · Zero Cloud Uploads</span>
+              </div>
+              <div class="muted">v1.5.2 · 108 Languages · PDF &amp; OFD</div>
+              <div id="chromeosOfflinePill" class="chromeos-offline-pill" data-no-i18n="true">100% Local · Chromebook Offline App</div>
+            </div>
+            <button class="btn btn-sm" id="btnOpenAbout">About</button>
+          </div>
+
+          <div class="section-card">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="action-grid">
+              <button class="hero-action primary" id="btnFilesOpen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span class="label">Open PDF / OFD / XML</span>
+                <span class="muted">PDF, OFD, XML, Images</span>
+              </button>
+              <button class="hero-action" id="btnFilesCombine">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><path d="M11 8h4a2 2 0 0 1 2 2v1"/></svg>
+                <span class="label">Combine Files into PDF…</span>
+                <span class="muted">Merge PDFs &amp; Photos</span>
+              </button>
+              <button class="hero-action" id="btnFilesBlank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                <span class="label">Create Blank PDF</span>
+                <span class="muted">Fresh A4 document</span>
+              </button>
+              <button class="hero-action" id="btnFilesOpenOfd">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+                <span class="label">OFD &amp; e-Fapiao</span>
+                <span class="muted">Inspect &amp; Ledger</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">
+              <span>Home &amp; Recent Files</span>
+              <button class="btn btn-sm" id="btnClearRecent">Clear</button>
+            </div>
+            <div id="recentFilesList"></div>
+          </div>
+          <div class="chromeos-shortcuts-bar" aria-label="Keyboard Shortcuts" data-no-i18n="true">
+            <span><kbd>Ctrl+O</kbd> Open</span>
+            <span><kbd>Ctrl+S</kbd> Save</span>
+            <span><kbd>Ctrl+F</kbd> Search</span>
+            <span><kbd>Ctrl+Z</kbd> Undo</span>
+            <span><kbd>Ctrl</kbd> + Scroll Zoom</span>
+            <span>Drag &amp; Drop PDF / OFD / XML anywhere</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. VIEW TAB -->
+      <section class="tab-view" id="view-view" data-view="view">
+        <div class="sub-toolbar">
+          <button class="chip-btn" id="btnZoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
+          <span class="zoom-label" id="zoomLabel" data-no-i18n="true">100%</span>
+          <button class="chip-btn" id="btnZoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+          <button class="chip-btn" id="btnZoomFit" title="Fit Width">Fit</button>
+          <button class="chip-btn" id="btnToggleSearch" title="Find text in PDF">Search</button>
+          <button class="chip-btn" id="btnComfortCycle" title="Reading Comfort: Normal / Sepia / Night Invert">Normal</button>
+          <button class="chip-btn" id="btnToggleReadAloud" title="Read Aloud">Read Aloud</button>
+          <button class="chip-btn" id="btnRunOcr" title="OCR">OCR</button>
+        </div>
+
+        <div class="ofd-banner" id="ofdConvertBanner" hidden>
+          <span>Viewing OFD / XML document locally</span>
+          <button class="btn btn-sm btn-primary" id="btnBannerOfdToPdf">Convert OFD to PDF</button>
+        </div>
+
+        <div class="search-bar" id="viewerSearchBar" hidden>
+          <input type="search" id="viewerSearchInput" placeholder="Find text in PDF…" aria-label="Find text in PDF" />
+          <span class="muted" id="viewerSearchCount" data-no-i18n="true">0/0</span>
+          <button class="btn btn-sm" id="btnSearchPrev" title="Previous">‹</button>
+          <button class="btn btn-sm" id="btnSearchNext" title="Next">›</button>
+          <button class="btn btn-sm" id="btnSearchClose" title="Close">✕</button>
+        </div>
+
+        <div class="read-aloud-bar" id="readAloudBar" hidden>
+          <button class="btn btn-sm btn-primary" id="btnTtsPlayPause">Play</button>
+          <button class="btn btn-sm" id="btnTtsStop">Stop</button>
+          <select id="ttsRateSelect" class="btn btn-sm" aria-label="Reading speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+          <span class="muted" id="ttsStatusText">Ready</span>
+        </div>
+
+        <div class="viewer-stage" id="viewerStage">
+          <div class="empty-stage" id="viewerEmpty">
+            <h3>No Document Open</h3>
+            <p class="muted">Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.</p>
+            <div class="row-wrap" style="justify-content:center;margin-top:12px;">
+              <button class="btn btn-primary" id="btnEmptyOpen">Open File</button>
+              <button class="btn" id="btnEmptyBlank">Create Blank PDF</button>
+            </div>
+          </div>
+          <div class="canvas-frame" id="viewerCanvasFrame" hidden>
+            <canvas id="viewerCanvas"></canvas>
+            <div id="viewerHighlightLayer" class="viewer-highlight-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="page-nav-bar" id="viewerPageNav">
+          <button class="btn btn-sm" id="btnPrevPage" title="Previous Page" aria-label="Previous Page">‹</button>
+          <span class="page-counter" id="pageCounter" data-no-i18n="true">0 / 0</span>
+          <input type="range" class="page-scrubber" id="pageScrubber" min="1" max="1" value="1" aria-label="Page scrubber" />
+          <button class="btn btn-sm" id="btnNextPage" title="Next Page" aria-label="Next Page">›</button>
+        </div>
+      </section>
+
+      <!-- 3. PAGES TAB (Organize Pages) -->
+      <section class="tab-view" id="view-pages" data-view="pages">
+        <div class="sub-toolbar">
+          <button class="chip-btn" id="btnPagesSelectAll">Select All</button>
+          <button class="chip-btn" id="btnPagesClearSel">Clear Selection</button>
+          <button class="chip-btn" id="btnPagesRotate">Rotate +90°</button>
+          <button class="chip-btn" id="btnPagesDup">Duplicate Page</button>
+          <button class="chip-btn" id="btnPagesDel">Delete Page</button>
+          <button class="chip-btn" id="btnPagesBlank">+ Blank</button>
+          <button class="chip-btn" id="btnPagesInsert">+ PDF/Img</button>
+          <button class="chip-btn" id="btnPagesExtract">Extract</button>
+          <button class="chip-btn" id="btnPagesUndo">Undo</button>
+        </div>
+        <div class="scroll-pane">
+          <div id="pagesEmptyMsg" class="empty-stage" hidden>
+            <h3>Organize Pages</h3>
+            <p class="muted">Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.</p>
+            <button class="btn btn-primary" id="btnPagesCreateBlank" style="margin-top:10px;">Create Blank PDF</button>
+          </div>
+          <div class="pages-grid" id="pagesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. SIGN TAB -->
+      <section class="tab-view" id="view-sign" data-view="sign">
+        <div class="sub-toolbar">
+          <button class="chip-btn active" id="btnNewSig">+ Add / Import Signature</button>
+          <span class="muted" id="sigHintText">Tap a signature to place it on the current page</span>
+        </div>
+        <div class="scroll-pane">
+          <div class="section-card">
+            <div class="section-title">
+              <span>Sign Yourself: Saved Signatures</span>
+              <span class="muted" id="sigCountBadge" data-no-i18n="true">0</span>
+            </div>
+            <div class="sig-vault-strip" id="sigVaultStrip"></div>
+          </div>
+
+          <div class="section-card" id="sigPlaceCard">
+            <div class="section-title">
+              <span class="row-wrap" style="gap:6px;">
+                <span>Placement Preview</span>
+                <span class="muted" data-no-i18n="true">(<span id="sigPageNum" data-no-i18n="true">1</span>)</span>
+              </span>
+              <div class="row-wrap">
+                <button class="btn btn-sm" id="btnSigPrevPg">‹</button>
+                <button class="btn btn-sm" id="btnSigNextPg">›</button>
+              </div>
+            </div>
+            <div style="display:flex;overflow:auto;padding:6px 0;">
+              <div class="sig-stage-wrap" id="sigStageWrap">
+                <canvas id="sigPageCanvas"></canvas>
+                <div class="sig-overlay-box" id="sigOverlayBox" hidden>
+                  <img id="sigOverlayImg" alt="Signature placement" />
+                </div>
+              </div>
+            </div>
+            <div class="row-wrap" style="margin-top:10px;justify-content:space-between;">
+              <label class="muted" style="display:flex;align-items:center;gap:8px;flex:1 1 160px;">
+                <span>Size</span>
+                <input type="range" id="sigScaleSlider" min="10" max="65" value="28" style="flex:1;" />
+                <span id="sigScaleVal" data-no-i18n="true">28%</span>
+              </label>
+              <div class="row-wrap">
+                <button class="btn btn-sm" id="btnSigCancel">Cancel</button>
+                <button class="btn btn-sm btn-primary" id="btnSigApply">Apply Signature</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GRADE TAB (Red-Pen Studio) -->
+      <section class="tab-view" id="view-grade" data-view="grade">
+        <div class="grade-strip">
+          <button class="chip-btn active" data-grade-tool="stamp">Stamp</button>
+          <button class="chip-btn" data-grade-tool="pen">Red Pen</button>
+          <button class="chip-btn" data-grade-tool="highlight">Highlight</button>
+          <button class="chip-btn" data-grade-tool="pan" id="btnGradePan">Pan</button>
+          <button class="chip-btn" data-grade-style="badge" id="btnStyleBadge">Badge</button>
+          <button class="chip-btn" data-grade-style="outline" id="btnStyleOutline">Outline</button>
+          <button class="chip-btn" data-grade-style="plain" id="btnStylePlain">Plain</button>
+          <button class="chip-btn" id="btnGradeUndo">Undo</button>
+          <button class="chip-btn" id="btnGradeClear">Clear</button>
+          <button class="btn btn-sm btn-ok" id="btnGradeSave">Save Marks to PDF</button>
+        </div>
+
+        <div class="grade-strip" id="gradeStampsBar">
+          <button class="stamp-chip active" data-stamp="+1">+1</button>
+          <button class="stamp-chip" data-stamp="+2">+2</button>
+          <button class="stamp-chip" data-stamp="+3">+3</button>
+          <button class="stamp-chip" data-stamp="+4">+4</button>
+          <button class="stamp-chip" data-stamp="1/2">1/2</button>
+          <button class="stamp-chip" data-stamp="✓">✓</button>
+          <button class="stamp-chip" data-stamp="✗">✗</button>
+          <button class="stamp-chip" data-stamp="?">?</button>
+          <button class="stamp-chip" data-stamp="EVALUATE +4">EVALUATE +4</button>
+          <input type="text" id="customStampInput" placeholder="Custom…" aria-label="Custom stamp text" style="width:110px;height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-chrome);" />
+          <button class="chip-btn" id="btnUseCustomStamp">Use</button>
+        </div>
+
+        <div class="grade-strip" style="justify-content:space-between;">
+          <div class="tally-pill" id="gradeTallyPill">
+            <span>Page: <strong id="gradePageTotal" data-no-i18n="true">0</strong></span>
+            <span>|</span>
+            <span>Doc: <strong id="gradeDocTotal" data-no-i18n="true">0</strong></span>
+          </div>
+          <div class="row-wrap">
+            <button class="btn btn-sm btn-danger" id="btnStampTotal">Stamp Total</button>
+            <button class="btn btn-sm" id="btnGradePrevPg">‹</button>
+            <span class="muted" id="gradePageLabel" data-no-i18n="true">1 / 1</span>
+            <button class="btn btn-sm" id="btnGradeNextPg">›</button>
+          </div>
+        </div>
+
+        <div class="viewer-stage" id="gradeStage">
+          <div class="empty-stage" id="gradeEmpty" hidden>
+            <h3>Red-Pen Grading Studio</h3>
+            <p class="muted">Open or create a PDF to stamp scores, draw red-pen feedback, and tally marks.</p>
+            <button class="btn btn-primary" id="btnGradeCreateBlank" style="margin-top:10px;">Create Blank PDF</button>
+          </div>
+          <div class="grade-stage-wrap" id="gradeStageWrap" hidden>
+            <canvas id="gradeBaseCanvas"></canvas>
+            <canvas id="gradeOverlayCanvas" class="grade-overlay-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. OFD / FAPIAO TAB -->
+      <section class="tab-view" id="view-ofd" data-view="ofd">
+        <div class="scroll-pane">
+          <div class="section-card">
+            <div class="section-title">
+              <span>OFD &amp; Chinese e-Fapiao Inspector</span>
+              <button class="btn btn-sm btn-primary" id="btnOfdOpenFile">Open .ofd / .xml</button>
+            </div>
+            <div id="ofdActiveCard">
+              <p class="muted">Open any Chinese e-Fapiao (.ofd or .xml) to extract invoice fields, render offline, convert to PDF, or add to your Reimbursement Ledger.</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">
+              <span>Fapiao Ledger</span>
+              <div class="row-wrap">
+                <button class="btn btn-sm btn-ok" id="btnLedgerCsv">Export CSV (Excel)</button>
+                <button class="btn btn-sm btn-primary" id="btnLedgerPdf">Export Summary PDF</button>
+                <button class="btn btn-sm" id="btnLedgerClear">Clear</button>
+              </div>
+            </div>
+            <div class="ledger-summary-bar">
+              <div class="ledger-stat">
+                <div class="fapiao-label">Invoices</div>
+                <div class="fapiao-val" id="ledgerCount" data-no-i18n="true">0</div>
+              </div>
+              <div class="ledger-stat">
+                <div class="fapiao-label">Subtotal / Tax</div>
+                <div class="fapiao-val" id="ledgerSubTax" data-no-i18n="true">¥0.00 / ¥0.00</div>
+              </div>
+              <div class="ledger-stat">
+                <div class="fapiao-label">Total</div>
+                <div class="fapiao-val" id="ledgerTotal" data-no-i18n="true" style="color:var(--ok-text);">¥0.00</div>
+              </div>
+            </div>
+            <div id="ledgerList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom 6-Tab Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-tab active" data-tab="files" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Files</span>
+      </button>
+      <button class="nav-tab" data-tab="view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>View</span>
+      </button>
+      <button class="nav-tab" data-tab="pages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Pages</span>
+      </button>
+      <button class="nav-tab" data-tab="sign">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        <span>Sign</span>
+      </button>
+      <button class="nav-tab" data-tab="grade">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Grade</span>
+      </button>
+      <button class="nav-tab" data-tab="ofd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+        <span>OFD</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Signature Creator -->
+  <div class="modal-backdrop" id="sigModal" role="dialog" aria-modal="true" aria-labelledby="sigModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="sigModalTitle">Create Signature</h2>
+        <button class="btn btn-sm" data-close-modal="sigModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="seg-tabs">
+          <button class="chip-btn active" data-sig-mode="draw">Draw</button>
+          <button class="chip-btn" data-sig-mode="type">Type</button>
+          <button class="chip-btn" data-sig-mode="photo">Photo</button>
+        </div>
+
+        <div id="sigModeDraw">
+          <canvas id="sigDrawCanvas" class="draw-pad-canvas"></canvas>
+          <div class="row-wrap" style="margin-top:8px;justify-content:space-between;">
+            <div class="row-wrap">
+              <button class="chip-btn active" data-sig-color="#111827">Black</button>
+              <button class="chip-btn" data-sig-color="#1d4ed8">Blue</button>
+              <button class="chip-btn" data-sig-color="#b91c1c">Red</button>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-sm" id="btnSigDrawUndo" data-i18n="Undo">Undo</button>
+              <button type="button" class="btn btn-sm" id="btnSigDrawClear">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sigModeType" hidden>
+          <input type="text" id="sigTypeInput" class="field-input" placeholder="Type your name…" />
+          <div style="margin-top:10px;background:#ffffff;border-radius:10px;padding:12px;text-align:center;">
+            <canvas id="sigTypePreview" width="420" height="110" style="max-width:100%;height:auto;"></canvas>
+          </div>
+        </div>
+
+        <div id="sigModePhoto" hidden>
+          <button class="btn btn-block" id="btnPickSigPhoto">Choose Signature Photo</button>
+          <label class="row-wrap sig-remove-bg-label" style="margin-top:10px;">
+            <input type="checkbox" id="sigRemoveBgCheck" checked />
+            <span>Remove white background (transparent PNG)</span>
+          </label>
+          <div style="margin-top:10px;background:repeating-conic-gradient(#d1d5db 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;border-radius:10px;padding:10px;min-height:110px;display:flex;align-items:center;justify-content:center;">
+            <img id="sigPhotoPreview" alt="Processed signature" style="max-width:100%;max-height:130px;display:none;" />
+            <span class="muted" id="sigPhotoPlaceholder">No photo selected</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="sigModal">Cancel</button>
+        <button class="btn btn-primary" id="btnSaveCreatedSig">Save to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OCR Results -->
+  <div class="modal-backdrop" id="ocrModal" role="dialog" aria-modal="true" aria-labelledby="ocrModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="ocrModalTitle">Offline OCR Results</h2>
+        <button class="btn btn-sm" data-close-modal="ocrModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" id="ocrStatusLabel" style="margin-top:0;">Extracted text from current page:</p>
+        <textarea id="ocrResultTextarea" class="ocr-textarea" placeholder="OCR text will appear here…"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btnOcrCopy">Copy Text</button>
+        <button class="btn btn-primary" id="btnOcrSavePdf">Save OCR Text as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Combine Files -->
+  <div class="modal-backdrop" id="combineModal" role="dialog" aria-modal="true" aria-labelledby="combineModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="combineModalTitle">Combine Files into PDF…</h2>
+        <button class="btn btn-sm" data-close-modal="combineModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="btn btn-block" id="btnCombineAddFiles">+ Add PDFs or Images</button>
+        <div id="combineQueueList" style="margin-top:10px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="combineModal">Cancel</button>
+        <button class="btn btn-primary" id="btnCombineRun">Combine &amp; Open</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Save / Share -->
+  <div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="saveModalTitle">Save &amp; Share</h2>
+        <button class="btn btn-sm" data-close-modal="saveModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="muted" for="saveFilenameInput">Filename</label>
+        <input type="text" id="saveFilenameInput" class="field-input" style="margin-top:4px;margin-bottom:12px;" />
+        <div class="row-wrap" style="flex-direction:column;align-items:stretch;">
+          <button class="btn btn-primary btn-block" id="btnDoSaveLocal">Save PDF Copy</button>
+          <button class="btn btn-block" id="btnDoShareNative">Share File</button>
+          <button class="btn btn-ok btn-block" id="btnDoExportOfdPdf" hidden>Convert OFD to PDF &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: About & Privacy -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="aboutModalTitle">About PDF-OFD Pro</h2>
+        <button class="btn btn-sm" data-close-modal="aboutModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <img src="./logo-128.png" alt="PDF-OFD Pro" style="width:48px;height:48px;border-radius:10px;" />
+          <div>
+            <div id="aboutAppTitle" style="font-size:16px;font-weight:700;" data-no-i18n="true">PDF-OFD Pro for Chromebook (ChromeOS)</div>
+            <div class="muted">v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads</div>
+          </div>
+        </div>
+        <p class="muted">All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and local PDF/OFD text extraction run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.</p>
+        <div class="fapiao-field" style="margin-top:10px;">
+          <div class="fapiao-label">Runtime Environment</div>
+          <div class="fapiao-val" id="aboutPlatformInfo" data-no-i18n="true">Chromebook (ChromeOS) · Offline PWA</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close-modal="aboutModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Local Offline Libraries (zero external CDNs) -->
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script src="./vendor/jszip.min.js"></script>
+  <div id="chromeosDropOverlay" class="chromeos-drop-overlay" aria-hidden="true">
+    <div class="chromeos-drop-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
+      <div class="chromeos-drop-title">Drop PDF, OFD, XML, or Image</div>
+      <div class="chromeos-drop-sub">Opens 100% locally on your Chromebook</div>
+    </div>
+  </div>
+  <script src="./chromebook.js"></script>
+  <script type="module" src="./mobile.js"></script>
+</body>
+</html>
