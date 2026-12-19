@@ -10,21 +10,40 @@
   <meta property="og:url" content="https://mjqsk.github.io/pdf-ofd-pro-site/" />
   <meta property="og:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac, Windows &amp; Linux" />
   <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, convert Office files, translate while keeping layout, run offline OCR, grade, and open OFD documents in 108 languages." />
-  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152e" />
+  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152f" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="PDF-OFD Pro v1.5.2 global PDF and OFD desktop suite preview card" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac, Windows &amp; Linux" />
   <meta name="twitter:description" content="100% local, zero subscription, zero ads. Complete PDF &amp; OFD suite in 108 languages for Mac, Windows, and Linux." />
-  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152e" />
+  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152f" />
   <meta name="theme-color" content="#322096" />
   <link rel="canonical" href="https://mjqsk.github.io/pdf-ofd-pro-site/" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
-  <link rel="stylesheet" href="styles.css?v=152e" />
+  <link rel="stylesheet" href="styles.css?v=152f" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PDF-OFD Pro",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS 13+, Windows 10, Windows 11, Linux x86_64",
+    "softwareVersion": "1.5.2",
+    "url": "https://mjqsk.github.io/pdf-ofd-pro-site/",
+    "downloadUrl": "https://github.com/MJQSK/pdf-ofd-pro-site/releases/tag/v1.5.2",
+    "image": "https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152f",
+    "description": "Free, 100% local PDF and OFD desktop suite for Mac, Windows, and Linux in 108 languages. Edit, e-sign, convert Office files, translate while preserving layout, run offline OCR, grade with red-pen tools, and open OFD documents.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -45,15 +64,16 @@
       </nav>
       <div class="nav-actions">
         <div class="lang-picker" id="langPicker">
-          <button type="button" class="lang-btn" id="btnLangMenu" aria-haspopup="listbox" aria-expanded="false" aria-controls="langDropdown" aria-label="Select language">
+          <button type="button" class="lang-btn" id="btnLangMenu" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList" aria-label="Select language">
             <svg class="lang-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span class="lang-btn-text">EN</span>
             <svg class="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Languages">
+          <div class="lang-dropdown" id="langDropdown">
             <div class="lang-search-wrap">
-              <input type="search" id="siteLangSearch" class="lang-search-input" placeholder="Search 108 languages…" aria-label="Filter languages" autocomplete="off" />
+              <input type="search" id="siteLangSearch" class="lang-search-input" dir="auto" placeholder="Search 108 languages…" aria-label="Filter languages" autocomplete="off" />
             </div>
+            <div class="lang-list" id="langList" role="listbox" aria-label="Languages">
             <button type="button" class="lang-option active" role="option" aria-selected="true" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-Hans"><span>简体中文</span><span class="lang-code">简</span></button>
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-Hant"><span>繁體中文</span><span class="lang-code">繁</span></button>
@@ -162,6 +182,8 @@
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ht"><span>Kreyòl Ayisyen</span><span class="lang-code">HT</span></button>
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="qu"><span>Runasimi</span><span class="lang-code">QU</span></button>
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="gn"><span>Avañe'ẽ</span><span class="lang-code">GN</span></button>
+            </div>
+            <div class="lang-empty" id="langEmpty" role="status" aria-live="polite" hidden>No matching languages</div>
           </div>
         </div>
         <a class="btn btn-primary btn-sm" href="#downloads" data-i18n="nav_get">Download Free</a>
@@ -213,7 +235,7 @@
             </div>
           </div>
           <div class="win-body">
-            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-sign" aria-live="polite" tabindex="0"></div>
+            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-sign" tabindex="0"></div>
             <div class="win-strip">
               <button type="button" class="win-chip active" data-preview="sign" aria-pressed="true">
                 <strong data-i18n="chip_sign_t">Edit &amp; Sign</strong>
@@ -240,7 +262,7 @@
     <!-- Metrics -->
     <section class="stats-bar" aria-label="Key benchmarks">
       <div class="stat">
-        <div class="stat-val green" dir="ltr">70.9 MB</div>
+        <div class="stat-val green" dir="ltr">59.0 MB</div>
         <div class="stat-lbl" data-i18n="stat_size">Compact notarized Mac app (all-in-one)</div>
       </div>
       <div class="stat">
@@ -275,12 +297,12 @@
             For all Apple M-series Macs (M1, M2, M3, M4, M5, and newer). Developer ID signed, Apple-notarized, with built-in Apple Vision OCR.
           </div>
           <div class="dl-meta" dir="ltr">
-            <span>70.9 MB</span>
+            <span>59.0 MB</span>
             <span>macOS 13+</span>
           </div>
           <a class="btn btn-primary" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-arm64-Shareable.dmg" data-i18n="dl_arm_btn">Download Apple Silicon .dmg ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy macOS Apple Silicon DMG SHA-256 checksum" data-sha="754bd09d0a66e56a87ca69502a521530edb51e1c8bac3ff83e836ace3e4a32b1">
-            <span dir="ltr">SHA-256: 754bd09d…e4a32b1</span>
+          <button type="button" class="sha-btn" aria-label="Copy macOS Apple Silicon DMG SHA-256 checksum" data-sha="33664a00da388327cbe4232e15fe10caedf4b4366c316b297fc93ac147d5209d">
+            <span dir="ltr">SHA-256: 33664a00…7d5209d</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -294,12 +316,12 @@
             For older Intel-based Macs (x86_64). Developer ID signed and Apple-notarized, with full native offline Apple Vision OCR.
           </div>
           <div class="dl-meta" dir="ltr">
-            <span>84.1 MB</span>
+            <span>70.8 MB</span>
             <span>macOS 13+</span>
           </div>
           <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-x86_64-Shareable.dmg" data-i18n="dl_x86_btn">Download Intel Mac .dmg ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy macOS Intel DMG SHA-256 checksum" data-sha="f457bb61a0a04f7e0a45088624f3327019e181bf2580f5b979aa9283b4f838dc">
-            <span dir="ltr">SHA-256: f457bb61…4f838dc</span>
+          <button type="button" class="sha-btn" aria-label="Copy macOS Intel DMG SHA-256 checksum" data-sha="d32ba508f0f203f37558bb8ec7634947707839ae6c8cc26a5b9fd9a9d9c635f6">
+            <span dir="ltr">SHA-256: d32ba508…9c635f6</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -314,12 +336,12 @@
             Portable 64-bit Windows bundle with RapidOCR ONNX models included. Extract all files first, then double-click Start PDF-OFD Pro.vbs.
           </div>
           <div class="dl-meta" dir="ltr">
-            <span>114.7 MB</span>
+            <span>109.4 MB</span>
             <span>Win 10 / 11 x64</span>
           </div>
           <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-win64-Shareable.zip" data-i18n="dl_win_btn">Download Windows .zip ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy Windows 64-bit ZIP SHA-256 checksum" data-sha="a237a5ca932d1f41345903b1f285f9930ffd12cf9b4fd1937f7bc351628fb9e7">
-            <span dir="ltr">SHA-256: a237a5ca…28fb9e7</span>
+          <button type="button" class="sha-btn" aria-label="Copy Windows 64-bit ZIP SHA-256 checksum" data-sha="34dfa7f2fadd6c20132a2ac8fd1adca7fb53af5aaca772ad6feef7cb1ec89fae">
+            <span dir="ltr">SHA-256: 34dfa7f2…ec89fae</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -333,12 +355,12 @@
             Self-contained portable Linux bundle with CPython 3.14 and offline RapidOCR ONNX models included. Extract and run ./start-pdf-ofd-pro.sh.
           </div>
           <div class="dl-meta" dir="ltr">
-            <span>166.4 MB</span>
+            <span>163.8 MB</span>
             <span>Linux x86_64 (glibc)</span>
           </div>
           <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-linux-x86_64-Shareable.tar.gz" data-i18n="dl_lin_btn">Download Linux .tar.gz ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy Linux 64-bit TAR.GZ SHA-256 checksum" data-sha="c8b1f95713a9b88d8d13f377962274f8e0d1b3613190d0438db7f8addfda4ef3">
-            <span dir="ltr">SHA-256: c8b1f957…fda4ef3</span>
+          <button type="button" class="sha-btn" aria-label="Copy Linux 64-bit TAR.GZ SHA-256 checksum" data-sha="72ec357cb2efcb06074ae0f538c2dab188928298f9c1add3876aa6ce079394e4">
+            <span dir="ltr">SHA-256: 72ec357c…79394e4</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -347,6 +369,7 @@
       <div class="notice-box" data-i18n="dl_install_note">
         <strong>Quick Install:</strong> On Mac, open the .dmg and drag PDF-OFD Pro into Applications (zero Gatekeeper warnings). On Windows, right-click the .zip, choose <strong>Extract All</strong>, and run <strong>Start PDF-OFD Pro.vbs</strong> (see <a href="support.html">Support</a> if SmartScreen appears). On Linux, extract the .tar.gz and run <strong>./start-pdf-ofd-pro.sh</strong> (or <strong>./install-desktop-shortcut.sh</strong> for an app menu launcher). By downloading, you agree to the <a href="terms.html">Terms &amp; Disclaimer</a>.
       </div>
+      <span class="sr-only" id="copyStatusLive" aria-live="polite"></span>
     </section>
 
     <!-- Features -->
@@ -412,7 +435,7 @@
           </div>
           <span class="pill green" data-i18n="lang_badge">108 Languages Built In</span>
         </div>
-        <div class="lang-pills" role="group" aria-label="Supported interface languages">
+        <div class="lang-pills lang-pills-collapsed" id="langPills" role="group" aria-label="Supported interface languages">
           <button type="button" class="lang-pill active" data-set-lang="en">English</button>
           <button type="button" class="lang-pill" data-set-lang="zh-Hans">简体中文</button>
           <button type="button" class="lang-pill" data-set-lang="zh-Hant">繁體中文</button>
@@ -422,105 +445,106 @@
           <button type="button" class="lang-pill" data-set-lang="fr">Français</button>
           <button type="button" class="lang-pill" data-set-lang="de">Deutsch</button>
           <button type="button" class="lang-pill" data-set-lang="it">Italiano</button>
-          <button type="button" class="lang-pill" data-set-lang="nl">Nederlands</button>
-          <button type="button" class="lang-pill" data-set-lang="sv">Svenska</button>
-          <button type="button" class="lang-pill" data-set-lang="da">Dansk</button>
-          <button type="button" class="lang-pill" data-set-lang="no">Norsk</button>
-          <button type="button" class="lang-pill" data-set-lang="fi">Suomi</button>
-          <button type="button" class="lang-pill" data-set-lang="is">Íslenska</button>
-          <button type="button" class="lang-pill" data-set-lang="ga">Gaeilge</button>
-          <button type="button" class="lang-pill" data-set-lang="ca">Català</button>
-          <button type="button" class="lang-pill" data-set-lang="eu">Euskara</button>
-          <button type="button" class="lang-pill" data-set-lang="gl">Galego</button>
-          <button type="button" class="lang-pill" data-set-lang="mt">Malti</button>
-          <button type="button" class="lang-pill" data-set-lang="pl">Polski</button>
-          <button type="button" class="lang-pill" data-set-lang="cs">Čeština</button>
-          <button type="button" class="lang-pill" data-set-lang="sk">Slovenčina</button>
-          <button type="button" class="lang-pill" data-set-lang="hu">Magyar</button>
-          <button type="button" class="lang-pill" data-set-lang="ro">Română</button>
-          <button type="button" class="lang-pill" data-set-lang="bg">Български</button>
-          <button type="button" class="lang-pill" data-set-lang="hr">Hrvatski</button>
-          <button type="button" class="lang-pill" data-set-lang="bs">Bosanski</button>
-          <button type="button" class="lang-pill" data-set-lang="sl">Slovenščina</button>
-          <button type="button" class="lang-pill" data-set-lang="sr">Srpski</button>
-          <button type="button" class="lang-pill" data-set-lang="mk">Македонски</button>
-          <button type="button" class="lang-pill" data-set-lang="sq">Shqip</button>
-          <button type="button" class="lang-pill" data-set-lang="lt">Lietuvių</button>
-          <button type="button" class="lang-pill" data-set-lang="lv">Latviešu</button>
-          <button type="button" class="lang-pill" data-set-lang="et">Eesti</button>
-          <button type="button" class="lang-pill" data-set-lang="el">Ελληνικά</button>
+          <button type="button" class="lang-pill" data-set-lang="nl" hidden>Nederlands</button>
+          <button type="button" class="lang-pill" data-set-lang="sv" hidden>Svenska</button>
+          <button type="button" class="lang-pill" data-set-lang="da" hidden>Dansk</button>
+          <button type="button" class="lang-pill" data-set-lang="no" hidden>Norsk</button>
+          <button type="button" class="lang-pill" data-set-lang="fi" hidden>Suomi</button>
+          <button type="button" class="lang-pill" data-set-lang="is" hidden>Íslenska</button>
+          <button type="button" class="lang-pill" data-set-lang="ga" hidden>Gaeilge</button>
+          <button type="button" class="lang-pill" data-set-lang="ca" hidden>Català</button>
+          <button type="button" class="lang-pill" data-set-lang="eu" hidden>Euskara</button>
+          <button type="button" class="lang-pill" data-set-lang="gl" hidden>Galego</button>
+          <button type="button" class="lang-pill" data-set-lang="mt" hidden>Malti</button>
+          <button type="button" class="lang-pill" data-set-lang="pl" hidden>Polski</button>
+          <button type="button" class="lang-pill" data-set-lang="cs" hidden>Čeština</button>
+          <button type="button" class="lang-pill" data-set-lang="sk" hidden>Slovenčina</button>
+          <button type="button" class="lang-pill" data-set-lang="hu" hidden>Magyar</button>
+          <button type="button" class="lang-pill" data-set-lang="ro" hidden>Română</button>
+          <button type="button" class="lang-pill" data-set-lang="bg" hidden>Български</button>
+          <button type="button" class="lang-pill" data-set-lang="hr" hidden>Hrvatski</button>
+          <button type="button" class="lang-pill" data-set-lang="bs" hidden>Bosanski</button>
+          <button type="button" class="lang-pill" data-set-lang="sl" hidden>Slovenščina</button>
+          <button type="button" class="lang-pill" data-set-lang="sr" hidden>Srpski</button>
+          <button type="button" class="lang-pill" data-set-lang="mk" hidden>Македонски</button>
+          <button type="button" class="lang-pill" data-set-lang="sq" hidden>Shqip</button>
+          <button type="button" class="lang-pill" data-set-lang="lt" hidden>Lietuvių</button>
+          <button type="button" class="lang-pill" data-set-lang="lv" hidden>Latviešu</button>
+          <button type="button" class="lang-pill" data-set-lang="et" hidden>Eesti</button>
+          <button type="button" class="lang-pill" data-set-lang="el" hidden>Ελληνικά</button>
           <button type="button" class="lang-pill" data-set-lang="tr">Türkçe</button>
-          <button type="button" class="lang-pill" data-set-lang="az">Azərbaycanca</button>
-          <button type="button" class="lang-pill" data-set-lang="uz">Oʻzbek</button>
-          <button type="button" class="lang-pill" data-set-lang="kk">Қазақша</button>
-          <button type="button" class="lang-pill" data-set-lang="ky">Кыргызча</button>
-          <button type="button" class="lang-pill" data-set-lang="tg">Тоҷикӣ</button>
-          <button type="button" class="lang-pill" data-set-lang="tk">Türkmençe</button>
-          <button type="button" class="lang-pill" data-set-lang="mn">Монгол</button>
-          <button type="button" class="lang-pill" data-set-lang="ka">ქართული</button>
-          <button type="button" class="lang-pill" data-set-lang="hy">Հայերեն</button>
-          <button type="button" class="lang-pill" data-set-lang="ku">Kurdî</button>
+          <button type="button" class="lang-pill" data-set-lang="az" hidden>Azərbaycanca</button>
+          <button type="button" class="lang-pill" data-set-lang="uz" hidden>Oʻzbek</button>
+          <button type="button" class="lang-pill" data-set-lang="kk" hidden>Қазақша</button>
+          <button type="button" class="lang-pill" data-set-lang="ky" hidden>Кыргызча</button>
+          <button type="button" class="lang-pill" data-set-lang="tg" hidden>Тоҷикӣ</button>
+          <button type="button" class="lang-pill" data-set-lang="tk" hidden>Türkmençe</button>
+          <button type="button" class="lang-pill" data-set-lang="mn" hidden>Монгол</button>
+          <button type="button" class="lang-pill" data-set-lang="ka" hidden>ქართული</button>
+          <button type="button" class="lang-pill" data-set-lang="hy" hidden>Հայերեն</button>
+          <button type="button" class="lang-pill" data-set-lang="ku" hidden>Kurdî</button>
           <button type="button" class="lang-pill" data-set-lang="ru">Русский</button>
           <button type="button" class="lang-pill" data-set-lang="ja">日本語</button>
           <button type="button" class="lang-pill" data-set-lang="ko">한국어</button>
           <button type="button" class="lang-pill" data-set-lang="id">Bahasa Indonesia</button>
-          <button type="button" class="lang-pill" data-set-lang="ms">Bahasa Melayu</button>
-          <button type="button" class="lang-pill" data-set-lang="jv">Basa Jawa</button>
-          <button type="button" class="lang-pill" data-set-lang="su">Basa Sunda</button>
-          <button type="button" class="lang-pill" data-set-lang="tl">Tagalog</button>
-          <button type="button" class="lang-pill" data-set-lang="ceb">Binisaya</button>
-          <button type="button" class="lang-pill" data-set-lang="ilo">Ilokano</button>
-          <button type="button" class="lang-pill" data-set-lang="hmn">Hmoob</button>
-          <button type="button" class="lang-pill" data-set-lang="mi">Te Reo Māori</button>
+          <button type="button" class="lang-pill" data-set-lang="ms" hidden>Bahasa Melayu</button>
+          <button type="button" class="lang-pill" data-set-lang="jv" hidden>Basa Jawa</button>
+          <button type="button" class="lang-pill" data-set-lang="su" hidden>Basa Sunda</button>
+          <button type="button" class="lang-pill" data-set-lang="tl" hidden>Tagalog</button>
+          <button type="button" class="lang-pill" data-set-lang="ceb" hidden>Binisaya</button>
+          <button type="button" class="lang-pill" data-set-lang="ilo" hidden>Ilokano</button>
+          <button type="button" class="lang-pill" data-set-lang="hmn" hidden>Hmoob</button>
+          <button type="button" class="lang-pill" data-set-lang="mi" hidden>Te Reo Māori</button>
           <button type="button" class="lang-pill" data-set-lang="vi">Tiếng Việt</button>
           <button type="button" class="lang-pill" data-set-lang="th">ไทย</button>
-          <button type="button" class="lang-pill" data-set-lang="lo">ລາວ</button>
-          <button type="button" class="lang-pill" data-set-lang="my">မြန်မာဘာသာ</button>
-          <button type="button" class="lang-pill" data-set-lang="km">ខ្មែរ</button>
+          <button type="button" class="lang-pill" data-set-lang="lo" hidden>ລາວ</button>
+          <button type="button" class="lang-pill" data-set-lang="my" hidden>မြန်မာဘာသာ</button>
+          <button type="button" class="lang-pill" data-set-lang="km" hidden>ខ្មែរ</button>
           <button type="button" class="lang-pill" data-set-lang="hi">हिन्दी</button>
-          <button type="button" class="lang-pill" data-set-lang="bho">भोजपुरी</button>
-          <button type="button" class="lang-pill" data-set-lang="mai">मैथिली</button>
+          <button type="button" class="lang-pill" data-set-lang="bho" hidden>भोजपुरी</button>
+          <button type="button" class="lang-pill" data-set-lang="mai" hidden>मैथिली</button>
           <button type="button" class="lang-pill" data-set-lang="bn">বাংলা</button>
-          <button type="button" class="lang-pill" data-set-lang="as">অসমীয়া</button>
-          <button type="button" class="lang-pill" data-set-lang="or">ଓଡ଼ିଆ</button>
-          <button type="button" class="lang-pill" data-set-lang="pa">ਪੰਜਾਬੀ</button>
-          <button type="button" class="lang-pill" data-set-lang="mr">मराठी</button>
-          <button type="button" class="lang-pill" data-set-lang="gu">ગુજરાતી</button>
-          <button type="button" class="lang-pill" data-set-lang="te">తెలుగు</button>
-          <button type="button" class="lang-pill" data-set-lang="ta">தமிழ்</button>
-          <button type="button" class="lang-pill" data-set-lang="kn">ಕನ್ನಡ</button>
-          <button type="button" class="lang-pill" data-set-lang="ml">മലയാളം</button>
-          <button type="button" class="lang-pill" data-set-lang="ne">नेपाली</button>
-          <button type="button" class="lang-pill" data-set-lang="si">සිංහල</button>
+          <button type="button" class="lang-pill" data-set-lang="as" hidden>অসমীয়া</button>
+          <button type="button" class="lang-pill" data-set-lang="or" hidden>ଓଡ଼ିଆ</button>
+          <button type="button" class="lang-pill" data-set-lang="pa" hidden>ਪੰਜਾਬੀ</button>
+          <button type="button" class="lang-pill" data-set-lang="mr" hidden>मराठी</button>
+          <button type="button" class="lang-pill" data-set-lang="gu" hidden>ગુજરાતી</button>
+          <button type="button" class="lang-pill" data-set-lang="te" hidden>తెలుగు</button>
+          <button type="button" class="lang-pill" data-set-lang="ta" hidden>தமிழ்</button>
+          <button type="button" class="lang-pill" data-set-lang="kn" hidden>ಕನ್ನಡ</button>
+          <button type="button" class="lang-pill" data-set-lang="ml" hidden>മലയാളം</button>
+          <button type="button" class="lang-pill" data-set-lang="ne" hidden>नेपाली</button>
+          <button type="button" class="lang-pill" data-set-lang="si" hidden>සිංහල</button>
           <button type="button" class="lang-pill" data-set-lang="ar" dir="rtl">العربية</button>
-          <button type="button" class="lang-pill" data-set-lang="fa" dir="rtl">فارسی</button>
-          <button type="button" class="lang-pill" data-set-lang="ps" dir="rtl">پښتو</button>
-          <button type="button" class="lang-pill" data-set-lang="ur" dir="rtl">اردو</button>
-          <button type="button" class="lang-pill" data-set-lang="sd" dir="rtl">سنڌي</button>
-          <button type="button" class="lang-pill" data-set-lang="he" dir="rtl">עברית</button>
-          <button type="button" class="lang-pill" data-set-lang="af">Afrikaans</button>
+          <button type="button" class="lang-pill" data-set-lang="fa" dir="rtl" hidden>فارسی</button>
+          <button type="button" class="lang-pill" data-set-lang="ps" dir="rtl" hidden>پښتو</button>
+          <button type="button" class="lang-pill" data-set-lang="ur" dir="rtl" hidden>اردو</button>
+          <button type="button" class="lang-pill" data-set-lang="sd" dir="rtl" hidden>سنڌي</button>
+          <button type="button" class="lang-pill" data-set-lang="he" dir="rtl" hidden>עברית</button>
+          <button type="button" class="lang-pill" data-set-lang="af" hidden>Afrikaans</button>
           <button type="button" class="lang-pill" data-set-lang="sw">Kiswahili</button>
-          <button type="button" class="lang-pill" data-set-lang="ha">Hausa</button>
-          <button type="button" class="lang-pill" data-set-lang="yo">Yorùbá</button>
-          <button type="button" class="lang-pill" data-set-lang="ig">Igbo</button>
-          <button type="button" class="lang-pill" data-set-lang="ak">Twi</button>
-          <button type="button" class="lang-pill" data-set-lang="wo">Wolof</button>
-          <button type="button" class="lang-pill" data-set-lang="ln">Lingála</button>
-          <button type="button" class="lang-pill" data-set-lang="lg">Luganda</button>
-          <button type="button" class="lang-pill" data-set-lang="ny">Chichewa</button>
-          <button type="button" class="lang-pill" data-set-lang="am">አማርኛ</button>
-          <button type="button" class="lang-pill" data-set-lang="ti">ትግርኛ</button>
-          <button type="button" class="lang-pill" data-set-lang="om">Afaan Oromoo</button>
-          <button type="button" class="lang-pill" data-set-lang="so">Soomaali</button>
-          <button type="button" class="lang-pill" data-set-lang="rw">Kinyarwanda</button>
-          <button type="button" class="lang-pill" data-set-lang="zu">isiZulu</button>
-          <button type="button" class="lang-pill" data-set-lang="xh">isiXhosa</button>
-          <button type="button" class="lang-pill" data-set-lang="st">Sesotho</button>
-          <button type="button" class="lang-pill" data-set-lang="sn">chiShona</button>
-          <button type="button" class="lang-pill" data-set-lang="mg">Malagasy</button>
-          <button type="button" class="lang-pill" data-set-lang="ht">Kreyòl Ayisyen</button>
-          <button type="button" class="lang-pill" data-set-lang="qu">Runasimi</button>
-          <button type="button" class="lang-pill" data-set-lang="gn">Avañe'ẽ</button>
+          <button type="button" class="lang-pill" data-set-lang="ha" hidden>Hausa</button>
+          <button type="button" class="lang-pill" data-set-lang="yo" hidden>Yorùbá</button>
+          <button type="button" class="lang-pill" data-set-lang="ig" hidden>Igbo</button>
+          <button type="button" class="lang-pill" data-set-lang="ak" hidden>Twi</button>
+          <button type="button" class="lang-pill" data-set-lang="wo" hidden>Wolof</button>
+          <button type="button" class="lang-pill" data-set-lang="ln" hidden>Lingála</button>
+          <button type="button" class="lang-pill" data-set-lang="lg" hidden>Luganda</button>
+          <button type="button" class="lang-pill" data-set-lang="ny" hidden>Chichewa</button>
+          <button type="button" class="lang-pill" data-set-lang="am" hidden>አማርኛ</button>
+          <button type="button" class="lang-pill" data-set-lang="ti" hidden>ትግርኛ</button>
+          <button type="button" class="lang-pill" data-set-lang="om" hidden>Afaan Oromoo</button>
+          <button type="button" class="lang-pill" data-set-lang="so" hidden>Soomaali</button>
+          <button type="button" class="lang-pill" data-set-lang="rw" hidden>Kinyarwanda</button>
+          <button type="button" class="lang-pill" data-set-lang="zu" hidden>isiZulu</button>
+          <button type="button" class="lang-pill" data-set-lang="xh" hidden>isiXhosa</button>
+          <button type="button" class="lang-pill" data-set-lang="st" hidden>Sesotho</button>
+          <button type="button" class="lang-pill" data-set-lang="sn" hidden>chiShona</button>
+          <button type="button" class="lang-pill" data-set-lang="mg" hidden>Malagasy</button>
+          <button type="button" class="lang-pill" data-set-lang="ht" hidden>Kreyòl Ayisyen</button>
+          <button type="button" class="lang-pill" data-set-lang="qu" hidden>Runasimi</button>
+          <button type="button" class="lang-pill" data-set-lang="gn" hidden>Avañe'ẽ</button>
+          <button type="button" class="lang-pill lang-pill-toggle" id="btnToggleAllLangs" aria-expanded="false">+88 more (All 108)</button>
         </div>
         <div class="lang-meta-row">
           <div class="lang-meta-item"><strong data-i18n="lm_1_t">Layout-Preserving Translation</strong><span data-i18n="lm_1_s">In-place PDF, side-by-side bilingual spreads, and Word (.docx) export. Supports online engines or 100% offline local AI (Ollama / LM Studio).</span></div>
@@ -593,6 +617,6 @@
     </div>
   </footer>
 
-  <script src="site.js?v=152e" defer></script>
+  <script src="site.js?v=152f" defer></script>
 </body>
 </html>

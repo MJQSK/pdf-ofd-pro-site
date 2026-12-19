@@ -120,7 +120,7 @@ window.__PDF_OFD_SITE_LANGS__['ar'] = {
     translate: {
       title: 'ترجمة ثنائية اللغة جنباً إلى جنب',
       sub: 'تحافظ على أحجام الخطوط والبطاقات والجداول والألوان',
-      badge: 'من الإنجليزية إلى العربية',
+      badge: 'EN ← العربية',
       origLbl: 'الأصل',
       trLbl: 'المترجم',
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',

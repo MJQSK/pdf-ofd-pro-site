@@ -1,116 +1,125 @@
 /* PDF-OFD Pro Website: 108-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
 (function () {
   var lang = 'en';
+  var hasAppliedInitialLang = false;
+  var allLangPillsExpanded = false;
+  var macArch = null;
   var RTL_LANGS = { ar: true, fa: true, ps: true, ur: true, sd: true, he: true };
+  var FEATURED_PILLS = {
+    en: true, 'zh-Hans': true, 'zh-Hant': true, yue: true, es: true,
+    pt: true, fr: true, de: true, it: true, ru: true,
+    ja: true, ko: true, ar: true, hi: true, bn: true,
+    id: true, vi: true, th: true, tr: true, sw: true
+  };
   var LANG_META = {
-    'en': { short: 'EN', label: 'English' },
-    'zh-Hans': { short: '简体', label: '简体中文' },
-    'zh-Hant': { short: '繁體', label: '繁體中文' },
-    'yue': { short: '粵', label: '粵語' },
-    'es': { short: 'ES', label: 'Español' },
-    'pt': { short: 'PT', label: 'Português' },
-    'fr': { short: 'FR', label: 'Français' },
-    'de': { short: 'DE', label: 'Deutsch' },
-    'it': { short: 'IT', label: 'Italiano' },
-    'nl': { short: 'NL', label: 'Nederlands' },
-    'sv': { short: 'SV', label: 'Svenska' },
-    'da': { short: 'DA', label: 'Dansk' },
-    'no': { short: 'NO', label: 'Norsk' },
-    'fi': { short: 'FI', label: 'Suomi' },
-    'is': { short: 'IS', label: 'Íslenska' },
-    'ga': { short: 'GA', label: 'Gaeilge' },
-    'ca': { short: 'CA', label: 'Català' },
-    'eu': { short: 'EU', label: 'Euskara' },
-    'gl': { short: 'GL', label: 'Galego' },
-    'mt': { short: 'MT', label: 'Malti' },
-    'pl': { short: 'PL', label: 'Polski' },
-    'cs': { short: 'CS', label: 'Čeština' },
-    'sk': { short: 'SK', label: 'Slovenčina' },
-    'hu': { short: 'HU', label: 'Magyar' },
-    'ro': { short: 'RO', label: 'Română' },
-    'bg': { short: 'BG', label: 'Български' },
-    'hr': { short: 'HR', label: 'Hrvatski' },
-    'bs': { short: 'BS', label: 'Bosanski' },
-    'sl': { short: 'SL', label: 'Slovenščina' },
-    'sr': { short: 'SR', label: 'Srpski' },
-    'mk': { short: 'MK', label: 'Македонски' },
-    'sq': { short: 'SQ', label: 'Shqip' },
-    'lt': { short: 'LT', label: 'Lietuvių' },
-    'lv': { short: 'LV', label: 'Latviešu' },
-    'et': { short: 'ET', label: 'Eesti' },
-    'el': { short: 'EL', label: 'Ελληνικά' },
-    'tr': { short: 'TR', label: 'Türkçe' },
-    'az': { short: 'AZ', label: 'Azərbaycanca' },
-    'uz': { short: 'UZ', label: 'Oʻzbek' },
-    'kk': { short: 'KK', label: 'Қазақша' },
-    'ky': { short: 'KY', label: 'Кыргызча' },
-    'tg': { short: 'TG', label: 'Тоҷикӣ' },
-    'tk': { short: 'TK', label: 'Türkmençe' },
-    'mn': { short: 'MN', label: 'Монгол' },
-    'ka': { short: 'KA', label: 'ქართული' },
-    'hy': { short: 'HY', label: 'Հայերեն' },
-    'ku': { short: 'KU', label: 'Kurdî' },
-    'ru': { short: 'RU', label: 'Русский' },
-    'ja': { short: 'JA', label: '日本語' },
-    'ko': { short: 'KO', label: '한국어' },
-    'id': { short: 'ID', label: 'Bahasa Indonesia' },
-    'ms': { short: 'MS', label: 'Bahasa Melayu' },
-    'jv': { short: 'JV', label: 'Basa Jawa' },
-    'su': { short: 'SU', label: 'Basa Sunda' },
-    'tl': { short: 'TL', label: 'Tagalog' },
-    'ceb': { short: 'CEB', label: 'Binisaya' },
-    'ilo': { short: 'ILO', label: 'Ilokano' },
-    'hmn': { short: 'HMN', label: 'Hmoob' },
-    'mi': { short: 'MI', label: 'Te Reo Māori' },
-    'vi': { short: 'VI', label: 'Tiếng Việt' },
-    'th': { short: 'TH', label: 'ไทย' },
-    'lo': { short: 'LO', label: 'ລາວ' },
-    'my': { short: 'MY', label: 'မြန်မာဘာသာ' },
-    'km': { short: 'KM', label: 'ខ្មែរ' },
-    'hi': { short: 'HI', label: 'हिन्दी' },
-    'bho': { short: 'BHO', label: 'भोजपुरी' },
-    'mai': { short: 'MAI', label: 'मैथिली' },
-    'bn': { short: 'BN', label: 'বাংলা' },
-    'as': { short: 'AS', label: 'অসমীয়া' },
-    'or': { short: 'OR', label: 'ଓଡ଼ିଆ' },
-    'pa': { short: 'PA', label: 'ਪੰਜਾਬੀ' },
-    'mr': { short: 'MR', label: 'मराठी' },
-    'gu': { short: 'GU', label: 'ગુજરાતી' },
-    'te': { short: 'TE', label: 'తెలుగు' },
-    'ta': { short: 'TA', label: 'தமிழ்' },
-    'kn': { short: 'KN', label: 'ಕನ್ನಡ' },
-    'ml': { short: 'ML', label: 'മലയാളം' },
-    'ne': { short: 'NE', label: 'नेपाली' },
-    'si': { short: 'SI', label: 'සිංහල' },
-    'ar': { short: 'AR', label: 'العربية' },
-    'fa': { short: 'FA', label: 'فارسی' },
-    'ps': { short: 'PS', label: 'پښتو' },
-    'ur': { short: 'UR', label: 'اردو' },
-    'sd': { short: 'SD', label: 'سنڌي' },
-    'he': { short: 'HE', label: 'עברית' },
-    'af': { short: 'AF', label: 'Afrikaans' },
-    'sw': { short: 'SW', label: 'Kiswahili' },
-    'ha': { short: 'HA', label: 'Hausa' },
-    'yo': { short: 'YO', label: 'Yorùbá' },
-    'ig': { short: 'IG', label: 'Igbo' },
-    'ak': { short: 'AK', label: 'Twi' },
-    'wo': { short: 'WO', label: 'Wolof' },
-    'ln': { short: 'LN', label: 'Lingála' },
-    'lg': { short: 'LG', label: 'Luganda' },
-    'ny': { short: 'NY', label: 'Chichewa' },
-    'am': { short: 'AM', label: 'አማርኛ' },
-    'ti': { short: 'TI', label: 'ትግርኛ' },
-    'om': { short: 'OM', label: 'Afaan Oromoo' },
-    'so': { short: 'SO', label: 'Soomaali' },
-    'rw': { short: 'RW', label: 'Kinyarwanda' },
-    'zu': { short: 'ZU', label: 'isiZulu' },
-    'xh': { short: 'XH', label: 'isiXhosa' },
-    'st': { short: 'ST', label: 'Sesotho' },
-    'sn': { short: 'SN', label: 'chiShona' },
-    'mg': { short: 'MG', label: 'Malagasy' },
-    'ht': { short: 'HT', label: 'Kreyòl Ayisyen' },
-    'qu': { short: 'QU', label: 'Runasimi' },
-    'gn': { short: 'GN', label: 'Avañe\'ẽ' }
+    'en': { short: 'EN', label: 'English', en: 'English' },
+    'zh-Hans': { short: '简体', label: '简体中文', en: 'Chinese Simplified', aliases: 'mandarin zhongwen putonghua cn china' },
+    'zh-Hant': { short: '繁體', label: '繁體中文', en: 'Chinese Traditional', aliases: 'mandarin zhongwen tw taiwan' },
+    'yue': { short: '粵', label: '粵語', en: 'Cantonese', aliases: 'chinese yueyu guangdonghua' },
+    'es': { short: 'ES', label: 'Español', en: 'Spanish', aliases: 'castellano espanol' },
+    'pt': { short: 'PT', label: 'Português', en: 'Portuguese', aliases: 'portugues brazil brasil' },
+    'fr': { short: 'FR', label: 'Français', en: 'French', aliases: 'francais' },
+    'de': { short: 'DE', label: 'Deutsch', en: 'German', aliases: 'deutsch' },
+    'it': { short: 'IT', label: 'Italiano', en: 'Italian', aliases: 'italiano' },
+    'nl': { short: 'NL', label: 'Nederlands', en: 'Dutch', aliases: 'flemish nederlands' },
+    'sv': { short: 'SV', label: 'Svenska', en: 'Swedish', aliases: 'svenska' },
+    'da': { short: 'DA', label: 'Dansk', en: 'Danish', aliases: 'dansk' },
+    'no': { short: 'NO', label: 'Norsk', en: 'Norwegian', aliases: 'bokmal nynorsk norsk' },
+    'fi': { short: 'FI', label: 'Suomi', en: 'Finnish', aliases: 'suomi' },
+    'is': { short: 'IS', label: 'Íslenska', en: 'Icelandic', aliases: 'islenska' },
+    'ga': { short: 'GA', label: 'Gaeilge', en: 'Irish', aliases: 'gaelic gaeilge' },
+    'ca': { short: 'CA', label: 'Català', en: 'Catalan', aliases: 'valencian catala' },
+    'eu': { short: 'EU', label: 'Euskara', en: 'Basque', aliases: 'euskara' },
+    'gl': { short: 'GL', label: 'Galego', en: 'Galician', aliases: 'galego' },
+    'mt': { short: 'MT', label: 'Malti', en: 'Maltese', aliases: 'malti' },
+    'pl': { short: 'PL', label: 'Polski', en: 'Polish', aliases: 'polski' },
+    'cs': { short: 'CS', label: 'Čeština', en: 'Czech', aliases: 'cestina' },
+    'sk': { short: 'SK', label: 'Slovenčina', en: 'Slovak', aliases: 'slovencina' },
+    'hu': { short: 'HU', label: 'Magyar', en: 'Hungarian', aliases: 'magyar' },
+    'ro': { short: 'RO', label: 'Română', en: 'Romanian', aliases: 'moldovan romana' },
+    'bg': { short: 'BG', label: 'Български', en: 'Bulgarian', aliases: 'balgarski bulgarski' },
+    'hr': { short: 'HR', label: 'Hrvatski', en: 'Croatian', aliases: 'hrvatski' },
+    'bs': { short: 'BS', label: 'Bosanski', en: 'Bosnian', aliases: 'bosanski' },
+    'sl': { short: 'SL', label: 'Slovenščina', en: 'Slovenian', aliases: 'slovene slovenscina' },
+    'sr': { short: 'SR', label: 'Srpski', en: 'Serbian', aliases: 'srpski' },
+    'mk': { short: 'MK', label: 'Македонски', en: 'Macedonian', aliases: 'makedonski' },
+    'sq': { short: 'SQ', label: 'Shqip', en: 'Albanian', aliases: 'shqip' },
+    'lt': { short: 'LT', label: 'Lietuvių', en: 'Lithuanian', aliases: 'lietuviu' },
+    'lv': { short: 'LV', label: 'Latviešu', en: 'Latvian', aliases: 'latviesu' },
+    'et': { short: 'ET', label: 'Eesti', en: 'Estonian', aliases: 'eesti' },
+    'el': { short: 'EL', label: 'Ελληνικά', en: 'Greek', aliases: 'ellinika hellenic' },
+    'tr': { short: 'TR', label: 'Türkçe', en: 'Turkish', aliases: 'turkce' },
+    'az': { short: 'AZ', label: 'Azərbaycanca', en: 'Azerbaijani', aliases: 'azeri azerbaycanca' },
+    'uz': { short: 'UZ', label: 'Oʻzbek', en: 'Uzbek', aliases: 'ozbek uzbekcha' },
+    'kk': { short: 'KK', label: 'Қазақша', en: 'Kazakh', aliases: 'qazaqsha' },
+    'ky': { short: 'KY', label: 'Кыргызча', en: 'Kyrgyz', aliases: 'kirghiz kyrgyzcha' },
+    'tg': { short: 'TG', label: 'Тоҷикӣ', en: 'Tajik', aliases: 'tojiki' },
+    'tk': { short: 'TK', label: 'Türkmençe', en: 'Turkmen', aliases: 'turkmence' },
+    'mn': { short: 'MN', label: 'Монгол', en: 'Mongolian', aliases: 'mongol' },
+    'ka': { short: 'KA', label: 'ქართული', en: 'Georgian', aliases: 'kartuli' },
+    'hy': { short: 'HY', label: 'Հայերեն', en: 'Armenian', aliases: 'hayeren' },
+    'ku': { short: 'KU', label: 'Kurdî', en: 'Kurdish', aliases: 'kurmanji kurdi' },
+    'ru': { short: 'RU', label: 'Русский', en: 'Russian', aliases: 'russkiy' },
+    'ja': { short: 'JA', label: '日本語', en: 'Japanese', aliases: 'nihongo jp' },
+    'ko': { short: 'KO', label: '한국어', en: 'Korean', aliases: 'hangul hangugeo kr' },
+    'id': { short: 'ID', label: 'Bahasa Indonesia', en: 'Indonesian', aliases: 'bahasa indonesia' },
+    'ms': { short: 'MS', label: 'Bahasa Melayu', en: 'Malay', aliases: 'bahasa melayu malaysian' },
+    'jv': { short: 'JV', label: 'Basa Jawa', en: 'Javanese', aliases: 'basa jawa' },
+    'su': { short: 'SU', label: 'Basa Sunda', en: 'Sundanese', aliases: 'basa sunda' },
+    'tl': { short: 'TL', label: 'Tagalog', en: 'Filipino Tagalog', aliases: 'pilipino fil' },
+    'ceb': { short: 'CEB', label: 'Binisaya', en: 'Cebuano', aliases: 'bisaya binisaya visayan' },
+    'ilo': { short: 'ILO', label: 'Ilokano', en: 'Ilocano', aliases: 'ilokano iloko' },
+    'hmn': { short: 'HMN', label: 'Hmoob', en: 'Hmong', aliases: 'hmoob miao' },
+    'mi': { short: 'MI', label: 'Te Reo Māori', en: 'Maori', aliases: 'te reo maori' },
+    'vi': { short: 'VI', label: 'Tiếng Việt', en: 'Vietnamese', aliases: 'tieng viet' },
+    'th': { short: 'TH', label: 'ไทย', en: 'Thai', aliases: 'phasa thai' },
+    'lo': { short: 'LO', label: 'ລາວ', en: 'Lao', aliases: 'laotian phasa lao' },
+    'my': { short: 'MY', label: 'မြန်မာဘာသာ', en: 'Burmese Myanmar', aliases: 'myanmar' },
+    'km': { short: 'KM', label: 'ខ្មែរ', en: 'Khmer Cambodian', aliases: 'cambodia' },
+    'hi': { short: 'HI', label: 'हिन्दी', en: 'Hindi', aliases: 'indian' },
+    'bho': { short: 'BHO', label: 'भोजपुरी', en: 'Bhojpuri', aliases: 'bhojpuri' },
+    'mai': { short: 'MAI', label: 'मैथिली', en: 'Maithili', aliases: 'maithili' },
+    'bn': { short: 'BN', label: 'বাংলা', en: 'Bengali Bangla', aliases: 'bangladesh' },
+    'as': { short: 'AS', label: 'অসমীয়া', en: 'Assamese', aliases: 'asamiya' },
+    'or': { short: 'OR', label: 'ଓଡ଼ିଆ', en: 'Odia Oriya', aliases: 'odia oriya' },
+    'pa': { short: 'PA', label: 'ਪੰਜਾਬੀ', en: 'Punjabi Panjabi', aliases: 'punjabi panjabi' },
+    'mr': { short: 'MR', label: 'मराठी', en: 'Marathi', aliases: 'marathi' },
+    'gu': { short: 'GU', label: 'ગુજરાતી', en: 'Gujarati', aliases: 'gujarati' },
+    'te': { short: 'TE', label: 'తెలుగు', en: 'Telugu', aliases: 'telugu' },
+    'ta': { short: 'TA', label: 'தமிழ்', en: 'Tamil', aliases: 'tamil' },
+    'kn': { short: 'KN', label: 'ಕನ್ನಡ', en: 'Kannada', aliases: 'kannada' },
+    'ml': { short: 'ML', label: 'മലയാളം', en: 'Malayalam', aliases: 'malayalam' },
+    'ne': { short: 'NE', label: 'नेपाली', en: 'Nepali Nepalese', aliases: 'nepali' },
+    'si': { short: 'SI', label: 'සිංහල', en: 'Sinhala Sinhalese', aliases: 'sinhala' },
+    'ar': { short: 'AR', label: 'العربية', en: 'Arabic', aliases: 'arabiya' },
+    'fa': { short: 'FA', label: 'فارسی', en: 'Persian Farsi', aliases: 'dari iranian' },
+    'ps': { short: 'PS', label: 'پښتو', en: 'Pashto Pushto', aliases: 'afghan' },
+    'ur': { short: 'UR', label: 'اردو', en: 'Urdu', aliases: 'urdu' },
+    'sd': { short: 'SD', label: 'سنڌي', en: 'Sindhi', aliases: 'sindhi' },
+    'he': { short: 'HE', label: 'עברית', en: 'Hebrew', aliases: 'ivrit' },
+    'af': { short: 'AF', label: 'Afrikaans', en: 'Afrikaans', aliases: 'afrikaans' },
+    'sw': { short: 'SW', label: 'Kiswahili', en: 'Swahili', aliases: 'kiswahili' },
+    'ha': { short: 'HA', label: 'Hausa', en: 'Hausa', aliases: 'hausa' },
+    'yo': { short: 'YO', label: 'Yorùbá', en: 'Yoruba', aliases: 'yoruba' },
+    'ig': { short: 'IG', label: 'Igbo', en: 'Igbo', aliases: 'igbo' },
+    'ak': { short: 'AK', label: 'Twi', en: 'Akan Twi', aliases: 'fanti' },
+    'wo': { short: 'WO', label: 'Wolof', en: 'Wolof', aliases: 'wolof' },
+    'ln': { short: 'LN', label: 'Lingála', en: 'Lingala', aliases: 'lingala' },
+    'lg': { short: 'LG', label: 'Luganda', en: 'Luganda Ganda', aliases: 'ganda' },
+    'ny': { short: 'NY', label: 'Chichewa', en: 'Chichewa Nyanja', aliases: 'chewa' },
+    'am': { short: 'AM', label: 'አማርኛ', en: 'Amharic', aliases: 'ethiopian' },
+    'ti': { short: 'TI', label: 'ትግርኛ', en: 'Tigrinya', aliases: 'tigrigna' },
+    'om': { short: 'OM', label: 'Afaan Oromoo', en: 'Oromo', aliases: 'afaan oromoo' },
+    'so': { short: 'SO', label: 'Soomaali', en: 'Somali', aliases: 'soomaali' },
+    'rw': { short: 'RW', label: 'Kinyarwanda', en: 'Kinyarwanda', aliases: 'rwandan' },
+    'zu': { short: 'ZU', label: 'isiZulu', en: 'Zulu', aliases: 'isizulu' },
+    'xh': { short: 'XH', label: 'isiXhosa', en: 'Xhosa', aliases: 'isixhosa' },
+    'st': { short: 'ST', label: 'Sesotho', en: 'Sesotho Southern Sotho', aliases: 'sotho' },
+    'sn': { short: 'SN', label: 'chiShona', en: 'Shona', aliases: 'chishona' },
+    'mg': { short: 'MG', label: 'Malagasy', en: 'Malagasy', aliases: 'malagasy' },
+    'ht': { short: 'HT', label: 'Kreyòl Ayisyen', en: 'Haitian Creole', aliases: 'kreyol ayisyen' },
+    'qu': { short: 'QU', label: 'Runasimi', en: 'Quechua', aliases: 'runasimi' },
+    'gn': { short: 'GN', label: 'Avañe\'ẽ', en: 'Guarani', aliases: 'avanee' }
   };
 
   window.__PDF_OFD_SITE_LANGS__ = window.__PDF_OFD_SITE_LANGS__ || {};
@@ -174,6 +183,53 @@
 
   function hasOwn(obj, key) {
     return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function foldSearch(s) {
+    var str = String(s || '');
+    if (str.normalize) {
+      str = str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    return str.toLowerCase();
+  }
+
+  function setSafeNoteHtml(el, htmlStr) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = String(htmlStr || '');
+    var frag = document.createDocumentFragment();
+    var ALLOWED_TAGS = { STRONG: true, B: true, CODE: true, A: true };
+    var SAFE_HREF = /^(support|terms|privacy)\.html$/;
+    function walk(node, parent) {
+      for (var child = node.firstChild; child; child = child.nextSibling) {
+        if (child.nodeType === 3) {
+          parent.appendChild(document.createTextNode(child.nodeValue || ''));
+        } else if (child.nodeType === 1) {
+          var tag = child.tagName;
+          if (hasOwn(ALLOWED_TAGS, tag)) {
+            if (tag === 'A') {
+              var href = (child.getAttribute('href') || '').trim();
+              if (!SAFE_HREF.test(href)) {
+                walk(child, parent);
+                continue;
+              }
+              var a = document.createElement('a');
+              a.setAttribute('href', href);
+              walk(child, a);
+              parent.appendChild(a);
+            } else {
+              var safeEl = document.createElement(tag.toLowerCase());
+              walk(child, safeEl);
+              parent.appendChild(safeEl);
+            }
+          } else {
+            walk(child, parent);
+          }
+        }
+      }
+    }
+    walk(tpl.content, frag);
+    el.textContent = '';
+    el.appendChild(frag);
   }
 
   function getPack(code) {
@@ -283,9 +339,10 @@
     });
   }
 
-  function normalizeLang(code) {
-    if (!code) return 'en';
+  function matchSupportedLang(code) {
+    if (!code) return null;
     var c = String(code).trim();
+    if (!c) return null;
     if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
     if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
     if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
@@ -300,6 +357,21 @@
     if (base === 'tw') return 'ak';
     if (base === 'prs' || base === 'pes') return 'fa';
     if (hasOwn(LANG_META, base)) return base;
+    return null;
+  }
+
+  function normalizeLang(code) {
+    return matchSupportedLang(code) || 'en';
+  }
+
+  function detectBrowserLang() {
+    var list = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : (navigator.language ? [navigator.language] : []);
+    for (var i = 0; i < list.length; i++) {
+      var m = matchSupportedLang(list[i]);
+      if (m) return m;
+    }
     return 'en';
   }
 
@@ -312,17 +384,25 @@
       return pendingLoads[code];
     }
     var p = new Promise(function (resolve) {
+      var settled = false;
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152e';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152f';
       s.async = true;
-      s.onload = function () {
+      var finish = function (pack) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
         delete pendingLoads[code];
-        resolve(hasOwn(window.__PDF_OFD_SITE_LANGS__, code) ? window.__PDF_OFD_SITE_LANGS__[code] : null);
+        if (!pack && s.parentNode) s.parentNode.removeChild(s);
+        resolve(pack || null);
+      };
+      var timer = setTimeout(function () { finish(null); }, 10000);
+      s.onload = function () {
+        var pack = hasOwn(window.__PDF_OFD_SITE_LANGS__, code) ? window.__PDF_OFD_SITE_LANGS__[code] : null;
+        finish(pack);
       };
       s.onerror = function () {
-        delete pendingLoads[code];
-        if (s.parentNode) s.parentNode.removeChild(s);
-        resolve(null);
+        finish(null);
       };
       document.head.appendChild(s);
     });
@@ -335,6 +415,28 @@
     var btn = document.getElementById('btnLangMenu');
     if (dd) dd.classList.toggle('open', isOpen);
     if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  function syncLangPills(activeCode) {
+    var pillsWrap = document.getElementById('langPills');
+    var toggleBtn = document.getElementById('btnToggleAllLangs');
+    var hiddenCount = 0;
+    document.querySelectorAll('.lang-pill[data-set-lang]').forEach(function (pill) {
+      var code = pill.getAttribute('data-set-lang');
+      var on = code === activeCode;
+      pill.classList.toggle('active', on);
+      pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var shouldHide = !allLangPillsExpanded && !hasOwn(FEATURED_PILLS, code) && !on;
+      pill.hidden = shouldHide;
+      if (shouldHide) hiddenCount++;
+    });
+    if (pillsWrap) {
+      pillsWrap.classList.toggle('lang-pills-collapsed', !allLangPillsExpanded);
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', allLangPillsExpanded ? 'true' : 'false');
+      toggleBtn.textContent = allLangPillsExpanded ? 'Show fewer' : ('+' + hiddenCount + ' more (All 108)');
+    }
   }
 
   function updateLangControls(code) {
@@ -351,23 +453,28 @@
       opt.classList.toggle('active', on);
       opt.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    document.querySelectorAll('.lang-pill[data-set-lang]').forEach(function (pill) {
-      var on = pill.getAttribute('data-set-lang') === code;
-      pill.classList.toggle('active', on);
-      pill.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+    syncLangPills(code);
   }
 
   function applyLang(nextLang, persist) {
     captureOriginals();
     var target = normalizeLang(nextLang);
     var mySeq = ++langLoadSeq;
+    var btn = document.getElementById('btnLangMenu');
+    if (btn && target !== 'en') btn.setAttribute('aria-busy', 'true');
 
     loadLangPack(target).then(function (pack) {
       if (mySeq !== langLoadSeq) return;
+      if (btn) btn.setAttribute('aria-busy', 'false');
       var loadFailed = (target !== 'en' && !pack);
-      if (loadFailed) target = 'en';
+      if (loadFailed) {
+        if (hasAppliedInitialLang) {
+          return;
+        }
+        target = 'en';
+      }
       lang = target;
+      hasAppliedInitialLang = true;
       var strings = (pack && pack.strings) || {};
       var isRtl = !!RTL_LANGS[lang];
 
@@ -380,7 +487,7 @@
         var k = el.getAttribute('data-i18n');
         var val = (lang !== 'en' && hasOwn(strings, k)) ? strings[k] : (hasOwn(enOriginals, k) ? enOriginals[k] : null);
         if (val !== null) {
-          if (hasOwn(HTML_KEYS, k)) el.innerHTML = val;
+          if (hasOwn(HTML_KEYS, k)) setSafeNoteHtml(el, val);
           else el.textContent = val;
         }
       });
@@ -390,6 +497,16 @@
 
       if (persist !== false && !loadFailed) {
         try { localStorage.setItem('pdf_ofd_site_lang', lang); } catch (_) {}
+        try {
+          if (window.location.search && window.history && typeof window.history.replaceState === 'function') {
+            var sp = new URLSearchParams(window.location.search);
+            if (sp.has('lang')) {
+              sp.set('lang', lang);
+              var qs = sp.toString();
+              window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || ''));
+            }
+          }
+        } catch (_) {}
       }
     });
   }
@@ -399,6 +516,7 @@
     var heroBtn = document.getElementById('heroPrimaryBtn');
     var heroSec = document.getElementById('heroSecondaryBtn');
     var cardArm = document.getElementById('cardArm64');
+    var cardX86 = document.getElementById('cardX86');
     var cardWin = document.getElementById('cardWin64');
     var cardLin = document.getElementById('cardLinux64');
     var tagMac = document.getElementById('recTagMac');
@@ -406,8 +524,13 @@
     var tagLin = document.getElementById('recTagLin');
     var pack = getPack(lang);
     var strings = (pack && pack.strings) || {};
-    var isWin = ua.indexOf('windows') >= 0;
-    var isLin = !isWin && ua.indexOf('linux') >= 0 && ua.indexOf('android') < 0 && !/aarch64|arm64|armv/i.test(ua);
+    var isMobile = /android|iphone|ipad|ipod|mobile|phone|tablet|harmonyos|openharmony/i.test(ua) ||
+      (ua.indexOf('macintosh') >= 0 && navigator.maxTouchPoints > 1);
+    var isWin = !isMobile && ua.indexOf('windows') >= 0;
+    var isLin = !isWin && !isMobile && ua.indexOf('linux') >= 0 &&
+      !/android|harmonyos|openharmony|mobile|phone|tablet|ipad|iphone|cros|aarch64|arm64|armv/i.test(ua);
+    var isMac = !isMobile && !isWin && !isLin && (ua.indexOf('macintosh') >= 0 || ua.indexOf('mac os x') >= 0);
+
     var setCardPrimary = function (card, on) {
       if (!card) return;
       card.classList.toggle('recommended', on);
@@ -417,8 +540,25 @@
         b.classList.toggle('btn-ghost', !on);
       }
     };
-    if (isWin && cardWin && cardArm) {
+
+    if (isMobile) {
       setCardPrimary(cardArm, false);
+      setCardPrimary(cardX86, false);
+      setCardPrimary(cardWin, false);
+      setCardPrimary(cardLin, false);
+      if (tagMac) tagMac.style.display = 'none';
+      if (tagWin) tagWin.style.display = 'none';
+      if (tagLin) tagLin.style.display = 'none';
+      if (heroBtn) {
+        heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.2';
+        heroBtn.setAttribute('href', '#downloads');
+      }
+      if (heroSec) {
+        heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
+      }
+    } else if (isWin && cardWin && cardArm) {
+      setCardPrimary(cardArm, false);
+      setCardPrimary(cardX86, false);
       setCardPrimary(cardWin, true);
       setCardPrimary(cardLin, false);
       if (tagMac) tagMac.style.display = 'none';
@@ -433,6 +573,7 @@
       }
     } else if (isLin && cardLin && cardArm) {
       setCardPrimary(cardArm, false);
+      setCardPrimary(cardX86, false);
       setCardPrimary(cardWin, false);
       setCardPrimary(cardLin, true);
       if (tagMac) tagMac.style.display = 'none';
@@ -445,6 +586,29 @@
       if (heroSec) {
         heroSec.textContent = strings.lin_cta_all || 'All Platforms (Mac & Windows)';
       }
+    } else if (isMac && macArch === 'x86' && cardX86 && cardArm) {
+      setCardPrimary(cardArm, false);
+      setCardPrimary(cardX86, true);
+      setCardPrimary(cardWin, false);
+      setCardPrimary(cardLin, false);
+      if (tagMac) tagMac.style.display = 'none';
+      if (tagWin) tagWin.style.display = 'none';
+      if (tagLin) tagLin.style.display = 'none';
+      if (heroBtn) {
+        heroBtn.textContent = strings.dl_x86_btn || enOriginals.dl_x86_btn || 'Download Intel Mac .dmg ↓';
+        heroBtn.setAttribute('href', '#cardX86');
+      }
+    }
+
+    if (isMac && macArch === null && navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+      macArch = 'pending';
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (vals) {
+        var arch = String((vals && vals.architecture) || '').toLowerCase();
+        macArch = arch === 'x86' ? 'x86' : (arch === 'arm' ? 'arm' : '');
+        if (macArch === 'x86') highlightVisitorOS();
+      }).catch(function () {
+        macArch = '';
+      });
     }
   }
 
@@ -455,10 +619,15 @@
         ta.value = text;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.fontSize = '16px';
         ta.style.opacity = '0';
         ta.style.pointerEvents = 'none';
         document.body.appendChild(ta);
+        try { ta.focus({ preventScroll: true }); } catch (_) { ta.focus(); }
         ta.select();
+        ta.setSelectionRange(0, text.length);
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) resolve();
@@ -470,12 +639,12 @@
   }
 
   function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return legacyCopy(text);
-      });
+    if (!window.isSecureContext || !navigator.clipboard || !navigator.clipboard.writeText) {
+      return legacyCopy(text);
     }
-    return legacyCopy(text);
+    return navigator.clipboard.writeText(text).catch(function () {
+      return legacyCopy(text);
+    });
   }
 
   function init() {
@@ -508,15 +677,26 @@
     var langBtn = document.getElementById('btnLangMenu');
     var langDd = document.getElementById('langDropdown');
     var langSearch = document.getElementById('siteLangSearch');
+    var langEmpty = document.getElementById('langEmpty');
     if (langBtn && langDd) {
       var optEls = Array.prototype.slice.call(langDd.querySelectorAll('.lang-option'));
+      var optSearchIndex = optEls.map(function (o) {
+        var code = o.getAttribute('data-lang') || '';
+        var meta = LANG_META[code] || {};
+        return foldSearch([code, o.textContent || '', meta.label || '', meta.en || '', meta.aliases || ''].join(' '));
+      });
+      var getVisOpts = function () {
+        return optEls.filter(function (o) { return !o.hidden; });
+      };
       var filterSiteLangs = function (q) {
-        var needle = String(q || '').trim().toLowerCase();
-        optEls.forEach(function (o) {
-          var code = (o.getAttribute('data-lang') || '').toLowerCase();
-          var txt = (o.textContent || '').toLowerCase();
-          o.style.display = (!needle || code.indexOf(needle) !== -1 || txt.indexOf(needle) !== -1) ? '' : 'none';
+        var needle = foldSearch(String(q || '').trim());
+        var visCount = 0;
+        optEls.forEach(function (o, i) {
+          var match = !needle || optSearchIndex[i].indexOf(needle) !== -1;
+          o.hidden = !match;
+          if (match) visCount++;
         });
+        if (langEmpty) langEmpty.hidden = visCount > 0;
       };
       if (langSearch) {
         langSearch.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -525,11 +705,19 @@
           if (e.key === 'Escape') {
             setDropdownOpen(false);
             langBtn.focus();
+          } else if (e.key === 'ArrowDown') {
+            var visDown = getVisOpts();
+            if (visDown.length) {
+              e.preventDefault();
+              visDown[0].focus();
+            }
           } else if (e.key === 'Enter') {
-            var vis = optEls.find(function (o) { return o.style.display !== 'none'; });
-            if (vis) {
+            var visEnter = getVisOpts();
+            if (visEnter.length) {
+              e.preventDefault();
               setDropdownOpen(false);
-              var c = vis.getAttribute('data-lang');
+              langBtn.focus();
+              var c = visEnter[0].getAttribute('data-lang');
               if (c) applyLang(c, true);
             }
           }
@@ -543,19 +731,29 @@
           if (langSearch) { langSearch.value = ''; filterSiteLangs(''); }
           var activeOpt = langDd.querySelector('.lang-option.active') || optEls[0];
           if (activeOpt && activeOpt.scrollIntoView) activeOpt.scrollIntoView({ block: 'nearest' });
-          if (langSearch) setTimeout(function () { langSearch.focus(); }, 10);
-          else if (activeOpt) activeOpt.focus();
+          if (langSearch) {
+            if (!window.matchMedia || !window.matchMedia('(pointer: coarse)').matches) {
+              setTimeout(function () { langSearch.focus(); }, 10);
+            }
+          } else if (activeOpt) {
+            activeOpt.focus();
+          }
         }
       });
       langBtn.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
           setDropdownOpen(true);
-          var activeOpt = langDd.querySelector('.lang-option.active') || optEls[0];
-          if (activeOpt) activeOpt.focus();
+          if (langSearch) { langSearch.value = ''; filterSiteLangs(''); }
+          var visOpts = getVisOpts();
+          var activeOpt = langDd.querySelector('.lang-option.active:not([hidden])') || visOpts[0];
+          if (activeOpt) {
+            if (activeOpt.scrollIntoView) activeOpt.scrollIntoView({ block: 'nearest' });
+            activeOpt.focus();
+          }
         }
       });
-      optEls.forEach(function (opt, idx) {
+      optEls.forEach(function (opt) {
         opt.addEventListener('click', function () {
           var code = opt.getAttribute('data-lang');
           setDropdownOpen(false);
@@ -563,14 +761,25 @@
           if (code) applyLang(code, true);
         });
         opt.addEventListener('keydown', function (e) {
-          var next = null;
-          if (e.key === 'ArrowDown') next = (idx + 1) % optEls.length;
-          else if (e.key === 'ArrowUp') next = (idx - 1 + optEls.length) % optEls.length;
-          else if (e.key === 'Home') next = 0;
-          else if (e.key === 'End') next = optEls.length - 1;
-          if (next !== null) {
+          var visOpts = getVisOpts();
+          var vIdx = visOpts.indexOf(opt);
+          if (vIdx === -1) return;
+          if (e.key === 'ArrowDown') {
             e.preventDefault();
-            optEls[next].focus();
+            visOpts[(vIdx + 1) % visOpts.length].focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (vIdx === 0 && langSearch) {
+              langSearch.focus();
+            } else {
+              visOpts[(vIdx - 1 + visOpts.length) % visOpts.length].focus();
+            }
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            visOpts[0].focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            visOpts[visOpts.length - 1].focus();
           }
         });
       });
@@ -594,12 +803,25 @@
       });
     });
 
+    var toggleAllLangsBtn = document.getElementById('btnToggleAllLangs');
+    if (toggleAllLangsBtn) {
+      toggleAllLangsBtn.addEventListener('click', function () {
+        allLangPillsExpanded = !allLangPillsExpanded;
+        syncLangPills(lang);
+      });
+    }
+
+    var copyStatusLive = document.getElementById('copyStatusLive');
     document.querySelectorAll('.sha-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var sha = btn.getAttribute('data-sha') || '';
         var lbl = btn.querySelector('span:last-child');
         if (!sha) return;
         copyText(sha).then(function () {
+          if (copyStatusLive) {
+            copyStatusLive.textContent = '';
+            setTimeout(function () { copyStatusLive.textContent = 'SHA-256 copied'; }, 20);
+          }
           if (!lbl) return;
           var pack = getPack(lang);
           var strings = (pack && pack.strings) || {};
@@ -610,7 +832,9 @@
             var curStr = (curPack && curPack.strings) || {};
             lbl.textContent = curStr.copy_sha || 'Copy';
           }, 1600);
-        }).catch(function () {});
+        }).catch(function () {
+          try { window.prompt('SHA-256:', sha); } catch (_) {}
+        });
       });
     });
 
@@ -630,12 +854,15 @@
     if (urlLang) {
       var normUrl = normalizeLang(urlLang);
       if (normUrl !== 'en') applyLang(normUrl, false);
+      else hasAppliedInitialLang = true;
     } else if (saved) {
       var normSaved = normalizeLang(saved);
       if (normSaved !== 'en') applyLang(normSaved, false);
-    } else if (navigator.language) {
-      var normNav = normalizeLang(navigator.language);
+      else hasAppliedInitialLang = true;
+    } else {
+      var normNav = detectBrowserLang();
       if (normNav !== 'en') applyLang(normNav, false);
+      else hasAppliedInitialLang = true;
     }
   }
 

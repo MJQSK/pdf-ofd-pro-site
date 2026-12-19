@@ -120,7 +120,7 @@ window.__PDF_OFD_SITE_LANGS__['sd'] = {
     translate: {
       title: 'آمهون سامهون ٻه-لساني ترجمو',
       sub: 'فونٽ سائز، ڪارڊ، ٽيبل ۽ رنگ محفوظ رکي ٿو',
-      badge: 'EN → سنڌي',
+      badge: 'EN ← سنڌي',
       origLbl: 'اصل',
       trLbl: 'ترجمو ٿيل',
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',

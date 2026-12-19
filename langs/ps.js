@@ -120,7 +120,7 @@ window.__PDF_OFD_SITE_LANGS__['ps'] = {
     translate: {
       title: 'څنګ په څنګ دوه‌ژبیزه ژباړه',
       sub: 'د لیک اندازه، کارډونه، جدولونه او رنګونه خوندي ساتي',
-      badge: 'EN → پښتو',
+      badge: 'EN ← پښتو',
       origLbl: 'اصلي',
       trLbl: 'ژباړل شوی',
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',
