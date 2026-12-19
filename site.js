@@ -282,7 +282,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152c';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152d';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];
@@ -376,15 +376,20 @@
     var pack = getPack(lang);
     var strings = (pack && pack.strings) || {};
     var isWin = ua.indexOf('windows') >= 0;
-    var isLin = !isWin && ua.indexOf('linux') >= 0 && ua.indexOf('android') < 0;
+    var isLin = !isWin && ua.indexOf('linux') >= 0 && ua.indexOf('android') < 0 && !/aarch64|arm64|armv/i.test(ua);
+    var setCardPrimary = function (card, on) {
+      if (!card) return;
+      card.classList.toggle('recommended', on);
+      var b = card.querySelector('a.btn');
+      if (b) {
+        b.classList.toggle('btn-primary', on);
+        b.classList.toggle('btn-ghost', !on);
+      }
+    };
     if (isWin && cardWin && cardArm) {
-      cardArm.classList.remove('recommended');
-      cardWin.classList.add('recommended');
-      if (cardLin) cardLin.classList.remove('recommended');
-      var armBtn = cardArm.querySelector('a.btn');
-      var winBtn = cardWin.querySelector('a.btn');
-      if (armBtn) { armBtn.classList.remove('btn-primary'); armBtn.classList.add('btn-ghost'); }
-      if (winBtn) { winBtn.classList.remove('btn-ghost'); winBtn.classList.add('btn-primary'); }
+      setCardPrimary(cardArm, false);
+      setCardPrimary(cardWin, true);
+      setCardPrimary(cardLin, false);
       if (tagMac) tagMac.style.display = 'none';
       if (tagWin) tagWin.style.display = 'inline-block';
       if (tagLin) tagLin.style.display = 'none';
@@ -396,13 +401,9 @@
         heroSec.textContent = strings.win_cta_all || 'All Platforms (Mac & Linux)';
       }
     } else if (isLin && cardLin && cardArm) {
-      cardArm.classList.remove('recommended');
-      if (cardWin) cardWin.classList.remove('recommended');
-      cardLin.classList.add('recommended');
-      var armBtnL = cardArm.querySelector('a.btn');
-      var linBtn = cardLin.querySelector('a.btn');
-      if (armBtnL) { armBtnL.classList.remove('btn-primary'); armBtnL.classList.add('btn-ghost'); }
-      if (linBtn) { linBtn.classList.remove('btn-ghost'); linBtn.classList.add('btn-primary'); }
+      setCardPrimary(cardArm, false);
+      setCardPrimary(cardWin, false);
+      setCardPrimary(cardLin, true);
       if (tagMac) tagMac.style.display = 'none';
       if (tagWin) tagWin.style.display = 'none';
       if (tagLin) tagLin.style.display = 'inline-block';
@@ -475,15 +476,44 @@
 
     var langBtn = document.getElementById('btnLangMenu');
     var langDd = document.getElementById('langDropdown');
+    var langSearch = document.getElementById('siteLangSearch');
     if (langBtn && langDd) {
       var optEls = Array.prototype.slice.call(langDd.querySelectorAll('.lang-option'));
+      var filterSiteLangs = function (q) {
+        var needle = String(q || '').trim().toLowerCase();
+        optEls.forEach(function (o) {
+          var code = (o.getAttribute('data-lang') || '').toLowerCase();
+          var txt = (o.textContent || '').toLowerCase();
+          o.style.display = (!needle || code.indexOf(needle) !== -1 || txt.indexOf(needle) !== -1) ? '' : 'none';
+        });
+      };
+      if (langSearch) {
+        langSearch.addEventListener('click', function (e) { e.stopPropagation(); });
+        langSearch.addEventListener('input', function () { filterSiteLangs(langSearch.value); });
+        langSearch.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            setDropdownOpen(false);
+            langBtn.focus();
+          } else if (e.key === 'Enter') {
+            var vis = optEls.find(function (o) { return o.style.display !== 'none'; });
+            if (vis) {
+              setDropdownOpen(false);
+              var c = vis.getAttribute('data-lang');
+              if (c) applyLang(c, true);
+            }
+          }
+        });
+      }
       langBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         var willOpen = !langDd.classList.contains('open');
         setDropdownOpen(willOpen);
         if (willOpen) {
+          if (langSearch) { langSearch.value = ''; filterSiteLangs(''); }
           var activeOpt = langDd.querySelector('.lang-option.active') || optEls[0];
-          if (activeOpt) activeOpt.focus();
+          if (activeOpt && activeOpt.scrollIntoView) activeOpt.scrollIntoView({ block: 'nearest' });
+          if (langSearch) setTimeout(function () { langSearch.focus(); }, 10);
+          else if (activeOpt) activeOpt.focus();
         }
       });
       langBtn.addEventListener('keydown', function (e) {

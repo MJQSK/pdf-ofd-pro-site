@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mjqsk.github.io/pdf-ofd-pro-site/sitemap.xml

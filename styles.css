@@ -171,10 +171,11 @@ a:hover { text-decoration: underline; }
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  min-width: 196px;
-  max-height: 70vh;
+  min-width: 214px;
+  max-height: min(440px, 70vh);
   overflow-y: auto;
-  padding: 6px;
+  overscroll-behavior: contain;
+  padding: 0 6px 6px;
   border-radius: 12px;
   background: rgba(13, 18, 32, 0.98);
   border: 1px solid rgba(139, 124, 255, 0.36);
@@ -185,6 +186,31 @@ a:hover { text-decoration: underline; }
   flex-direction: column;
   gap: 2px;
   z-index: 60;
+}
+.lang-search-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(13, 18, 32, 0.98);
+  padding: 7px 2px 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  margin-bottom: 4px;
+}
+.lang-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 12.5px;
+  outline: none;
+}
+.lang-search-input:focus { border-color: rgba(139, 124, 255, 0.75); }
+[dir="rtl"] body,
+html[dir="rtl"] body {
+  font-family: "Geeza Pro", "SF Arabic", "Arial Hebrew", "Segoe UI", "Tahoma", "Noto Sans Arabic", system-ui, sans-serif;
 }
 [dir="rtl"] .lang-dropdown {
   right: auto;
@@ -946,7 +972,20 @@ a:hover { text-decoration: underline; }
   .nav-actions { gap: 6px; min-width: 0; }
   .lang-btn { padding: 5px 8px; font-size: 11.5px; }
   .btn { white-space: normal; text-align: center; line-height: 1.3; }
-  .nav-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; white-space: nowrap; max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
+  .nav-actions .btn-sm { display: inline-block; padding: 6px 9px; font-size: 11.5px; line-height: 1.25; white-space: nowrap; max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
+  .lang-dropdown,
+  [dir="rtl"] .lang-dropdown {
+    position: fixed;
+    top: 62px;
+    right: 12px;
+    left: auto;
+    width: min(260px, calc(100vw - 24px));
+    max-height: min(420px, calc(100dvh - 80px));
+  }
+  [dir="rtl"] .lang-dropdown {
+    right: auto;
+    left: 12px;
+  }
   .sha-btn { flex-wrap: wrap; }
   .win-top { height: auto; padding: 10px; justify-content: center; }
   .win-top .dots { display: none; }

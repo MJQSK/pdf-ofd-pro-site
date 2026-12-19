@@ -10,20 +10,21 @@
   <meta property="og:url" content="https://mjqsk.github.io/pdf-ofd-pro-site/" />
   <meta property="og:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac, Windows &amp; Linux" />
   <meta property="og:description" content="100% local, zero subscription, zero ads. Edit, e-sign, convert Office files, translate while keeping layout, run offline OCR, grade, and open OFD documents in 78 languages." />
-  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152c" />
+  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152d" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="PDF-OFD Pro v1.5.2 global PDF and OFD desktop suite preview card" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF-OFD Pro | Free Local PDF &amp; OFD Suite for Mac, Windows &amp; Linux" />
   <meta name="twitter:description" content="100% local, zero subscription, zero ads. Complete PDF &amp; OFD suite in 78 languages for Mac, Windows, and Linux." />
-  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152c" />
+  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152d" />
   <meta name="theme-color" content="#322096" />
   <link rel="canonical" href="https://mjqsk.github.io/pdf-ofd-pro-site/" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
-  <link rel="stylesheet" href="styles.css?v=152c" />
+  <link rel="stylesheet" href="styles.css?v=152d" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -50,6 +51,9 @@
             <svg class="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Languages">
+            <div class="lang-search-wrap">
+              <input type="search" id="siteLangSearch" class="lang-search-input" placeholder="Search 78 languages…" aria-label="Filter languages" autocomplete="off" />
+            </div>
             <button type="button" class="lang-option active" role="option" aria-selected="true" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-Hans"><span>简体中文</span><span class="lang-code">简</span></button>
             <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-Hant"><span>繁體中文</span><span class="lang-code">繁</span></button>
@@ -135,7 +139,7 @@
     </div>
   </header>
 
-  <main class="wrap" id="main-content">
+  <main class="wrap" id="main-content" tabindex="-1">
     <!-- Hero -->
     <section class="hero">
       <div class="hero-grid">
@@ -164,7 +168,7 @@
         </div>
 
         <!-- Interactive App Preview -->
-        <div class="win" aria-label="Interactive PDF-OFD Pro Preview">
+        <div class="win" role="region" aria-label="Interactive PDF-OFD Pro Preview">
           <div class="win-top">
             <div class="dots" aria-hidden="true">
               <span class="dot r"></span>
@@ -179,7 +183,7 @@
             </div>
           </div>
           <div class="win-body">
-            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-sign" tabindex="0"></div>
+            <div class="paper" id="previewPaper" role="tabpanel" aria-labelledby="tab-sign" aria-live="polite" tabindex="0"></div>
             <div class="win-strip">
               <button type="button" class="win-chip active" data-preview="sign" aria-pressed="true">
                 <strong data-i18n="chip_sign_t">Edit &amp; Sign</strong>
@@ -206,19 +210,19 @@
     <!-- Metrics -->
     <section class="stats-bar" aria-label="Key benchmarks">
       <div class="stat">
-        <div class="stat-val green">69.8 MB</div>
+        <div class="stat-val green" dir="ltr">69.7 MB</div>
         <div class="stat-lbl" data-i18n="stat_size">Compact notarized Mac app (all-in-one)</div>
       </div>
       <div class="stat">
-        <div class="stat-val violet">0.71 s</div>
+        <div class="stat-val violet" dir="ltr">0.71 s</div>
         <div class="stat-lbl" data-i18n="stat_boot">Fast local repeat startup (zero cloud lag)</div>
       </div>
       <div class="stat">
-        <div class="stat-val">78</div>
+        <div class="stat-val" dir="ltr">78</div>
         <div class="stat-lbl" data-i18n="stat_langs">Languages built in</div>
       </div>
       <div class="stat">
-        <div class="stat-val green">$0</div>
+        <div class="stat-val green" dir="ltr">$0</div>
         <div class="stat-lbl" data-i18n="stat_cost">Free forever, no account, no ads</div>
       </div>
     </section>
@@ -235,18 +239,18 @@
           <span class="dl-rec-tag" id="recTagMac" data-i18n="dl_rec_mac">Recommended for Newer Macs</span>
           <div class="dl-top">
             <h3 class="dl-title" data-i18n="dl_arm_t">macOS (Apple Silicon)</h3>
-            <span class="dl-ext">.dmg</span>
+            <span class="dl-ext" dir="ltr">.dmg</span>
           </div>
           <div class="dl-desc" data-i18n="dl_arm_d">
             For all Apple M-series Macs (M1, M2, M3, M4, M5, and newer). Developer ID signed, Apple-notarized, with built-in Apple Vision OCR.
           </div>
-          <div class="dl-meta">
-            <span>69.8 MB</span>
+          <div class="dl-meta" dir="ltr">
+            <span>69.7 MB</span>
             <span>macOS 13+</span>
           </div>
           <a class="btn btn-primary" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-arm64-Shareable.dmg" data-i18n="dl_arm_btn">Download Apple Silicon .dmg ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy macOS Apple Silicon DMG SHA-256 checksum" data-sha="2aead5f335eb0b678b27f0d664af3a5dcd1793c006ccf2845c09c1df1677ba92">
-            <span dir="ltr">SHA-256: 2aead5f3…677ba92</span>
+          <button type="button" class="sha-btn" aria-label="Copy macOS Apple Silicon DMG SHA-256 checksum" data-sha="fb5d26b1f0e9d6b5b02ca06c413c14815a36b142ad5df8485d46c4c28af585be">
+            <span dir="ltr">SHA-256: fb5d26b1…af585be</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -254,18 +258,18 @@
         <article class="dl-card" id="cardX86">
           <div class="dl-top">
             <h3 class="dl-title" data-i18n="dl_x86_t">macOS (Intel)</h3>
-            <span class="dl-ext">.dmg</span>
+            <span class="dl-ext" dir="ltr">.dmg</span>
           </div>
           <div class="dl-desc" data-i18n="dl_x86_d">
             For older Intel-based Macs (x86_64). Developer ID signed and Apple-notarized, with full native offline Apple Vision OCR.
           </div>
-          <div class="dl-meta">
-            <span>83.6 MB</span>
+          <div class="dl-meta" dir="ltr">
+            <span>78.7 MB</span>
             <span>macOS 13+</span>
           </div>
           <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-x86_64-Shareable.dmg" data-i18n="dl_x86_btn">Download Intel Mac .dmg ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy macOS Intel DMG SHA-256 checksum" data-sha="b6fdc66bcb29b9ad57b20b672cfa6bf32b3d8f692a803ee5ad2c161ee3e0afeb">
-            <span dir="ltr">SHA-256: b6fdc66b…3e0afeb</span>
+          <button type="button" class="sha-btn" aria-label="Copy macOS Intel DMG SHA-256 checksum" data-sha="97f2ad39c467be511696d524f345c799def3f25a467d51758155f986815ead5c">
+            <span dir="ltr">SHA-256: 97f2ad39…15ead5c</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -274,18 +278,18 @@
           <span class="dl-rec-tag" id="recTagWin" style="display:none" data-i18n="dl_rec_win">Recommended for Your PC</span>
           <div class="dl-top">
             <h3 class="dl-title" data-i18n="dl_win_t">Windows 10 / 11 (64-bit)</h3>
-            <span class="dl-ext">.zip</span>
+            <span class="dl-ext" dir="ltr">.zip</span>
           </div>
           <div class="dl-desc" data-i18n="dl_win_d">
             Portable 64-bit Windows bundle with RapidOCR ONNX models included. Extract all files first, then double-click Start PDF-OFD Pro.vbs.
           </div>
-          <div class="dl-meta">
-            <span>115.8 MB</span>
+          <div class="dl-meta" dir="ltr">
+            <span>114.3 MB</span>
             <span>Win 10 / 11 x64</span>
           </div>
           <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-win64-Shareable.zip" data-i18n="dl_win_btn">Download Windows .zip ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy Windows 64-bit ZIP SHA-256 checksum" data-sha="6ced403c2c069b2c7592d6b42775a5c16b377932ccbb415963744bb634f0f3bc">
-            <span dir="ltr">SHA-256: 6ced403c…4f0f3bc</span>
+          <button type="button" class="sha-btn" aria-label="Copy Windows 64-bit ZIP SHA-256 checksum" data-sha="c9c305acf5f83c72bd92b1d4297627434e7c953bf23254b7d3f49014cbc49be6">
+            <span dir="ltr">SHA-256: c9c305ac…bc49be6</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -293,18 +297,18 @@
           <span class="dl-rec-tag" id="recTagLin" style="display:none" data-i18n="dl_rec_lin">Recommended for Linux</span>
           <div class="dl-top">
             <h3 class="dl-title" data-i18n="dl_lin_t">Linux (64-bit x86_64)</h3>
-            <span class="dl-ext">.tar.gz</span>
+            <span class="dl-ext" dir="ltr">.tar.gz</span>
           </div>
           <div class="dl-desc" data-i18n="dl_lin_d">
             Self-contained portable Linux bundle with CPython 3.14 and offline RapidOCR ONNX models included. Extract and run ./start-pdf-ofd-pro.sh.
           </div>
-          <div class="dl-meta">
-            <span>177.3 MB</span>
+          <div class="dl-meta" dir="ltr">
+            <span>166.0 MB</span>
             <span>Linux x86_64 (glibc)</span>
           </div>
           <a class="btn btn-ghost" href="https://github.com/MJQSK/pdf-ofd-pro-site/releases/download/v1.5.2/PDF-OFD_Pro-1.5.2-linux-x86_64-Shareable.tar.gz" data-i18n="dl_lin_btn">Download Linux .tar.gz ↓</a>
-          <button type="button" class="sha-btn" aria-label="Copy Linux 64-bit TAR.GZ SHA-256 checksum" data-sha="cbec8dabb8f3913594a78495957ccc66bc037d024fe5c798b4b3ec521ace6441">
-            <span dir="ltr">SHA-256: cbec8dab…ace6441</span>
+          <button type="button" class="sha-btn" aria-label="Copy Linux 64-bit TAR.GZ SHA-256 checksum" data-sha="0791e42dd4140bb0b94cebdb588bcd553f9ae87fd7e193c18408b1e586fdc656">
+            <span dir="ltr">SHA-256: 0791e42d…6fdc656</span>
             <span data-i18n="copy_sha">Copy</span>
           </button>
         </article>
@@ -378,7 +382,7 @@
           </div>
           <span class="pill green" data-i18n="lang_badge">78 Languages Built In</span>
         </div>
-        <div class="lang-pills" aria-label="Supported interface languages">
+        <div class="lang-pills" role="group" aria-label="Supported interface languages">
           <button type="button" class="lang-pill active" data-set-lang="en">English</button>
           <button type="button" class="lang-pill" data-set-lang="zh-Hans">简体中文</button>
           <button type="button" class="lang-pill" data-set-lang="zh-Hant">繁體中文</button>
@@ -529,6 +533,6 @@
     </div>
   </footer>
 
-  <script src="site.js?v=152c" defer></script>
+  <script src="site.js?v=152d" defer></script>
 </body>
 </html>
