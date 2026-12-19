@@ -1,7 +1,7 @@
-/* PDF-OFD Pro Website: 55-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
+/* PDF-OFD Pro Website: 78-Language Switcher (Lazy-Loaded Packs + Auto RTL), Interactive Preview, OS Highlight & SHA-256 Copy */
 (function () {
   var lang = 'en';
-  var RTL_LANGS = { ar: true, fa: true, ur: true, he: true };
+  var RTL_LANGS = { ar: true, fa: true, ps: true, ur: true, sd: true, he: true };
   var LANG_META = {
     'en': { short: 'EN', label: 'English' },
     'zh-Hans': { short: '简体', label: '简体中文' },
@@ -19,34 +19,41 @@
     'fi': { short: 'FI', label: 'Suomi' },
     'pl': { short: 'PL', label: 'Polski' },
     'cs': { short: 'CS', label: 'Čeština' },
+    'sk': { short: 'SK', label: 'Slovenčina' },
     'hu': { short: 'HU', label: 'Magyar' },
     'ro': { short: 'RO', label: 'Română' },
+    'bg': { short: 'BG', label: 'Български' },
     'sr': { short: 'SR', label: 'Srpski' },
     'el': { short: 'EL', label: 'Ελληνικά' },
     'tr': { short: 'TR', label: 'Türkçe' },
     'az': { short: 'AZ', label: 'Azərbaycanca' },
     'uz': { short: 'UZ', label: 'Oʻzbek' },
     'kk': { short: 'KK', label: 'Қазақша' },
+    'ky': { short: 'KY', label: 'Кыргызча' },
+    'tg': { short: 'TG', label: 'Тоҷикӣ' },
+    'tk': { short: 'TK', label: 'Türkmençe' },
+    'mn': { short: 'MN', label: 'Монгол' },
+    'ka': { short: 'KA', label: 'ქართული' },
+    'hy': { short: 'HY', label: 'Հայերեն' },
+    'ku': { short: 'KU', label: 'Kurdî' },
     'ru': { short: 'RU', label: 'Русский' },
     'ja': { short: 'JA', label: '日本語' },
     'ko': { short: 'KO', label: '한국어' },
     'id': { short: 'ID', label: 'Bahasa Indonesia' },
     'ms': { short: 'MS', label: 'Bahasa Melayu' },
-    'af': { short: 'AF', label: 'Afrikaans' },
-    'sw': { short: 'SW', label: 'Kiswahili' },
-    'ha': { short: 'HA', label: 'Hausa' },
-    'yo': { short: 'YO', label: 'Yorùbá' },
-    'am': { short: 'AM', label: 'አማርኛ' },
-    'ar': { short: 'AR', label: 'العربية' },
-    'fa': { short: 'FA', label: 'فارسی' },
-    'ur': { short: 'UR', label: 'اردو' },
-    'he': { short: 'HE', label: 'עברית' },
+    'jv': { short: 'JV', label: 'Basa Jawa' },
+    'su': { short: 'SU', label: 'Basa Sunda' },
+    'tl': { short: 'TL', label: 'Tagalog' },
+    'ceb': { short: 'CEB', label: 'Binisaya' },
     'vi': { short: 'VI', label: 'Tiếng Việt' },
     'th': { short: 'TH', label: 'ไทย' },
     'lo': { short: 'LO', label: 'ລາວ' },
     'my': { short: 'MY', label: 'မြန်မာဘာသာ' },
+    'km': { short: 'KM', label: 'ខ្មែរ' },
     'hi': { short: 'HI', label: 'हिन्दी' },
     'bn': { short: 'BN', label: 'বাংলা' },
+    'as': { short: 'AS', label: 'অসমীয়া' },
+    'or': { short: 'OR', label: 'ଓଡ଼ିଆ' },
     'pa': { short: 'PA', label: 'ਪੰਜਾਬੀ' },
     'mr': { short: 'MR', label: 'मराठी' },
     'gu': { short: 'GU', label: 'ગુજરાતી' },
@@ -56,8 +63,24 @@
     'ml': { short: 'ML', label: 'മലയാളം' },
     'ne': { short: 'NE', label: 'नेपाली' },
     'si': { short: 'SI', label: 'සිංහල' },
-    'tl': { short: 'TL', label: 'Tagalog' },
-    'km': { short: 'KM', label: 'ខ្មែរ' }
+    'ar': { short: 'AR', label: 'العربية' },
+    'fa': { short: 'FA', label: 'فارسی' },
+    'ps': { short: 'PS', label: 'پښتو' },
+    'ur': { short: 'UR', label: 'اردو' },
+    'sd': { short: 'SD', label: 'سنڌي' },
+    'he': { short: 'HE', label: 'עברית' },
+    'af': { short: 'AF', label: 'Afrikaans' },
+    'sw': { short: 'SW', label: 'Kiswahili' },
+    'ha': { short: 'HA', label: 'Hausa' },
+    'yo': { short: 'YO', label: 'Yorùbá' },
+    'ig': { short: 'IG', label: 'Igbo' },
+    'am': { short: 'AM', label: 'አማርኛ' },
+    'om': { short: 'OM', label: 'Afaan Oromoo' },
+    'so': { short: 'SO', label: 'Soomaali' },
+    'rw': { short: 'RW', label: 'Kinyarwanda' },
+    'zu': { short: 'ZU', label: 'isiZulu' },
+    'sn': { short: 'SN', label: 'chiShona' },
+    'mg': { short: 'MG', label: 'Malagasy' }
   };
 
   window.__PDF_OFD_SITE_LANGS__ = window.__PDF_OFD_SITE_LANGS__ || {};
@@ -83,7 +106,7 @@
       origText: 'CloudBite Bakery is a fast-growing bakery chain known for flaky French-style morning pastries and specialty lattes.',
       trText: 'CloudBite 面包店是一家快速发展的连锁面包店，以酥脆的法式早餐糕点和特色拿铁闻名。',
       footLeft: 'In-Place PDF · Bilingual Spread · Word (.docx)',
-      footRight: '55 Native Languages'
+      footRight: '78 Native Languages'
     },
     grade: {
       title: 'Red-Pen Grading & 9 Subject Banks',
@@ -259,7 +282,7 @@
     }
     var p = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152a';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152c';
       s.async = true;
       s.onload = function () {
         delete pendingLoads[code];
@@ -346,25 +369,49 @@
     var heroSec = document.getElementById('heroSecondaryBtn');
     var cardArm = document.getElementById('cardArm64');
     var cardWin = document.getElementById('cardWin64');
+    var cardLin = document.getElementById('cardLinux64');
     var tagMac = document.getElementById('recTagMac');
     var tagWin = document.getElementById('recTagWin');
+    var tagLin = document.getElementById('recTagLin');
     var pack = getPack(lang);
     var strings = (pack && pack.strings) || {};
-    if (ua.indexOf('windows') >= 0 && cardWin && cardArm) {
+    var isWin = ua.indexOf('windows') >= 0;
+    var isLin = !isWin && ua.indexOf('linux') >= 0 && ua.indexOf('android') < 0;
+    if (isWin && cardWin && cardArm) {
       cardArm.classList.remove('recommended');
       cardWin.classList.add('recommended');
+      if (cardLin) cardLin.classList.remove('recommended');
       var armBtn = cardArm.querySelector('a.btn');
       var winBtn = cardWin.querySelector('a.btn');
       if (armBtn) { armBtn.classList.remove('btn-primary'); armBtn.classList.add('btn-ghost'); }
       if (winBtn) { winBtn.classList.remove('btn-ghost'); winBtn.classList.add('btn-primary'); }
       if (tagMac) tagMac.style.display = 'none';
       if (tagWin) tagWin.style.display = 'inline-block';
+      if (tagLin) tagLin.style.display = 'none';
       if (heroBtn) {
         heroBtn.textContent = strings.win_cta_primary || 'Download for Windows 10/11 ↓';
         heroBtn.setAttribute('href', '#cardWin64');
       }
       if (heroSec) {
-        heroSec.textContent = strings.win_cta_all || 'All Platforms (Apple Silicon & Intel Mac)';
+        heroSec.textContent = strings.win_cta_all || 'All Platforms (Mac & Linux)';
+      }
+    } else if (isLin && cardLin && cardArm) {
+      cardArm.classList.remove('recommended');
+      if (cardWin) cardWin.classList.remove('recommended');
+      cardLin.classList.add('recommended');
+      var armBtnL = cardArm.querySelector('a.btn');
+      var linBtn = cardLin.querySelector('a.btn');
+      if (armBtnL) { armBtnL.classList.remove('btn-primary'); armBtnL.classList.add('btn-ghost'); }
+      if (linBtn) { linBtn.classList.remove('btn-ghost'); linBtn.classList.add('btn-primary'); }
+      if (tagMac) tagMac.style.display = 'none';
+      if (tagWin) tagWin.style.display = 'none';
+      if (tagLin) tagLin.style.display = 'inline-block';
+      if (heroBtn) {
+        heroBtn.textContent = strings.lin_cta_primary || 'Download for Linux (x86_64) ↓';
+        heroBtn.setAttribute('href', '#cardLinux64');
+      }
+      if (heroSec) {
+        heroSec.textContent = strings.lin_cta_all || 'All Platforms (Mac & Windows)';
       }
     }
   }
