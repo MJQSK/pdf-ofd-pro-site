@@ -386,7 +386,7 @@
     var p = new Promise(function (resolve) {
       var settled = false;
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152f';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152h';
       s.async = true;
       var finish = function (pack) {
         if (settled) return;
@@ -522,6 +522,7 @@
     var cardCros = document.getElementById('cardChromebook');
     var cardAnd = document.getElementById('cardAndroid');
     var tagMac = document.getElementById('recTagMac');
+    var tagX86 = document.getElementById('recTagX86');
     var tagWin = document.getElementById('recTagWin');
     var tagLin = document.getElementById('recTagLin');
     var tagCros = document.getElementById('recTagCros');
@@ -555,33 +556,36 @@
       setCardPrimary(cardCros, false);
       setCardPrimary(cardAnd, false);
       if (tagMac) tagMac.style.display = 'none';
+      if (tagX86) tagX86.style.display = 'none';
       if (tagWin) tagWin.style.display = 'none';
       if (tagLin) tagLin.style.display = 'none';
       if (tagCros) tagCros.style.display = 'none';
       if (tagAnd) tagAnd.style.display = 'none';
     };
 
+    var allPlatformsLabel = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms';
+
     if (isCrOS && cardCros) {
       clearAllRec();
       setCardPrimary(cardCros, true);
       if (tagCros) tagCros.style.display = 'inline-block';
       if (heroBtn) {
-        heroBtn.textContent = 'Open & Install on Chromebook →';
+        heroBtn.textContent = strings.cros_cta_primary || 'Open & Install on Chromebook →';
         heroBtn.setAttribute('href', 'app/');
       }
       if (heroSec) {
-        heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
+        heroSec.textContent = allPlatformsLabel;
       }
     } else if (isAndroid && cardAnd) {
       clearAllRec();
       setCardPrimary(cardAnd, true);
       if (tagAnd) tagAnd.style.display = 'inline-block';
       if (heroBtn) {
-        heroBtn.textContent = 'Download Android .apk ↓';
+        heroBtn.textContent = strings.and_cta_primary || 'Download Android .apk ↓';
         heroBtn.setAttribute('href', '#cardAndroid');
       }
       if (heroSec) {
-        heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
+        heroSec.textContent = allPlatformsLabel;
       }
     } else if (isMobile) {
       clearAllRec();
@@ -590,7 +594,7 @@
         heroBtn.setAttribute('href', '#downloads');
       }
       if (heroSec) {
-        heroSec.textContent = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms (Mac, Win & Linux)';
+        heroSec.textContent = allPlatformsLabel;
       }
     } else if (isWin && cardWin && cardArm) {
       clearAllRec();
@@ -601,7 +605,7 @@
         heroBtn.setAttribute('href', '#cardWin64');
       }
       if (heroSec) {
-        heroSec.textContent = strings.win_cta_all || 'All Platforms (Mac & Linux)';
+        heroSec.textContent = allPlatformsLabel;
       }
     } else if (isLin && cardLin && cardArm) {
       clearAllRec();
@@ -612,14 +616,27 @@
         heroBtn.setAttribute('href', '#cardLinux64');
       }
       if (heroSec) {
-        heroSec.textContent = strings.lin_cta_all || 'All Platforms (Mac & Windows)';
+        heroSec.textContent = allPlatformsLabel;
       }
     } else if (isMac && macArch === 'x86' && cardX86 && cardArm) {
       clearAllRec();
       setCardPrimary(cardX86, true);
+      if (tagX86) tagX86.style.display = 'inline-block';
       if (heroBtn) {
         heroBtn.textContent = strings.dl_x86_btn || enOriginals.dl_x86_btn || 'Download Intel Mac .dmg ↓';
         heroBtn.setAttribute('href', '#cardX86');
+      }
+      if (heroSec) {
+        heroSec.textContent = allPlatformsLabel;
+      }
+    } else if (!isMac) {
+      clearAllRec();
+      if (heroBtn) {
+        heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.2';
+        heroBtn.setAttribute('href', '#downloads');
+      }
+      if (heroSec) {
+        heroSec.textContent = allPlatformsLabel;
       }
     }
 
@@ -835,7 +852,7 @@
     }
 
     var copyStatusLive = document.getElementById('copyStatusLive');
-    document.querySelectorAll('.sha-btn').forEach(function (btn) {
+    document.querySelectorAll('.sha-btn[data-sha]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var sha = btn.getAttribute('data-sha') || '';
         var lbl = btn.querySelector('span:last-child');

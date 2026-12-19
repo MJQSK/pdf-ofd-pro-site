@@ -10,17 +10,16 @@
   <meta property="og:url" content="https://mjqsk.github.io/pdf-ofd-pro-site/privacy.html" />
   <meta property="og:title" content="PDF-OFD Pro Privacy Policy" />
   <meta property="og:description" content="100% local document processing with zero telemetry, zero accounts, and zero ads." />
-  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152f" />
+  <meta property="og:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152h" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="PDF-OFD Pro v1.5.2 global PDF and OFD desktop suite preview card" />
+  <meta property="og:image:alt" content="PDF-OFD Pro v1.5.2 global PDF and OFD suite preview card" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF-OFD Pro Privacy Policy" />
   <meta name="twitter:description" content="100% local document processing with zero telemetry, zero accounts, and zero ads." />
-  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152f" />
+  <meta name="twitter:image" content="https://mjqsk.github.io/pdf-ofd-pro-site/og-preview.png?v=152h" />
   <meta name="theme-color" content="#322096" />
   <link rel="canonical" href="https://mjqsk.github.io/pdf-ofd-pro-site/privacy.html" />
-  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
@@ -65,7 +64,14 @@
       color: #e2e8f0;
       overflow-wrap: anywhere;
     }
-    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.16); font-size: 12.5px; color: #8b9ab5; }
+    footer {
+      max-width: 720px;
+      margin: 20px auto 0;
+      padding: 16px 4px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 12.5px;
+      color: #8b9ab5;
+    }
     @media (max-width: 640px) {
       body { padding: 18px 12px 44px; }
       main { padding: 20px 18px; border-radius: 12px; }
@@ -78,18 +84,23 @@
     <div class="top-bar">
       <div>
         <h1>PDF-OFD Pro Privacy Policy</h1>
-        <div class="meta" style="margin-bottom:0">Effective Date: December 19, 2026 · Platforms: Website, macOS, Windows &amp; Linux</div>
+        <div class="meta" style="margin-bottom:0">Effective Date: December 19, 2026 · Platforms: Website, macOS, Windows, Linux, Chromebook (ChromeOS) &amp; Android</div>
       </div>
       <a class="back-btn" href="index.html">← Back to Home</a>
     </div>
 
-    <p><strong>PDF-OFD Pro does not collect, track, sell, or share any personal data.</strong> No account, sign-in, license key, or cloud storage is required to use the application.</p>
+    <p><strong>PDF-OFD Pro does not collect, track, sell, or share any personal data.</strong> No account, sign-in, license key, or cloud storage is required to use the application on any platform.</p>
 
-    <h2>1. 100% Local Document Processing</h2>
-    <p>Opening, editing, signing, redacting, compressing, converting Office files, rendering OFD documents, running OCR (Apple Vision on macOS and RapidOCR on Windows and Linux), and managing your Fapiao Ledger all execute locally on your own computer. Your PDFs, invoices, signatures, and certificates are stored strictly on your own device (in <code>~/Library/Application Support/PDF-OFD Pro</code> on macOS, <code>%LOCALAPPDATA%\PDF-OFD Pro</code> on Windows, or <code>~/.local/share/pdf-ofd-pro</code> on Linux) and are never sent to the developer.</p>
+    <h2>1. 100% Local Document Processing Across All Platforms</h2>
+    <p>Opening, editing, signing, redacting, compressing, converting Office files, rendering OFD documents, running OCR (Apple Vision on macOS, RapidOCR on Windows and Linux, and ML Kit on Android), and managing your Fapiao Ledger all execute locally on your own device. Your PDFs, invoices, signatures, and certificates stay strictly on your own device and are never sent to the developer:</p>
+    <ul>
+      <li><strong>Desktop (macOS, Windows &amp; Linux):</strong> Saved locally in <code>~/Library/Application Support/PDF-OFD Pro</code> (macOS), <code>%LOCALAPPDATA%\PDF-OFD Pro</code> (Windows), or <code>~/.local/share/pdf-ofd-pro</code> (Linux).</li>
+      <li><strong>Chromebook Offline App (<code>/app/</code>):</strong> Uses your browser's local Service Worker Cache Storage to cache offline app assets and <code>localStorage</code> to save UI language and local preferences. Its Service Worker strictly blocks all outbound cross-origin network fetches, and all document processing stays in local ChromeOS memory and your chosen local files.</li>
+      <li><strong>Android APK:</strong> Requests <strong>zero <code>INTERNET</code> permission</strong> in its Android manifest. All PDF and OFD rendering, signatures, red-pen grading, and Google ML Kit OCR run 100% on-device with no network capability.</li>
+    </ul>
 
-    <h2>2. Optional User-Initiated Network Features</h2>
-    <p>PDF-OFD Pro works offline by default and never makes background phone-home calls. Network requests happen only when you explicitly click one of two optional features: (a) Document Translation using an online engine (sending only the selected text blocks directly to the chosen translation provider; for 100% offline translation, choose Local AI via Ollama / LM Studio), or (b) manual <strong>Check for Updates…</strong>, which queries the public GitHub Releases API to compare version numbers.</p>
+    <h2>2. Optional User-Initiated Network Features (Desktop Only)</h2>
+    <p>PDF-OFD Pro works offline by default and never makes background phone-home calls. On desktop builds (macOS, Windows, and Linux), network requests happen only when you explicitly click one of two optional features: (a) Document Translation using an online engine (sending only the selected text blocks directly to the chosen translation provider; for 100% offline translation, choose Local AI via Ollama / LM Studio), or (b) manual <strong>Check for Updates…</strong>, which queries the public GitHub Releases API to compare version numbers.</p>
 
     <h2>3. Zero Analytics, Tracking, or Advertising</h2>
     <ul>
@@ -105,8 +116,7 @@
       <li><a href="support.html">About, Downloads &amp; Support</a></li>
       <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
     </ul>
-
-    <footer>© 2026 PDF-OFD Pro. All rights reserved.</footer>
   </main>
+  <footer>© 2026 PDF-OFD Pro. All rights reserved.</footer>
 </body>
 </html>

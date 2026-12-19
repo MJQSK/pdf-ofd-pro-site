@@ -4,6 +4,20 @@
   --chromeos-rail-w: 80px;
 }
 
+/* Visually hidden screen-reader utility (for semantic landmarks such as h1) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Keyboard focus visibility for Chromebook Tab / shortcut navigation */
 button:focus-visible,
 input:focus-visible,

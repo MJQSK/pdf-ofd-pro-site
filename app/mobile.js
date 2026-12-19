@@ -2013,11 +2013,11 @@ async function handleRunOcr() {
       ta.placeholder = 'OCR text will appear here…';
     } else {
       if (!hasNativeOcr && b && b.kind === 'chromeos') {
-        lbl.textContent = `No embedded text found on Page ${targetPage}. Chromebook offline mode extracts selectable PDF/OFD text locally; scanned image-only OCR requires the macOS, Windows, iOS, Android, or HarmonyOS app.`;
+        lbl.textContent = `No embedded text found on Page ${targetPage}. Chromebook offline mode extracts selectable PDF/OFD text locally; scanned image-only OCR requires the macOS, Windows, Linux, or Android app.`;
       } else if (!hasNativeOcr) {
-        lbl.textContent = `No embedded text found on Page ${targetPage}. Browser offline mode extracts selectable PDF/OFD text locally; scanned image-only OCR requires the macOS, Windows, iOS, Android, or HarmonyOS app.`;
+        lbl.textContent = `No embedded text found on Page ${targetPage}. Browser offline mode extracts selectable PDF/OFD text locally; scanned image-only OCR requires the macOS, Windows, Linux, or Android app.`;
       } else {
-        lbl.textContent = `No text detected on Page ${targetPage}. On iOS/Android/HarmonyOS devices, on-device OCR scans image-only pages automatically.`;
+        lbl.textContent = `No text detected on Page ${targetPage}. Selectable text is extracted locally; scanned image-only pages require a native build with offline OCR.`;
       }
       ta.value = '';
       ta.placeholder = 'No text detected on this page.';
