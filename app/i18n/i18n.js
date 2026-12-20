@@ -1327,12 +1327,69 @@ export async function setLang(lang) {
   window.dispatchEvent(new CustomEvent('pdfofd-lang-changed', { detail: { lang, dir } }));
 }
 
-export function initI18n() {
-  let saved = 'en';
+export function matchSupportedLang(code) {
+  if (!code) return null;
+  const c = String(code).trim();
+  if (!c) return null;
+  if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
+  if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
+  if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+  if (SUPPORTED_LANGS.includes(c)) return c;
+  const base = c.toLowerCase().split(/[-_]/)[0];
+  if (base === 'zh') return 'zh-Hans';
+  if (base === 'fil') return 'tl';
+  if (base === 'in') return 'id';
+  if (base === 'nb' || base === 'nn') return 'no';
+  if (base === 'iw') return 'he';
+  if (base === 'sh') return 'sr';
+  if (base === 'tw') return 'ak';
+  if (base === 'prs' || base === 'pes') return 'fa';
+  if (base === 'ckb' || base === 'kmr') return 'ku';
+  if (SUPPORTED_LANGS.includes(base)) return base;
+  return null;
+}
+
+export function detectDeviceLang() {
+  const candidates = [];
   try {
-    const s = localStorage.getItem(LANG_STORAGE_KEY);
-    if (s && SUPPORTED_LANGS.includes(s)) saved = s;
+    if (typeof navigator !== 'undefined') {
+      if (Array.isArray(navigator.languages) && navigator.languages.length) {
+        candidates.push(...navigator.languages);
+      }
+      if (navigator.language) candidates.push(navigator.language);
+    }
+    if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+      const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+      if (intlLocale) candidates.push(intlLocale);
+    }
   } catch (_) {}
+  for (const tag of candidates) {
+    const matched = matchSupportedLang(tag);
+    if (matched) return matched;
+  }
+  return 'en';
+}
+
+export function initI18n() {
+  let saved = null;
+  try {
+    if (typeof window !== 'undefined' && window.location && window.location.search) {
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      const matchedQuery = matchSupportedLang(qLang);
+      if (matchedQuery) saved = matchedQuery;
+    }
+  } catch (_) {}
+
+  if (!saved) {
+    try {
+      const s = localStorage.getItem(LANG_STORAGE_KEY);
+      if (s && SUPPORTED_LANGS.includes(s)) saved = s;
+    } catch (_) {}
+  }
+
+  if (!saved) {
+    saved = detectDeviceLang();
+  }
 
   currentLang = saved;
   const dir = RTL_LANGS.has(currentLang) ? 'rtl' : 'ltr';

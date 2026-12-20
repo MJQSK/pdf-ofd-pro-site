@@ -1,6 +1,6 @@
 /* PDF-OFD Pro v1.5.2 - 100% Offline Chromebook (ChromeOS) Service Worker */
 /* Auto-generated manifest placeholders are filled by pdf_studio/build_chromebook.py */
-const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.2-69b36da5db';
+const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.2-42add2fe78';
 const CORE_PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
