@@ -305,6 +305,7 @@
   };
 
   var enOriginals = {};
+  var enSearchPh = null;
   var HTML_KEYS = { dl_install_note: true };
   var pendingLoads = {};
   var activePreview = 'sign';
@@ -318,6 +319,10 @@
         enOriginals[k] = hasOwn(HTML_KEYS, k) ? el.innerHTML : el.textContent;
       }
     });
+    if (enSearchPh === null) {
+      var searchEl = document.getElementById('siteLangSearch');
+      enSearchPh = (searchEl && searchEl.getAttribute('placeholder')) || 'Search 108 languages\u2026';
+    }
   }
 
   function renderPreview(key) {
@@ -344,13 +349,17 @@
     var c = String(code).trim();
     if (!c) return null;
     if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
-    if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
-    if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+    if (/^(zh|cmn)[-_]hans/i.test(c)) return 'zh-Hans';
+    if (/^(zh|cmn)[-_](hant|tw|hk|mo)/i.test(c)) return 'zh-Hant';
+    if (c === 'zh' || /^zh[-_](cn|sg)/i.test(c) || /^cmn([-_]|$)/i.test(c)) return 'zh-Hans';
     if (hasOwn(LANG_META, c)) return c;
     var base = c.toLowerCase().split(/[-_]/)[0];
-    if (base === 'zh') return 'zh-Hans';
+    if (base === 'zh' || base === 'cmn') return 'zh-Hans';
     if (base === 'fil') return 'tl';
     if (base === 'in') return 'id';
+    if (base === 'jw') return 'jv';
+    if (base === 'mo') return 'ro';
+    if (base === 'ckb' || base === 'kmr') return 'ku';
     if (base === 'nb' || base === 'nn') return 'no';
     if (base === 'iw') return 'he';
     if (base === 'sh') return 'sr';
@@ -365,14 +374,39 @@
   }
 
   function detectBrowserLang() {
-    var list = (navigator.languages && navigator.languages.length)
-      ? navigator.languages
-      : (navigator.language ? [navigator.language] : []);
-    for (var i = 0; i < list.length; i++) {
-      var m = matchSupportedLang(list[i]);
+    var candidates = [];
+    if (navigator.languages && navigator.languages.length) {
+      for (var i = 0; i < navigator.languages.length; i++) {
+        if (navigator.languages[i]) candidates.push(navigator.languages[i]);
+      }
+    }
+    if (navigator.language) candidates.push(navigator.language);
+    try {
+      var intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+      if (intlLocale) candidates.push(intlLocale);
+    } catch (_) {}
+    for (var j = 0; j < candidates.length; j++) {
+      var m = matchSupportedLang(candidates[j]);
       if (m) return m;
     }
     return 'en';
+  }
+
+  function getAppHref(activeLang) {
+    return (activeLang && activeLang !== 'en')
+      ? ('app/?lang=' + encodeURIComponent(activeLang))
+      : 'app/';
+  }
+
+  function syncAppLinks(activeLang) {
+    var href = getAppHref(activeLang);
+    document.querySelectorAll('#cardChromebook a[href^="app/"]').forEach(function (a) {
+      a.setAttribute('href', href);
+    });
+    var heroBtn = document.getElementById('heroPrimaryBtn');
+    if (heroBtn && /^app\//.test(heroBtn.getAttribute('href') || '')) {
+      heroBtn.setAttribute('href', href);
+    }
   }
 
   function loadLangPack(code) {
@@ -386,7 +420,7 @@
     var p = new Promise(function (resolve) {
       var settled = false;
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152h';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152i';
       s.async = true;
       var finish = function (pack) {
         if (settled) return;
@@ -434,8 +468,15 @@
       pillsWrap.classList.toggle('lang-pills-collapsed', !allLangPillsExpanded);
     }
     if (toggleBtn) {
+      var pack = getPack(activeCode);
+      var strings = (pack && pack.strings) || {};
       toggleBtn.setAttribute('aria-expanded', allLangPillsExpanded ? 'true' : 'false');
-      toggleBtn.textContent = allLangPillsExpanded ? 'Show fewer' : ('+' + hiddenCount + ' more (All 108)');
+      if (allLangPillsExpanded) {
+        toggleBtn.textContent = (activeCode !== 'en' && strings.lang_fewer) ? strings.lang_fewer : 'Show fewer';
+      } else {
+        var moreTpl = (activeCode !== 'en' && strings.lang_more_tpl) ? strings.lang_more_tpl : '+{n} more (All 108)';
+        toggleBtn.textContent = moreTpl.replace(/\{n\}/g, String(hiddenCount));
+      }
     }
   }
 
@@ -492,8 +533,15 @@
         }
       });
 
+      var langSearchEl = document.getElementById('siteLangSearch');
+      if (langSearchEl) {
+        var ph = (lang !== 'en' && hasOwn(strings, 'lang_search_ph')) ? strings.lang_search_ph : (enSearchPh || 'Search 108 languages\u2026');
+        langSearchEl.setAttribute('placeholder', ph);
+      }
+
       renderPreview(activePreview);
       highlightVisitorOS();
+      syncAppLinks(lang);
 
       if (persist !== false && !loadFailed) {
         try { localStorage.setItem('pdf_ofd_site_lang', lang); } catch (_) {}
@@ -564,6 +612,7 @@
     };
 
     var allPlatformsLabel = strings.hero_cta_all || enOriginals.hero_cta_all || 'All Platforms';
+    var featuresLabel = strings.nav_features || enOriginals.nav_features || 'Features';
 
     if (isCrOS && cardCros) {
       clearAllRec();
@@ -571,10 +620,11 @@
       if (tagCros) tagCros.style.display = 'inline-block';
       if (heroBtn) {
         heroBtn.textContent = strings.cros_cta_primary || 'Open & Install on Chromebook →';
-        heroBtn.setAttribute('href', 'app/');
+        heroBtn.setAttribute('href', getAppHref(lang));
       }
       if (heroSec) {
         heroSec.textContent = allPlatformsLabel;
+        heroSec.setAttribute('href', '#downloads');
       }
     } else if (isAndroid && cardAnd) {
       clearAllRec();
@@ -586,6 +636,7 @@
       }
       if (heroSec) {
         heroSec.textContent = allPlatformsLabel;
+        heroSec.setAttribute('href', '#downloads');
       }
     } else if (isMobile) {
       clearAllRec();
@@ -594,7 +645,8 @@
         heroBtn.setAttribute('href', '#downloads');
       }
       if (heroSec) {
-        heroSec.textContent = allPlatformsLabel;
+        heroSec.textContent = featuresLabel;
+        heroSec.setAttribute('href', '#features');
       }
     } else if (isWin && cardWin && cardArm) {
       clearAllRec();
@@ -606,6 +658,7 @@
       }
       if (heroSec) {
         heroSec.textContent = allPlatformsLabel;
+        heroSec.setAttribute('href', '#downloads');
       }
     } else if (isLin && cardLin && cardArm) {
       clearAllRec();
@@ -617,6 +670,7 @@
       }
       if (heroSec) {
         heroSec.textContent = allPlatformsLabel;
+        heroSec.setAttribute('href', '#downloads');
       }
     } else if (isMac && macArch === 'x86' && cardX86 && cardArm) {
       clearAllRec();
@@ -628,6 +682,7 @@
       }
       if (heroSec) {
         heroSec.textContent = allPlatformsLabel;
+        heroSec.setAttribute('href', '#downloads');
       }
     } else if (!isMac) {
       clearAllRec();
@@ -636,9 +691,12 @@
         heroBtn.setAttribute('href', '#downloads');
       }
       if (heroSec) {
-        heroSec.textContent = allPlatformsLabel;
+        heroSec.textContent = featuresLabel;
+        heroSec.setAttribute('href', '#features');
       }
     }
+
+    syncAppLinks(lang);
 
     if (isMac && macArch === null && navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
       macArch = 'pending';
@@ -823,6 +881,15 @@
           }
         });
       });
+      var langPicker = document.getElementById('langPicker');
+      if (langPicker) {
+        langPicker.addEventListener('focusout', function (e) {
+          if (!langDd.classList.contains('open')) return;
+          if (e.relatedTarget && !langPicker.contains(e.relatedTarget)) {
+            setDropdownOpen(false);
+          }
+        });
+      }
       document.addEventListener('click', function (e) {
         if (!langDd.contains(e.target) && e.target !== langBtn) {
           setDropdownOpen(false);
@@ -858,13 +925,14 @@
         var lbl = btn.querySelector('span:last-child');
         if (!sha) return;
         copyText(sha).then(function () {
-          if (copyStatusLive) {
-            copyStatusLive.textContent = '';
-            setTimeout(function () { copyStatusLive.textContent = 'SHA-256 copied'; }, 20);
-          }
-          if (!lbl) return;
           var pack = getPack(lang);
           var strings = (pack && pack.strings) || {};
+          if (copyStatusLive) {
+            var liveMsg = strings.copied_sha_live || strings.copied_sha || 'SHA-256 copied';
+            copyStatusLive.textContent = '';
+            setTimeout(function () { copyStatusLive.textContent = liveMsg; }, 20);
+          }
+          if (!lbl) return;
           clearTimeout(btn._copyTimer);
           lbl.textContent = strings.copied_sha || 'Copied ✓';
           btn._copyTimer = setTimeout(function () {

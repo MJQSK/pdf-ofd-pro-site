@@ -326,11 +326,81 @@
     if (pill && text) pill.textContent = text;
   }
 
+  const CORE_CACHED_LANGS = new Set(['en', 'zh-Hans', 'zh-Hant', 'ru']);
+  const LANG_CODE_RE = /^[A-Za-z0-9_-]{2,12}$/;
+  let activeSwReg = null;
+
+  function normalizeLangCode(raw) {
+    const c = String(raw || '').trim();
+    if (!c) return '';
+    if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
+    if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
+    if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+    const base = c.toLowerCase().split(/[-_]/)[0];
+    if (base === 'zh') return 'zh-Hans';
+    if (base === 'fil') return 'tl';
+    if (base === 'in') return 'id';
+    if (base === 'nb' || base === 'nn') return 'no';
+    if (base === 'iw') return 'he';
+    if (base === 'sh') return 'sr';
+    if (base === 'tw') return 'ak';
+    if (base === 'prs' || base === 'pes') return 'fa';
+    if (base === 'ckb' || base === 'kmr') return 'ku';
+    return base;
+  }
+
+  function getActiveLang() {
+    const docLang = (document.documentElement && document.documentElement.lang || '').trim();
+    if (docLang && docLang !== 'en') return docLang;
+    try {
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      const normQ = normalizeLangCode(qLang);
+      if (normQ) return normQ;
+    } catch (_) {}
+    try {
+      const saved = localStorage.getItem('pdfstudio_lang');
+      const normSaved = normalizeLangCode(saved);
+      if (normSaved) return normSaved;
+    } catch (_) {}
+    try {
+      const navList = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : (navigator.language ? [navigator.language] : []);
+      for (const tag of navList) {
+        const normNav = normalizeLangCode(tag);
+        if (normNav) return normNav;
+      }
+    } catch (_) {}
+    return docLang || 'en';
+  }
+
+  function postCacheLang(lang, swOverride) {
+    const code = String(lang || '').trim();
+    if (!code || CORE_CACHED_LANGS.has(code) || !LANG_CODE_RE.test(code)) return;
+    const sw = swOverride || (navigator.serviceWorker && (navigator.serviceWorker.controller || (activeSwReg && activeSwReg.active)));
+    if (sw && typeof sw.postMessage === 'function') {
+      try { sw.postMessage({ type: 'CACHE_LANG', lang: code }); } catch (_) {}
+    }
+  }
+
   async function registerOfflineServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
     if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       return;
     }
+
+    window.addEventListener('pdfofd-lang-changed', (e) => {
+      const lang = e && e.detail && e.detail.lang;
+      if (!lang) return;
+      const sw = navigator.serviceWorker && (navigator.serviceWorker.controller || (activeSwReg && activeSwReg.active));
+      if (sw) {
+        postCacheLang(lang, sw);
+      } else if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then((readyReg) => {
+          postCacheLang(lang, navigator.serviceWorker.controller || (readyReg && readyReg.active));
+        }).catch(() => {});
+      }
+    });
 
     navigator.serviceWorker.addEventListener('message', (event) => {
       const data = event && event.data;
@@ -354,6 +424,7 @@
 
     try {
       const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+      activeSwReg = reg;
       const markCoreReady = () => {
         swOfflineReady = true;
         if (!swAllCached) {
@@ -372,11 +443,14 @@
           }
         });
       });
-      navigator.serviceWorker.ready.then(() => {
+      navigator.serviceWorker.ready.then((readyReg) => {
+        if (readyReg) activeSwReg = readyReg;
         markCoreReady();
-        // Gently warm-cache remaining language packs / CJK cmaps in idle background
-        const sw = navigator.serviceWorker.controller || reg.active;
+        const sw = navigator.serviceWorker.controller || (readyReg && readyReg.active) || reg.active;
         if (sw && typeof sw.postMessage === 'function') {
+          // Immediately prioritize caching the active or detected language pack
+          postCacheLang(getActiveLang(), sw);
+          // Gently warm-cache remaining language packs / CJK cmaps in idle background
           setTimeout(() => {
             try { sw.postMessage({ type: 'WARM_CACHE_ALL' }); } catch (_) {}
           }, 2500);
@@ -458,7 +532,11 @@
             api.switchTab('ofd');
           }
           try {
-            window.history.replaceState(null, '', window.location.pathname);
+            const cleanParams = new URLSearchParams(window.location.search);
+            cleanParams.delete('action');
+            const qs = cleanParams.toString();
+            const cleanUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash || ''}`;
+            window.history.replaceState(null, '', cleanUrl);
           } catch (_) {}
         });
       }
@@ -543,7 +621,11 @@
         const langDropdown = document.getElementById('langDropdown');
         if (langDropdown && langDropdown.classList.contains('open')) {
           langDropdown.classList.remove('open');
-          document.getElementById('btnLangToggle')?.setAttribute('aria-expanded', 'false');
+          const langToggle = document.getElementById('btnLangToggle');
+          if (langToggle) {
+            langToggle.setAttribute('aria-expanded', 'false');
+            langToggle.focus();
+          }
           e.preventDefault();
           return;
         }

@@ -1,6 +1,6 @@
 /* PDF-OFD Pro v1.5.2 - 100% Offline Chromebook (ChromeOS) Service Worker */
 /* Auto-generated manifest placeholders are filled by pdf_studio/build_chromebook.py */
-const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.2-42add2fe78';
+const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.2-f0b003522e';
 const CORE_PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
@@ -441,9 +441,31 @@ function warmCacheAll() {
   return warmPromise;
 }
 
+const CORE_LANGS = new Set(['en', 'zh-Hans', 'zh-Hant', 'ru']);
+const LANG_CODE_RE = /^[A-Za-z0-9_-]{2,12}$/;
+
+async function cacheLangPack(lang) {
+  if (self.navigator && self.navigator.onLine === false) return;
+  if (typeof lang !== 'string' || !LANG_CODE_RE.test(lang) || CORE_LANGS.has(lang)) return;
+  const assetUrl = `./i18n/i18n_${lang}.js`;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    const hit = await cache.match(assetUrl, { ignoreSearch: true });
+    if (hit) return;
+    const resp = await fetch(assetUrl, { cache: 'no-cache' });
+    if (resp && resp.ok) {
+      await cache.put(assetUrl, resp);
+    }
+  } catch (_) {}
+}
+
 self.addEventListener('message', (event) => {
-  if (event && event.data && event.data.type === 'WARM_CACHE_ALL') {
+  const data = event && event.data;
+  if (!data || typeof data.type !== 'string') return;
+  if (data.type === 'WARM_CACHE_ALL') {
     event.waitUntil(warmCacheAll());
+  } else if (data.type === 'CACHE_LANG') {
+    event.waitUntil(cacheLangPack(data.lang));
   }
 });
 

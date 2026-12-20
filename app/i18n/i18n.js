@@ -1075,6 +1075,34 @@ const DICT = {
   '100% Local · Offline Ready': ['100% 本地 · 离线可用', '100% 本機 · 離線可用'],
   '100% Local · Zero Cloud Uploads': ['100% 本地 · 零云端上传', '100% 本機 · 零雲端上傳'],
   'No matching languages': ['未找到匹配的语言', '找不到相符的語言'],
+  'Search 108 languages…': ['搜索 108 种语言…', '搜尋 108 種語言…'],
+  'Filter languages': ['筛选语言', '篩選語言'],
+  'Interface Languages': ['界面语言', '介面語言'],
+  'Buyer': ['购买方', '購買方'],
+  'Seller': ['销售方', '銷售方'],
+  'Subtotal': ['金额（不含税）', '金額（未稅）'],
+  'Tax': ['税额', '稅額'],
+  'Item / Description': ['货物或应税劳务 / 项目', '品項 / 說明'],
+  'Flight / Train Itinerary': ['机票 / 火车行程单', '機票 / 火車行程單'],
+  'v1.5.2 · 108 Languages · PDF & OFD': ['v1.5.2 · 108 种语言 · PDF 与 OFD', 'v1.5.2 · 108 種語言 · PDF 與 OFD'],
+  'Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.': ['打开 PDF、OFD、数电发票 XML，或创建空白 PDF 以开始。', '開啟 PDF、OFD、數電發票 XML，或建立空白 PDF 以開始。'],
+  'Page scrubber': ['页面进度滑块', '頁面進度滑桿'],
+  'Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.': ['打开或创建 PDF 以重新排序、旋转、复制、删除或提取页面。', '開啟或建立 PDF 以重新排序、旋轉、複製、刪除或擷取頁面。'],
+  'Open or create a PDF to stamp scores, draw red-pen feedback, and tally marks.': ['打开或创建 PDF 以加盖分数章、红笔批注并自动统计总分。', '開啟或建立 PDF 以加蓋分數章、紅筆批註並自動統計總分。'],
+  'Open any Chinese e-Fapiao (.ofd or .xml) to extract invoice fields, render offline, convert to PDF, or add to your Reimbursement Ledger.': ['打开任意中国数电发票 (.ofd 或 .xml) 以提取发票字段、离线渲染、转为 PDF 或加入报销台账。', '開啟任意中國數電發票 (.ofd 或 .xml) 以擷取發票欄位、離線算繪、轉為 PDF 或加入報銷台帳。'],
+  'Primary Navigation': ['主导航栏', '主導覽列'],
+  'Extracted text from current page:': ['当前页提取的文本：', '目前頁面擷取的文字：'],
+  'OCR text will appear here…': ['OCR 识别文本将显示在此处…', 'OCR 辨識文字將顯示於此處…'],
+  'PDF-OFD Pro Mobile': ['PDF-OFD Pro 移动版', 'PDF-OFD Pro 行動版'],
+  'v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads': ['v1.5.2 · 100% 本地 · 108 种语言 · 零云端上传', 'v1.5.2 · 100% 本機 · 108 種語言 · 零雲端上傳'],
+  'All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.': ['所有 PDF 浏览、页面整理、电子签名、红笔批改、OFD 解码、数电发票台账核算、语音朗读与端侧 OCR 均 100% 在您的设备本地运行。任何文档数据、签名或发票都不会离开您的设备。', '所有 PDF 檢視、頁面整理、電子簽名、紅筆批改、OFD 解碼、數電發票台帳核算、語音朗讀與裝置端 OCR 皆 100% 在您的裝置本機執行。任何文件資料、簽名或發票都不會離開您的裝置。'],
+  'Install': ['安装', '安裝'],
+  'Install on Chromebook': ['安装到 Chromebook', '安裝至 Chromebook'],
+  'PDF-OFD Pro - Chromebook Offline PDF and OFD Suite': ['PDF-OFD Pro - Chromebook 离线 PDF 与 OFD 套件', 'PDF-OFD Pro - Chromebook 離線 PDF 與 OFD 套件'],
+  'All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and local PDF/OFD text extraction run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.': ['所有 PDF 浏览、页面整理、电子签名、红笔批改、OFD 解码、数电发票台账核算、语音朗读与本地 PDF/OFD 文本提取均 100% 在您的设备本地运行。任何文档数据、签名或发票都不会离开您的设备。', '所有 PDF 檢視、頁面整理、電子簽名、紅筆批改、OFD 解碼、數電發票台帳核算、語音朗讀與本機 PDF/OFD 文字擷取皆 100% 在您的裝置本機執行。任何文件資料、簽名或發票都不會離開您的裝置。'],
+  'Drop PDF, OFD, XML, or Image': ['拖放 PDF、OFD、XML 或图片', '拖放 PDF、OFD、XML 或圖片'],
+  'Opens 100% locally on your Chromebook': ['100% 在您的 Chromebook 本地打开', '100% 在您的 Chromebook 本機開啟'],
+  'Language pack unavailable offline': ['离线状态下语言包不可用', '離線狀態下語言套件無法使用'],
 };
 
 // Dynamic regex patterns for parameterized messages & headings
@@ -1119,7 +1147,7 @@ let isTranslating = false;
 let observer = null;
 
 function isWindowsUI() {
-  return Boolean(window.__PDF_STUDIO_WIN__ || window.__PDF_STUDIO_LINUX__ || /Windows|Linux/i.test(navigator.userAgent || ''));
+  return Boolean(window.__PDF_STUDIO_WIN__ || window.__PDF_STUDIO_LINUX__ || /Windows|Linux|CrOS/i.test(navigator.userAgent || ''));
 }
 
 function adaptShortcuts(str) {
@@ -1310,10 +1338,18 @@ export async function setLang(lang) {
   if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
   const mySeq = ++setLangSeq;
   const needsPack = !['en', 'zh-Hans', 'zh-Hant', 'ru'].includes(lang);
+  const btn = typeof document !== 'undefined' ? document.getElementById('btnLangToggle') : null;
   if (needsPack) {
+    btn?.setAttribute('aria-busy', 'true');
     const loaded = await loadLangPack(lang);
-    if (mySeq !== setLangSeq) return;
-    if (!loaded) lang = 'en';
+    if (mySeq === setLangSeq) btn?.removeAttribute('aria-busy');
+    if (mySeq !== setLangSeq) return false;
+    if (!loaded) {
+      window.__pdfOfdShowToast?.('Language pack unavailable offline', 'error');
+      return false;
+    }
+  } else {
+    btn?.removeAttribute('aria-busy');
   }
   currentLang = lang;
   try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
@@ -1325,6 +1361,7 @@ export async function setLang(lang) {
   updateLangChrome();
   translateSubtree(document.body, true);
   window.dispatchEvent(new CustomEvent('pdfofd-lang-changed', { detail: { lang, dir } }));
+  return true;
 }
 
 export function matchSupportedLang(code) {
@@ -1332,13 +1369,16 @@ export function matchSupportedLang(code) {
   const c = String(code).trim();
   if (!c) return null;
   if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
-  if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
-  if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+  if (/^(zh|cmn)[-_](cn|sg|hans)/i.test(c) || /^zh[-_]cmn[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
+  if (/^(zh|cmn)[-_](tw|hk|mo|hant)/i.test(c) || /^zh[-_]cmn[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+  if (c === 'zh' || c === 'cmn') return 'zh-Hans';
   if (SUPPORTED_LANGS.includes(c)) return c;
   const base = c.toLowerCase().split(/[-_]/)[0];
-  if (base === 'zh') return 'zh-Hans';
+  if (base === 'zh' || base === 'cmn') return 'zh-Hans';
   if (base === 'fil') return 'tl';
   if (base === 'in') return 'id';
+  if (base === 'jw') return 'jv';
+  if (base === 'mo') return 'ro';
   if (base === 'nb' || base === 'nn') return 'no';
   if (base === 'iw') return 'he';
   if (base === 'sh') return 'sr';
@@ -1388,39 +1428,40 @@ export function initI18n() {
   }
 
   if (!saved) {
+    try {
+      const siteLang = localStorage.getItem('pdf_ofd_site_lang');
+      const matchedSite = matchSupportedLang(siteLang);
+      if (matchedSite) saved = matchedSite;
+    } catch (_) {}
+  }
+
+  if (!saved) {
     saved = detectDeviceLang();
   }
 
-  currentLang = saved;
-  const dir = RTL_LANGS.has(currentLang) ? 'rtl' : 'ltr';
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = dir;
-  document.body.dir = dir;
-  document.body.dataset.lang = currentLang;
-
-  if (!['en', 'zh-Hans', 'zh-Hant', 'ru'].includes(saved)) {
-    const mySeq = ++setLangSeq;
-    loadLangPack(saved).then((loaded) => {
-      if (mySeq !== setLangSeq) return;
-      if (!loaded) {
-        currentLang = 'en';
-        document.documentElement.lang = 'en';
-        document.documentElement.dir = 'ltr';
-        document.body.dir = 'ltr';
-        document.body.dataset.lang = 'en';
-      }
-      const activeDir = RTL_LANGS.has(currentLang) ? 'rtl' : 'ltr';
-      updateLangChrome();
-      translateSubtree(document.body, true);
-      window.dispatchEvent(new CustomEvent('pdfofd-lang-changed', { detail: { lang: currentLang, dir: activeDir } }));
-    });
-  }
-
-  // Bind Language Switcher Dropdown (with instant English + exonym + NFD search & keyboard nav across all 108 languages)
+  const needsPack = !['en', 'zh-Hans', 'zh-Hant', 'ru'].includes(saved);
   const btn = document.getElementById('btnLangToggle');
   const menu = document.getElementById('langDropdown');
   const searchInp = document.getElementById('langSearchInput');
   const langEmpty = document.getElementById('langEmpty');
+
+  if (needsPack) {
+    currentLang = 'en';
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    document.body.dir = 'ltr';
+    document.body.dataset.lang = 'en';
+    btn?.setAttribute('aria-busy', 'true');
+  } else {
+    currentLang = saved;
+    const dir = RTL_LANGS.has(currentLang) ? 'rtl' : 'ltr';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = dir;
+    document.body.dir = dir;
+    document.body.dataset.lang = currentLang;
+  }
+
+  // Bind Language Switcher Dropdown (with instant English + exonym + NFD search & keyboard nav across all 108 languages)
   if (btn && menu) {
     const items = Array.from(menu.querySelectorAll('[data-lang]'));
     const seps = Array.from(menu.querySelectorAll('.menu-sep'));
@@ -1490,6 +1531,31 @@ export function initI18n() {
       }
     });
 
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!menu.classList.contains('open')) {
+          document.getElementById('acroDropdown')?.classList.remove('open');
+          document.getElementById('sigPopover')?.classList.remove('open');
+          document.getElementById('pageCtxMenu')?.classList.remove('open');
+          setMenuOpen(true);
+          if (searchInp) { searchInp.value = ''; filterLangs(''); }
+        }
+        const vis = getVisibleItems();
+        if (!vis.length) return;
+        const activeIt = vis.find((it) => it.classList.contains('active'));
+        const target = activeIt || (e.key === 'ArrowUp' ? vis[vis.length - 1] : vis[0]);
+        target.scrollIntoView({ block: 'nearest' });
+        target.focus();
+      } else if (e.key === 'Escape' && menu.classList.contains('open')) {
+        e.preventDefault();
+        e.stopPropagation();
+        setMenuOpen(false);
+        btn.focus();
+      }
+    });
+
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#langDropdown') && !e.target.closest('#btnLangToggle')) {
         if (menu.classList.contains('open')) setMenuOpen(false);
@@ -1530,6 +1596,24 @@ export function initI18n() {
 
   updateLangChrome();
   translateSubtree(document.body);
+
+  if (needsPack) {
+    const mySeq = ++setLangSeq;
+    loadLangPack(saved).then((loaded) => {
+      btn?.removeAttribute('aria-busy');
+      if (mySeq === setLangSeq && loaded) {
+        currentLang = saved;
+        const activeDir = RTL_LANGS.has(currentLang) ? 'rtl' : 'ltr';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = activeDir;
+        document.body.dir = activeDir;
+        document.body.dataset.lang = currentLang;
+        updateLangChrome();
+        translateSubtree(document.body, true);
+        window.dispatchEvent(new CustomEvent('pdfofd-lang-changed', { detail: { lang: currentLang, dir: activeDir } }));
+      }
+    });
+  }
 
   // Auto-translate all dynamically rendered modals, panels, Home views, attributes, and toasts
   if (!observer) {
