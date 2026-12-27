@@ -690,17 +690,56 @@
       return (document.documentElement.lang || navigator.language || "en").toLowerCase();
     }
 
+    function detectRegion() {
+      try {
+        var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").trim();
+        if (tz) {
+          if (/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar|Beijing)$/i.test(tz)) return "cn";
+          if (/^Asia\/(Hong_Kong|Macau|Taipei|Singapore)$/i.test(tz)) return "hk_sg";
+          if (/^Asia\/Tokyo$/i.test(tz)) return "jp";
+          if (/^Asia\/Seoul$/i.test(tz)) return "kr";
+          if (/^Asia\/(Bangkok|Jakarta|Makassar|Jayapura|Manila|Ho_Chi_Minh|Saigon|Kuala_Lumpur|Phnom_Penh|Vientiane|Yangon|Brunei)$/i.test(tz)) return "sea";
+          if (/^Asia\/(Kolkata|Calcutta|Karachi|Dhaka|Colombo|Kathmandu)$/i.test(tz)) return "in_sa";
+          if (/^Asia\/(Dubai|Riyadh|Qatar|Kuwait|Bahrain|Muscat|Jerusalem|Tel_Aviv|Amman|Beirut|Tehran|Baghdad)$/i.test(tz)) return "mena";
+          if (/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores))/i.test(tz)) return "eu_uk";
+          if (/^(Australia\/|Pacific\/(Auckland|Chatham))/i.test(tz)) return "oceania";
+          if (/^Africa\//i.test(tz)) return "africa";
+          if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indianapolis|Kentucky|Indiana|North_Dakota|Toronto|Vancouver|Montreal|Edmonton|Winnipeg|Halifax|St_Johns|Regina)|^Pacific\/Honolulu$|^US\//i.test(tz)) return "us_ca";
+          if (/^America\//i.test(tz)) return "latam";
+        }
+      } catch (e) {}
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : (navigator.language ? [navigator.language] : []);
+      for (var i = 0; i < langs.length; i++) {
+        var tag = String(langs[i] || "").toLowerCase();
+        if (/-cn\b|-hans\b/.test(tag)) return "cn";
+        if (/-(hk|mo|tw|sg)\b/.test(tag)) return "hk_sg";
+        if (/-jp\b|^ja\b/.test(tag)) return "jp";
+        if (/-kr\b|^ko\b/.test(tag)) return "kr";
+        if (/-(us|ca)\b/.test(tag)) return "us_ca";
+        if (/-(gb|uk|de|fr|es|it|nl|se|no|dk|fi|pl|pt|ch|at|be|ie|cz|gr|ro|hu|ua)\b/.test(tag)) return "eu_uk";
+        if (/-(au|nz)\b/.test(tag)) return "oceania";
+        if (/-(in|pk|bd|lk|np)\b/.test(tag)) return "in_sa";
+        if (/-(th|vn|id|my|ph)\b/.test(tag)) return "sea";
+        if (/-(ae|sa|qa|kw|eg|il|tr|ir)\b/.test(tag)) return "mena";
+        if (/-(br|mx|ar|cl|co|pe)\b/.test(tag)) return "latam";
+        if (/-(za|ng|ke|gh|et)\b/.test(tag)) return "africa";
+      }
+      return "global";
+    }
+    var region = detectRegion();
+
     function ping(payload) {
       fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        keepalive: true
+        keepalive: true,
+        credentials: "omit"
       }).catch(function () {});
     }
 
     function sendVisit() {
-      ping({ project: PROJECT, type: "visit", src: src, device: device, lang: currentLang() });
+      ping({ project: PROJECT, type: "visit", src: src, device: device, lang: currentLang(), region: region });
     }
     if (document.readyState === "complete") { sendVisit(); }
     else { window.addEventListener("load", sendVisit, { once: true }); }
@@ -717,7 +756,7 @@
         : href.indexOf("x86_64") !== -1 ? "x86_64"
         : href.endsWith(".dmg") ? "mac"
         : href.indexOf("win64") !== -1 || href.endsWith(".zip") || href.endsWith(".exe") ? "win64" : "other";
-      ping({ project: PROJECT, type: "download", src: src, device: device, lang: currentLang(), platform: plat });
+      ping({ project: PROJECT, type: "download", src: src, device: device, lang: currentLang(), region: region, platform: plat });
     }, true);
   })();
   </script>
