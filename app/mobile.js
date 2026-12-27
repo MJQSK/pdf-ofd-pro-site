@@ -1082,6 +1082,7 @@ const state = {
   // Grade (Red-Pen Studio) state
   gradeTool: 'stamp',     // 'stamp' | 'pen' | 'highlight'
   gradeStyle: 'badge',    // 'badge' | 'outline' | 'plain'
+  gradeCurriculum: 'ib',  // 'ib' (default) | 'alevel' | 'ap'
   activeStamp: '+1',
   gradeMarks: {},         // pageNum -> [{ type:'stamp'|'stroke', ... }]
 
@@ -3254,6 +3255,9 @@ function parseStampPoints(label) {
   // Fraction stamps like "1/2", "Q1: 2/4", "3.5/5"
   const frac = s.match(/(?:^|[\s:(\[])(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?:$|[\s)\]])/);
   if (frac) return parseFloat(frac[1]);
+  // A-Level UK/Cambridge STEM mark-scheme codes (M1, dM1, A1, B1 = +1 mark; M0, A0 = 0)
+  if (/^(?:d?M1|A1|B1)$/i.test(s)) return 1;
+  if (/^(?:d?M0|A0|B0)$/i.test(s)) return 0;
   // Standalone numeric stamp like "3" or "2.5"
   const plain = s.match(/^(\d+(?:\.\d+)?)$/);
   if (plain) return parseFloat(plain[1]);
@@ -3563,7 +3567,55 @@ async function saveGradeMarksToPdf({ silent = false } = {}) {
   });
 }
 
+const MOBILE_CURRICULUM_STAMPS = {
+  ib: ['+1', '+2', '+3', '+4', '1/2', '2/2', '✓', '✗', '?', 'EVALUATE +4', 'AO1', 'AO2', 'AO3', 'AO4'],
+  alevel: ['+1', '+2', 'K', 'APP', 'AN', 'EVAL', 'L1', 'L2', 'L3', 'L4', 'M1', 'A1', 'B1', 'A*', 'A', 'B', '✓', '✗'],
+  ap: ['+1', '+2', '1/1', '0/1', 'TH', 'CTX', 'E&C', 'HIPP', 'O/E', 'SOPH', 'AP 5', 'AP 4', 'AP 3', 'AP 2', 'AP 1', '✓', '✗'],
+};
+
+function renderMobileGradeStamps() {
+  const wrap = $('gradeStampChips');
+  if (!wrap) return;
+  const curr = MOBILE_CURRICULUM_STAMPS[state.gradeCurriculum] ? state.gradeCurriculum : 'ib';
+  const list = MOBILE_CURRICULUM_STAMPS[curr];
+  wrap.innerHTML = '';
+  for (const lbl of list) {
+    const btn = document.createElement('button');
+    btn.className = 'stamp-chip' + (state.activeStamp === lbl ? ' active' : '');
+    btn.dataset.stamp = lbl;
+    btn.setAttribute('data-no-i18n', 'true');
+    btn.textContent = lbl;
+    btn.addEventListener('click', () => {
+      state.activeStamp = lbl;
+      state.gradeTool = 'stamp';
+      wrap.querySelectorAll('[data-stamp]').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-grade-tool]').forEach((b) => b.classList.toggle('active', b.dataset.gradeTool === 'stamp'));
+      syncGradeOverlayInteractionMode();
+    });
+    wrap.appendChild(btn);
+  }
+  document.querySelectorAll('[data-grade-curr]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.gradeCurr === curr);
+  });
+}
+
 function initGradeInteractions() {
+  try {
+    const savedCurr = localStorage.getItem('pdf_ofd_grade_curriculum');
+    if (savedCurr && MOBILE_CURRICULUM_STAMPS[savedCurr]) state.gradeCurriculum = savedCurr;
+  } catch (_) {}
+
+  document.querySelectorAll('[data-grade-curr]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.gradeCurr;
+      if (!MOBILE_CURRICULUM_STAMPS[next]) return;
+      state.gradeCurriculum = next;
+      try { localStorage.setItem('pdf_ofd_grade_curriculum', next); } catch (_) {}
+      renderMobileGradeStamps();
+      showToast(`Grading curriculum: ${next === 'alevel' ? 'A-Levels' : (next === 'ap' ? 'AP' : 'IB')}`);
+    });
+  });
+
   document.querySelectorAll('[data-grade-tool]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.gradeTool = btn.dataset.gradeTool;
@@ -3585,15 +3637,7 @@ function initGradeInteractions() {
     });
   });
 
-  document.querySelectorAll('[data-stamp]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.activeStamp = btn.dataset.stamp;
-      state.gradeTool = 'stamp';
-      document.querySelectorAll('[data-stamp]').forEach((b) => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('[data-grade-tool]').forEach((b) => b.classList.toggle('active', b.dataset.gradeTool === 'stamp'));
-      syncGradeOverlayInteractionMode();
-    });
-  });
+  renderMobileGradeStamps();
 
   $('btnUseCustomStamp').addEventListener('click', () => {
     const val = ($('customStampInput').value || '').trim();

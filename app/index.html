@@ -384,15 +384,21 @@
         </div>
 
         <div class="grade-strip" id="gradeStampsBar">
-          <button class="stamp-chip active" data-stamp="+1">+1</button>
-          <button class="stamp-chip" data-stamp="+2">+2</button>
-          <button class="stamp-chip" data-stamp="+3">+3</button>
-          <button class="stamp-chip" data-stamp="+4">+4</button>
-          <button class="stamp-chip" data-stamp="1/2">1/2</button>
-          <button class="stamp-chip" data-stamp="✓">✓</button>
-          <button class="stamp-chip" data-stamp="✗">✗</button>
-          <button class="stamp-chip" data-stamp="?">?</button>
-          <button class="stamp-chip" data-stamp="EVALUATE +4">EVALUATE +4</button>
+          <button class="chip-btn active" data-grade-curr="ib" data-no-i18n="true">IB</button>
+          <button class="chip-btn" data-grade-curr="alevel" data-no-i18n="true">A-Levels</button>
+          <button class="chip-btn" data-grade-curr="ap" data-no-i18n="true">AP</button>
+          <span style="width:1px;height:22px;background:var(--border-strong);flex-shrink:0;" aria-hidden="true"></span>
+          <div id="gradeStampChips" style="display:inline-flex;align-items:center;gap:6px;">
+            <button class="stamp-chip active" data-stamp="+1" data-no-i18n="true">+1</button>
+            <button class="stamp-chip" data-stamp="+2" data-no-i18n="true">+2</button>
+            <button class="stamp-chip" data-stamp="+3" data-no-i18n="true">+3</button>
+            <button class="stamp-chip" data-stamp="+4" data-no-i18n="true">+4</button>
+            <button class="stamp-chip" data-stamp="1/2" data-no-i18n="true">1/2</button>
+            <button class="stamp-chip" data-stamp="✓" data-no-i18n="true">✓</button>
+            <button class="stamp-chip" data-stamp="✗" data-no-i18n="true">✗</button>
+            <button class="stamp-chip" data-stamp="?" data-no-i18n="true">?</button>
+            <button class="stamp-chip" data-stamp="EVALUATE +4" data-no-i18n="true">EVALUATE +4</button>
+          </div>
           <input type="text" id="customStampInput" placeholder="Custom…" aria-label="Custom stamp text" style="width:110px;height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-chrome);" />
           <button class="chip-btn" id="btnUseCustomStamp">Use</button>
         </div>
