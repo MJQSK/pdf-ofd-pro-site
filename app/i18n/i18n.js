@@ -1516,7 +1516,7 @@ export function initI18n() {
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      document.getElementById('acroDropdown')?.classList.remove('open');
+      document.getElementById('appDropdown')?.classList.remove('open');
       document.getElementById('sigPopover')?.classList.remove('open');
       document.getElementById('pageCtxMenu')?.classList.remove('open');
       const willOpen = !menu.classList.contains('open');
@@ -1536,7 +1536,7 @@ export function initI18n() {
         e.preventDefault();
         e.stopPropagation();
         if (!menu.classList.contains('open')) {
-          document.getElementById('acroDropdown')?.classList.remove('open');
+          document.getElementById('appDropdown')?.classList.remove('open');
           document.getElementById('sigPopover')?.classList.remove('open');
           document.getElementById('pageCtxMenu')?.classList.remove('open');
           setMenuOpen(true);
