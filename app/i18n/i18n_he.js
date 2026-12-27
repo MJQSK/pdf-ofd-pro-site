@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Hebrew (עברית) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Hebrew (עברית) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "תפריט",
   "Home & Recent Files": "בית וקבצים אחרונים",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "המרת OFD ל-PDF ושמירה",
   "About PDF-OFD Pro": "אודות PDF-OFD Pro",
   "Runtime Environment": "סביבת ריצה",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 שפות · PDF ו-OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 שפות · PDF ו-OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "פתח קובץ PDF, OFD, e-Fapiao XML או צור PDF ריק כדי להתחיל.",
   "Page scrubber": "מחוון עמודים",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "פתח או צור PDF כדי לסדר מחדש, לסובב, לשכפל, למחוק או לחלץ עמודים.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "טקסט שחולץ מהעמוד הנוכחי:",
   "OCR text will appear here…": "טקסט ה-OCR יופיע כאן…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro לנייד",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% מקומי · 108 שפות · אפס העלאות לענן",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% מקומי · 108 שפות · אפס העלאות לענן",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "כל צפייה ב-PDF, ארגון עמודים, חתימה, בדיקה בעט אדום, פענוח OFD, ניהול יומן e-Fapiao, הקראה בקול ו-OCR במכשיר פועלים 100% מקומית על המכשיר שלך. שום מסמך, חתימה או חשבונית אינם עוזבים את המכשיר שלך.",
   "Install": "התקנה",
   "Install on Chromebook": "התקנה ב-Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "שמירה ביומן Fapiao",
   "Language pack unavailable offline": "חבילת השפה אינה זמינה במצב לא מקוון",
   "Interface Languages": "שפות ממשק",
+  "OFD": "OFD",
+  "Open or create a PDF first": "פתח או צור קובץ PDF תחילה",
+  "Open or create a document first": "פתח או צור מסמך תחילה",
+  "No grading marks to save": "אין סימוני בדיקה לשמירה",
+  "Saved Red-Pen marks into PDF": "סימוני העט האדום נשמרו ב-PDF",
+  "Enter custom stamp text": "הזן טקסט לחותמת מותאמת אישית",
+  "No marks to undo on this page": "אין סימונים לביטול בעמוד זה",
+  "No marks to clear on this page": "אין סימונים לניקוי בעמוד זה",
+  "Clear all Red-Pen marks on this page?": "לנקות את כל סימוני העט האדום בעמוד זה?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "סימונים שלא נשמרו נוקו לאחר שינוי העמודים",
+  "Unable to modify PDF": "לא ניתן לשנות את ה-PDF",
+  "Please wait for the current operation to finish": "אנא המתן לסיום הפעולה הנוכחית",
+  "You have unsaved changes. Discard them and open a new document?": "יש שינויים שלא נשמרו. לבטל אותם ולפתוח מסמך חדש?",
+  "Converted OFD to editable PDF": "OFD הומר ל-PDF ניתן לעריכה",
+  "Clear all invoices from the Fapiao Ledger?": "לנקות את כל החשבוניות מפנקס Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `סימון IB פעיל: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `סימון פעיל: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `הוחתם "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `הוחתם ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `שיטת ציונים: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `חותמת מוכנה: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `שמירת הסימונים נכשלה: ${t(m[1].trim(), 'he')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'סימון' : 'סימונים'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `בחירה אוטומטית • ${m[1]} ${Number(m[1]) === 1 ? 'שימוש' : 'שימושים'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" הוצמד ללוח הבקרה`;

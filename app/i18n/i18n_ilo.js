@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Ilocano (Ilokano) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Ilocano (Ilokano) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Outline": "Igid",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Pagbalinen ti OFD a PDF ken Idulin",
   "About PDF-OFD Pro": "Maipapan iti PDF-OFD Pro",
   "Runtime Environment": "Aglawlaw ti Panagpataray",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Pagsasao · PDF ken OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Pagsasao · PDF ken OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Manglukat iti PDF, OFD, e-Fapiao XML, wenno agaramid iti blangko a PDF tapno mangrugi.",
   "Page scrubber": "Slider ti panid",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Manglukat wenno agaramid iti PDF tapno urnosen, iturong, kopiaen, ikkaten, wenno alaen dagiti panid.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Teksto a naala manipud iti agdama a panid:",
   "OCR text will appear here…": "Agparang ditoy ti teksto ti OCR…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Lokal · 108 Pagsasao · Awan Cloud Upload",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Lokal · 108 Pagsasao · Awan Cloud Upload",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Amin a panagkita iti PDF, panagurnos iti panid, panagpirma, panaggrado babaen ti nalabaga a pluma, panag-decode iti OFD, panagkwenta iti e-Fapiao, Panagbasa a Napigsa, ken on-device OCR ket agtaray 100% a lokal iti device-mo. Awan dokumento, pirma, wenno resibo a pumanaw iti device-mo.",
   "Install": "I-install",
   "Install on Chromebook": "I-install iti Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Idulin iti Fapiao Ledger",
   "Language pack unavailable offline": "Saan a magun-od offline ti pakete ti pagsasao",
   "Interface Languages": "Dagiti Pagsasao ti Interface",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Agbukas wenno agaramid nga umuna iti PDF",
+  "Open or create a document first": "Agbukas wenno agaramid nga umuna iti dokumento",
+  "No grading marks to save": "Awan ti marka a maidulin",
+  "Saved Red-Pen marks into PDF": "Naidulin dagiti nalabaga a marka iti PDF",
+  "Enter custom stamp text": "Isurat ti bukod a teksto ti selio",
+  "No marks to undo on this page": "Awan ti marka a maibabawi iti daytoy a panid",
+  "No marks to clear on this page": "Awan ti marka a maikkat iti daytoy a panid",
+  "Clear all Red-Pen marks on this page?": "Ikkaten amin a nalabaga a marka iti daytoy a panid?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Naikkat dagiti saan a naidulin a marka kalpasan ti panagbalbaliw ti panid",
+  "Unable to modify PDF": "Saan a mabaliwan ti PDF",
+  "Please wait for the current operation to finish": "Pangngaasi nga aguray agingga a malpas ti agdama nga aramid",
+  "You have unsaved changes. Discard them and open a new document?": "Adda dagiti saan a naidulin a panagbalbaliw. Ibelleng ket agbukas iti baro a dokumento?",
+  "Converted OFD to editable PDF": "Naipatarus ti OFD iti maurnos a PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Ikkaten amin a resibo manipud iti Fapiao Ledger?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktibo nga IB a marka: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktibo a marka: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Naselioan ti "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Naselioan ti ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistema ti grado: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Nakasagana ti selio: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Napaay ti panangidulin kadagiti marka: ${t(m[1].trim(), 'ilo')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} a marka)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatiko a napili • ${m[1]} a pannakausar`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Naikapit ti "${m[1]}" iti Dashboard`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Wolof (Wolof) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Wolof (Wolof) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Meni",
   "Outline": "Wërŋël",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Soppi OFD def ko PDF te Denc",
   "About PDF-OFD Pro": "Ci mbirum PDF-OFD Pro",
   "Runtime Environment": "Barabu Doxalin",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Làkk · PDF ak OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Làkk · PDF ak OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ubbil PDF, OFD, e-Fapiao XML, mbaa sos PDF bu wéet ngir tàmbali.",
   "Page scrubber": "Kafub xët",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ubbil mbaa sos PDF ngir tëggaat, wëlbati, duppi, far, mbaa génne ay xët.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Mbind mi ñu génne ci xët wi:",
   "OCR text will appear here…": "Mbindum OCR dina feeñ fii…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobayl",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Ci Jumtukaay Bi · 108 Làkk · Amul Yeb Ci Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Ci Jumtukaay Bi · 108 Làkk · Amul Yeb Ci Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Bépp xoolum PDF, tëggum xët, xaatim, natt ak kereyoŋ bu xonq, tekki OFD, kontabite e-Fapiao, Jàng Ci Kaw, ak OCR ci jumtukaay bi dañuy dox 100% ci sa jumtukaay. Benn téere, xaatim, mbaa faktir du génn ci sa jumtukaay.",
   "Install": "Sàmp",
   "Install on Chromebook": "Sàmp ci Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Denc ci Téereb Fapiao",
   "Language pack unavailable offline": "Pake làkk bi amul ci amul lëkkaloo",
   "Interface Languages": "Làkki Xarala bi",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ubbil walla sos PDF ba noppi",
+  "Open or create a document first": "Ubbil walla sos ab jukki ba noppi",
+  "No grading marks to save": "Amul benn màndarga ngir denc",
+  "Saved Red-Pen marks into PDF": "Denc nañu màndarga bik bu xonq yi ci PDF",
+  "Enter custom stamp text": "Dugalal mbindu tàmpo bu bees",
+  "No marks to undo on this page": "Amul màndarga ngir dellu ginnaaw ci xët wii",
+  "No marks to clear on this page": "Amul màndarga ngir far ci xët wii",
+  "Clear all Red-Pen marks on this page?": "Far lépp màndarga bik bu xonq yi ci xët wii?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Far nañu màndarga yiñ dencul ginnaaw soppi xët yi",
+  "Unable to modify PDF": "Mëneesul soppi PDF bi",
+  "Please wait for the current operation to finish": "Xaaral ba liggéey bii jeex",
+  "You have unsaved changes. Discard them and open a new document?": "Am nga ay coppite yuñ dencul. Bàyyi leen te ubbi jukki bu bees?",
+  "Converted OFD to editable PDF": "Soppi nañu OFD muy PDF bu mëna soppi",
+  "Clear all invoices from the Fapiao Ledger?": "Far lépp fàktoor yi ci téere Fapiao bi?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Màndargam IB biy dox: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Màndarga biy dox: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Tàmpoŋ "${m[1]}" tegu na`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Tàmpoŋ ${m[1]} tegu na`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Nattu njàng: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Tàmpo bi pare na: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Denc màndarga yi antuwul: ${t(m[1].trim(), 'wo')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} noot)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Tànnu ci boppam • ${m[1]} jëfandikoo`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" tafu na ci Taabal bi`;

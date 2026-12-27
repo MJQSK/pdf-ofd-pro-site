@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Uzbek (Oʻzbek) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Uzbek (Oʻzbek) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Home & Recent Files": "Bosh sahifa va oxirgi fayllar",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD ni PDF ga aylantirish va saqlash",
   "About PDF-OFD Pro": "PDF-OFD Pro haqida",
   "Runtime Environment": "Ishlash muhiti",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 til · PDF va OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 til · PDF va OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Boshlash uchun PDF, OFD, e-Fapiao XML oching yoki bo'sh PDF yarating.",
   "Page scrubber": "Sahifa suruvchisi",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Sahifalarni tartiblash, aylantirish, nusxalash, o'chirish yoki ajratib olish uchun PDF oching yoki yarating.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Joriy sahifadan ajratib olingan matn:",
   "OCR text will appear here…": "OCR matni shu yerda ko'rinadi…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Mahalliy · 108 til · Bulutga yuklash yo'q",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Mahalliy · 108 til · Bulutga yuklash yo'q",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Barcha PDF ko'rish, sahifalarni tartiblash, imzolash, qizil ruchkada baholash, OFD dekodlash, e-Fapiao hisobi, ovoz chiqarib o'qish va qurilmadagi OCR 100% qurilmangizda mahalliy ishlaydi. Hech qanday hujjat, imzo yoki hisob-faktura qurilmangizdan tashqariga chiqmaydi.",
   "Install": "O'rnatish",
   "Install on Chromebook": "Chromebook ga o'rnatish",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao daftariga saqlash",
   "Language pack unavailable offline": "Til paketi oflayn rejimda mavjud emas",
   "Interface Languages": "Interfeys tillari",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Avval PDF oching yoki yarating",
+  "Open or create a document first": "Avval hujjat oching yoki yarating",
+  "No grading marks to save": "Saqlash uchun baholash belgilari yo'q",
+  "Saved Red-Pen marks into PDF": "Qizil ruchka belgilari PDF ga saqlandi",
+  "Enter custom stamp text": "Maxsus muhr matnini kiriting",
+  "No marks to undo on this page": "Bu sahifada bekor qilinadigan belgilar yo'q",
+  "No marks to clear on this page": "Bu sahifada tozalanadigan belgilar yo'q",
+  "Clear all Red-Pen marks on this page?": "Bu sahifadagi barcha qizil ruchka belgilarini tozalaysizmi?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Sahifalar o'zgartirilgach saqlanmagan belgilar tozalandi",
+  "Unable to modify PDF": "PDF ni o'zgartirib bo'lmadi",
+  "Please wait for the current operation to finish": "Joriy amal tugashini kuting",
+  "You have unsaved changes. Discard them and open a new document?": "Saqlanmagan o'zgarishlar bor. Ularni bekor qilib yangi hujjat ochasizmi?",
+  "Converted OFD to editable PDF": "OFD tahrirlanadigan PDF ga aylantirildi",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao daftaridagi barcha hisob-fakturalar tozalansinmi?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Faol IB bahosi: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Faol belgi: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" muhri bosildi`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} muhri bosildi`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Baholash tizimi: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Muhr tayyor: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Belgilarni saqlab bo'lmadi: ${t(m[1].trim(), 'uz')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ta baho)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Avto-tanlangan • ${m[1]} marta`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" panelga mahkamlandi`;

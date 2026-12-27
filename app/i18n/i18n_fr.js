@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete French (Français) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete French (Français) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Accueil et fichiers récents",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Convertir OFD en PDF et enregistrer",
   "About PDF-OFD Pro": "À propos de PDF-OFD Pro",
   "Runtime Environment": "Environnement d'exécution",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 langues · PDF et OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 langues · PDF et OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ouvrez un PDF, OFD, XML e-Fapiao ou créez un PDF vierge pour commencer.",
   "Page scrubber": "Curseur de page",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ouvrez ou créez un PDF pour réorganiser, pivoter, dupliquer, supprimer ou extraire des pages.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Texte extrait de la page actuelle :",
   "OCR text will appear here…": "Le texte OCR apparaîtra ici…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100 % local · 108 langues · Aucun envoi cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100 % local · 108 langues · Aucun envoi cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "La lecture PDF, l'organisation des pages, la signature, la correction au stylo rouge, le décodage OFD, le registre e-Fapiao, la lecture à voix haute et l'OCR sur l'appareil fonctionnent 100 % localement. Aucun document, signature ou facture ne quitte votre appareil.",
   "Install": "Installer",
   "Install on Chromebook": "Installer sur Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Enregistrer dans le registre Fapiao",
   "Language pack unavailable offline": "Pack de langue indisponible hors ligne",
   "Interface Languages": "Langues de l'interface",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ouvrez ou créez d'abord un PDF",
+  "Open or create a document first": "Ouvrez ou créez d'abord un document",
+  "No grading marks to save": "Aucune annotation de notation à enregistrer",
+  "Saved Red-Pen marks into PDF": "Annotations au stylo rouge enregistrées dans le PDF",
+  "Enter custom stamp text": "Saisissez le texte du tampon personnalisé",
+  "No marks to undo on this page": "Aucune marque à annuler sur cette page",
+  "No marks to clear on this page": "Aucune marque à effacer sur cette page",
+  "Clear all Red-Pen marks on this page?": "Effacer toutes les marques au stylo rouge sur cette page ?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Les marques non enregistrées ont été effacées après réorganisation/suppression",
+  "Unable to modify PDF": "Impossible de modifier le PDF",
+  "Please wait for the current operation to finish": "Veuillez attendre la fin de l'opération en cours",
+  "You have unsaved changes. Discard them and open a new document?": "Vous avez des modifications non enregistrées. Les ignorer et ouvrir un nouveau document ?",
+  "Converted OFD to editable PDF": "OFD converti en PDF modifiable",
+  "Clear all invoices from the Fapiao Ledger?": "Effacer toutes les factures du registre Fapiao ?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Note IB active : ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Annotation active : ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Tampon « ${m[1]} » apposé`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Tampon ${m[1]} apposé`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Barème de notation : ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Tampon prêt : ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Échec de l'enregistrement des marques : ${t(m[1].trim(), 'fr')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'note' : 'notes'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Sélection auto • ${m[1]} ${Number(m[1]) === 1 ? 'utilisation' : 'utilisations'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `« ${m[1]} » épinglé au tableau de bord`;

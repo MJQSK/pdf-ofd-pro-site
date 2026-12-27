@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Thai (ไทย) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Thai (ไทย) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "เมนู",
   "Home & Recent Files": "หน้าแรกและไฟล์ล่าสุด",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "แปลง OFD เป็น PDF และบันทึก",
   "About PDF-OFD Pro": "เกี่ยวกับ PDF-OFD Pro",
   "Runtime Environment": "สภาพแวดล้อมการทำงาน",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ภาษา · PDF และ OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ภาษา · PDF และ OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "เปิดไฟล์ PDF, OFD, e-Fapiao XML หรือสร้าง PDF ว่างเพื่อเริ่มต้น",
   "Page scrubber": "แถบเลื่อนหน้า",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "เปิดหรือสร้าง PDF เพื่อจัดเรียง หมุน ทำซ้ำ ลบ หรือแยกหน้า",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "ข้อความที่ดึงจากหน้าปัจจุบัน:",
   "OCR text will appear here…": "ข้อความ OCR จะปรากฏที่นี่…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro มือถือ",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · ในเครื่อง 100% · 108 ภาษา · ไม่อัปโหลดขึ้นคลาวด์",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · ในเครื่อง 100% · 108 ภาษา · ไม่อัปโหลดขึ้นคลาวด์",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "การดู PDF การจัดการหน้า การเซ็นชื่อ การตรวจให้คะแนนด้วยปากกาแดง การถอดรหัส OFD การลงบัญชี e-Fapiao การอ่านออกเสียง และ OCR บนอุปกรณ์ทำงานในเครื่อง 100% ไม่มีข้อมูลเอกสาร ลายเซ็น หรือใบแจ้งหนี้ใดออกจากอุปกรณ์ของคุณ",
   "Install": "ติดตั้ง",
   "Install on Chromebook": "ติดตั้งบน Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "บันทึกลงบัญชี Fapiao",
   "Language pack unavailable offline": "แพ็กภาษาไม่พร้อมใช้งานแบบออฟไลน์",
   "Interface Languages": "ภาษาของอินเทอร์เฟซ",
+  "OFD": "OFD",
+  "Open or create a PDF first": "โปรดเปิดหรือสร้างไฟล์ PDF ก่อน",
+  "Open or create a document first": "โปรดเปิดหรือสร้างเอกสารก่อน",
+  "No grading marks to save": "ไม่มีเครื่องหมายตรวจให้คะแนนที่จะบันทึก",
+  "Saved Red-Pen marks into PDF": "บันทึกเครื่องหมายปากกาแดงลงใน PDF แล้ว",
+  "Enter custom stamp text": "ป้อนข้อความตราประทับแบบกำหนดเอง",
+  "No marks to undo on this page": "ไม่มีเครื่องหมายให้เลิกทำในหน้านี้",
+  "No marks to clear on this page": "ไม่มีเครื่องหมายให้ล้างในหน้านี้",
+  "Clear all Red-Pen marks on this page?": "ล้างเครื่องหมายปากกาแดงทั้งหมดในหน้านี้หรือไม่?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "ล้างเครื่องหมายที่ยังไม่ได้บันทึกหลังจัดเรียงหรือลบหน้าแล้ว",
+  "Unable to modify PDF": "ไม่สามารถแก้ไขไฟล์ PDF ได้",
+  "Please wait for the current operation to finish": "โปรดรอให้การทำงานปัจจุบันเสร็จสิ้น",
+  "You have unsaved changes. Discard them and open a new document?": "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก ต้องการละทิ้งและเปิดเอกสารใหม่หรือไม่?",
+  "Converted OFD to editable PDF": "แปลง OFD เป็น PDF ที่แก้ไขได้แล้ว",
+  "Clear all invoices from the Fapiao Ledger?": "ล้างใบแจ้งหนี้ทั้งหมดออกจากบัญชี Fapiao หรือไม่?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `คำสั่งโจทย์ IB ที่ใช้งานอยู่: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `เครื่องหมายที่ใช้งานอยู่: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `ประทับตรา "${m[1]}" แล้ว`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `ประทับตรา ${m[1]} แล้ว`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `ระบบการให้คะแนน: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `ตราประทับพร้อมใช้งาน: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `บันทึกเครื่องหมายไม่สำเร็จ: ${t(m[1].trim(), 'th')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} รายการ)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `คัดสรรอัตโนมัติ • ใช้งาน ${m[1]} ครั้ง`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `ปักหมุด "${m[1]}" ลงในแดชบอร์ดแล้ว`;

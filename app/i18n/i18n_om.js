@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Oromo (Afaan Oromoo) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Oromo (Afaan Oromoo) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Baafata",
   "Outline": "Tarreeffama",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD gara PDFtti Jijjiiriitii Olkaa'i",
   "About PDF-OFD Pro": "Waa'ee PDF-OFD Pro",
   "Runtime Environment": "Naannoo Hojii",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Afaanota 108 · PDF fi OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Afaanota 108 · PDF fi OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Jalqabuuf PDF, OFD, e-Fapiao XML bani yookaan PDF duwwaa uumi.",
   "Page scrubber": "Sigiigaa fuulaa",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Fuulota tartiibessuuf, naannessuuf, baay'isuuf, haquuf yookaan baasuuf PDF bani yookaan uumi.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Barruu fuula ammaa irraa baafame:",
   "OCR text will appear here…": "Barruun OCR asitti mul'ata…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobaayilii",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Naannoo · Afaanota 108 · Olkaa'iinsa Duumessaa Hin Qabu",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Naannoo · Afaanota 108 · Olkaa'iinsa Duumessaa Hin Qabu",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ilaalchi PDF hundinuu, qindoominni fuulaa, mallatteessuun, sirreessi qalama diimaa, hiikni OFD, herregni e-Fapiao, Sagaleedhaan Dubbisuun fi OCR meeshaa 100% meeshaa kee irratti hojjetu. Sanadni, mallattoon yookaan nagaheen meeshaa kee keessaa hin bahu.",
   "Install": "Fe'i",
   "Install on Chromebook": "Chromebook irratti Fe'i",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Galmee Fapiao keessatti Olkaa'i",
   "Language pack unavailable offline": "Paakeejiin afaanii sarara ala hin argamu",
   "Interface Languages": "Afaanota Fuulaa",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Dura PDF bani ykn uumi",
+  "Open or create a document first": "Dura sanada bani ykn uumi",
+  "No grading marks to save": "Mallattoon qabxii kuufamu hin jiru",
+  "Saved Red-Pen marks into PDF": "Mallattoon qalama diimaa PDF keessatti kuufameera",
+  "Enter custom stamp text": "Barreeffama chaappaa dhuunfaa galchi",
+  "No marks to undo on this page": "Fuula kanarratti mallattoon deebi'u hin jiru",
+  "No marks to clear on this page": "Fuula kanarratti mallattoon haqamu hin jiru",
+  "Clear all Red-Pen marks on this page?": "Mallattoolee qalama diimaa fuula kanarratti jiran hunda haquu?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Mallattoon hin kuufamne erga fuulonni jijjiiramanii booda haqameera",
+  "Unable to modify PDF": "PDF jijjiiruun hin danda'amne",
+  "Please wait for the current operation to finish": "Maaloo hojiin ammaa hanga xumuramutti eegi",
+  "You have unsaved changes. Discard them and open a new document?": "Jijjiiramoonni hin kuufamne jiru. Isaan dhiistee sanada haaraa banuu?",
+  "Converted OFD to editable PDF": "OFD gara PDF gulaalamutti jijjiirameera",
+  "Clear all invoices from the Fapiao Ledger?": "Nagahee hunda galmee Fapiao keessaa haquu?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Mallattoo IB hojirra jiru: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Mallattoo hojirra jiru: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" chaappaa godhameera`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} chaappaa godhameera`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sirna qabxii: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Chaappaan qophaa'eera: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Mallattoolee kuusuun hin milkoofne: ${t(m[1].trim(), 'om')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(qabxii ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Ofumaan filatame • fayyadama ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" Daashboorditti qabsiifameera`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Kannada (ಕನ್ನಡ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Kannada (ಕನ್ನಡ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "ಮೆನು",
   "Home & Recent Files": "ಮುಖಪುಟ ಮತ್ತು ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳು",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD ಅನ್ನು PDF ಗೆ ಪರಿವರ್ತಿಸಿ ಮತ್ತು ಉಳಿಸಿ",
   "About PDF-OFD Pro": "PDF-OFD Pro ಕುರಿತು",
   "Runtime Environment": "ರನ್‌ಟೈಮ್ ಪರಿಸರ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ಭಾಷೆಗಳು · PDF ಮತ್ತು OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ಭಾಷೆಗಳು · PDF ಮತ್ತು OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "ಪ್ರಾರಂಭಿಸಲು PDF, OFD, e-Fapiao XML ತೆರೆಯಿರಿ ಅಥವಾ ಖಾಲಿ PDF ರಚಿಸಿ.",
   "Page scrubber": "ಪುಟ ಸ್ಲೈಡರ್",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "ಪುಟಗಳನ್ನು ಮರುಕ್ರಮಗೊಳಿಸಲು, ತಿರುಗಿಸಲು, ನಕಲಿಸಲು, ಅಳಿಸಲು ಅಥವಾ ಹೊರತೆಗೆಯಲು PDF ತೆರೆಯಿರಿ ಅಥವಾ ರಚಿಸಿ.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "ಪ್ರಸ್ತುತ ಪುಟದಿಂದ ಹೊರತೆಗೆದ ಪಠ್ಯ:",
   "OCR text will appear here…": "OCR ಪಠ್ಯ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ಮೊಬೈಲ್",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% ಸ್ಥಳೀಯ · 108 ಭಾಷೆಗಳು · ಕ್ಲೌಡ್ ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% ಸ್ಥಳೀಯ · 108 ಭಾಷೆಗಳು · ಕ್ಲೌಡ್ ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "ಎಲ್ಲಾ PDF ವೀಕ್ಷಣೆ, ಪುಟ ಸಂಘಟನೆ, ಸಹಿ, ಕೆಂಪು ಪೆನ್ ಮೌಲ್ಯಮಾಪನ, OFD ಡಿಕೋಡಿಂಗ್, e-Fapiao ಖಾತೆ ಲೆಕ್ಕಾಚಾರ, ಗಟ್ಟಿಯಾಗಿ ಓದುವುದು ಮತ್ತು ಸಾಧನದ OCR ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ 100% ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ. ಯಾವುದೇ ದಾಖಲೆ, ಸಹಿ ಅಥವಾ ರಸೀದಿ ನಿಮ್ಮ ಸಾಧನದಿಂದ ಹೊರಹೋಗುವುದಿಲ್ಲ.",
   "Install": "ಸ್ಥಾಪಿಸಿ",
   "Install on Chromebook": "Chromebook ನಲ್ಲಿ ಸ್ಥಾಪಿಸಿ",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao ಖಾತೆ ಪುಸ್ತಕದಲ್ಲಿ ಉಳಿಸಿ",
   "Language pack unavailable offline": "ಭಾಷಾ ಪ್ಯಾಕ್ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ",
   "Interface Languages": "ಇಂಟರ್ಫೇಸ್ ಭಾಷೆಗಳು",
+  "OFD": "OFD",
+  "Open or create a PDF first": "ಮೊದಲು PDF ತೆರೆಯಿರಿ ಅಥವಾ ರಚಿಸಿ",
+  "Open or create a document first": "ಮೊದಲು ದಾಖಲೆಯನ್ನು ತೆರೆಯಿರಿ ಅಥವಾ ರಚಿಸಿ",
+  "No grading marks to save": "ಉಳಿಸಲು ಯಾವುದೇ ಮೌಲ್ಯಮಾಪನ ಗುರುತುಗಳಿಲ್ಲ",
+  "Saved Red-Pen marks into PDF": "ಕೆಂಪು ಪೆನ್ ಗುರುತುಗಳನ್ನು PDF ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+  "Enter custom stamp text": "ಕಸ್ಟಮ್ ಸ್ಟಾಂಪ್ ಪಠ್ಯವನ್ನು ನಮೂದಿಸಿ",
+  "No marks to undo on this page": "ಈ ಪುಟದಲ್ಲಿ ರದ್ದುಗೊಳಿಸಲು ಯಾವುದೇ ಗುರುತುಗಳಿಲ್ಲ",
+  "No marks to clear on this page": "ಈ ಪುಟದಲ್ಲಿ ತೆರವುಗೊಳಿಸಲು ಯಾವುದೇ ಗುರುತುಗಳಿಲ್ಲ",
+  "Clear all Red-Pen marks on this page?": "ಈ ಪುಟದಲ್ಲಿನ ಎಲ್ಲಾ ಕೆಂಪು ಪೆನ್ ಗುರುತುಗಳನ್ನು ತೆರವುಗೊಳಿಸುವುದೇ?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "ಪುಟ ಬದಲಾವಣೆಯ ನಂತರ ಉಳಿಸದ ಗುರುತುಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ",
+  "Unable to modify PDF": "PDF ಅನ್ನು ಮಾರ್ಪಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+  "Please wait for the current operation to finish": "ಪ್ರಸ್ತುತ ಕಾರ್ಯಾಚರಣೆ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೆ ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ",
+  "You have unsaved changes. Discard them and open a new document?": "ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ. ಅವುಗಳನ್ನು ತ್ಯಜಿಸಿ ಹೊಸ ದಾಖಲೆ ತೆರೆಯುವುದೇ?",
+  "Converted OFD to editable PDF": "OFD ಅನ್ನು ಸಂಪಾದಿಸಬಹುದಾದ PDF ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao ಲೆಡ್ಜರ್‌ನಿಂದ ಎಲ್ಲಾ ಇನ್‌ವಾಯ್ಸ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸುವುದೇ?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `ಸಕ್ರಿಯ IB ಅಂಕ: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `ಸಕ್ರಿಯ ಗುರುತು: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" ಸ್ಟ್ಯಾಂಪ್ ಹಾಕಲಾಗಿದೆ`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} ಸ್ಟ್ಯಾಂಪ್ ಹಾಕಲಾಗಿದೆ`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `ಮೌಲ್ಯಮಾಪನ ಪಠ್ಯಕ್ರಮ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `ಸ್ಟಾಂಪ್ ಸಿದ್ಧವಾಗಿದೆ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `ಗುರುತುಗಳನ್ನು ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ: ${t(m[1].trim(), 'kn')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'ಅಂಕ' : 'ಅಂಕಗಳು'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `ಸ್ವಯಂ ಆಯ್ಕೆ • ${m[1]} ${Number(m[1]) === 1 ? 'ಬಳಕೆ' : 'ಬಳಕೆಗಳು'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ಅನ್ನು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಪಿನ್ ಮಾಡಲಾಗಿದೆ`;

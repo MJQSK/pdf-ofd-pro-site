@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Korean (한국어) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Korean (한국어) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "메뉴",
   "Home & Recent Files": "홈 및 최근 파일",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD를 PDF로 변환 및 저장",
   "About PDF-OFD Pro": "PDF-OFD Pro 정보",
   "Runtime Environment": "실행 환경",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108개 언어 · PDF 및 OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108개 언어 · PDF 및 OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "PDF, OFD, 전자 파피아오 XML을 열거나 빈 PDF를 만들어 시작하세요.",
   "Page scrubber": "페이지 이동 바",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "PDF를 열거나 만들어 페이지 순서 변경, 회전, 복제, 삭제 또는 추출을 수행하세요.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "현재 페이지에서 추출된 텍스트:",
   "OCR text will appear here…": "OCR 텍스트가 여기에 표시됩니다…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro 모바일",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% 로컬 · 108개 언어 · 클라우드 업로드 없음",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% 로컬 · 108개 언어 · 클라우드 업로드 없음",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "모든 PDF 보기, 페이지 정리, 서명, 빨간 펜 채점, OFD 디코딩, 전자 파피아오 장부 정산, 소리 내어 읽기 및 기기 내 OCR은 기기에서 100% 로컬로 실행됩니다. 문서, 서명 또는 송장은 절대 기기 밖으로 전송되지 않습니다.",
   "Install": "설치",
   "Install on Chromebook": "Chromebook에 설치",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "파피아오 장부에 저장",
   "Language pack unavailable offline": "오프라인에서는 언어 팩을 사용할 수 없습니다",
   "Interface Languages": "인터페이스 언어",
+  "OFD": "OFD",
+  "Open or create a PDF first": "먼저 PDF를 열거나 생성하세요",
+  "Open or create a document first": "먼저 문서를 열거나 생성하세요",
+  "No grading marks to save": "저장할 채점 표시가 없습니다",
+  "Saved Red-Pen marks into PDF": "빨간펜 채점 표시를 PDF에 저장했습니다",
+  "Enter custom stamp text": "사용자 지정 스탬프 텍스트를 입력하세요",
+  "No marks to undo on this page": "이 페이지에 실행 취소할 표시가 없습니다",
+  "No marks to clear on this page": "이 페이지에 지울 표시가 없습니다",
+  "Clear all Red-Pen marks on this page?": "이 페이지의 모든 빨간펜 표시를 지우시겠습니까?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "페이지 순서 변경/삭제 후 저장되지 않은 빨간펜 표시가 초기화되었습니다",
+  "Unable to modify PDF": "PDF를 수정할 수 없습니다",
+  "Please wait for the current operation to finish": "현재 작업이 완료될 때까지 기다려 주세요",
+  "You have unsaved changes. Discard them and open a new document?": "저장되지 않은 변경 내용이 있습니다. 버리고 새 문서를 열까요?",
+  "Converted OFD to editable PDF": "OFD를 편집 가능한 PDF로 변환했습니다",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao 원장의 모든 영수증을 지우시겠습니까?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `활성 IB 표시: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `활성 표시: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" 스탬프를 찍었습니다`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} 스탬프를 찍었습니다`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `채점 기준: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `스탬프 준비됨: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `표시 저장 실패: ${t(m[1].trim(), 'ko')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]}개 표시)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `자동 추천 • ${m[1]}회 사용`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}"을(를) 대시보드에 고정했습니다`;

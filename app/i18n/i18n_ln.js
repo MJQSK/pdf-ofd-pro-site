@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Lingala (Lingála) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Lingala (Lingála) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Meni",
   "Outline": "Ndelo",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Bongola OFD na PDF mpe Bomba",
   "About PDF-OFD Pro": "Mpo na PDF-OFD Pro",
   "Runtime Environment": "Esika ya Mosala",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Minɔkɔ 108 · PDF mpe OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Minɔkɔ 108 · PDF mpe OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Fungola PDF, OFD, e-Fapiao XML, to sala PDF ya mpamba mpo na kobanda.",
   "Page scrubber": "Eloko ya koleka nkasa",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Fungola to sala PDF mpo na kobongisa, kobalola, kosala kopi, kolongola, to kobimisa nkasa.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Makomi ebimisami na lokasa oyo:",
   "OCR text will appear here…": "Makomi ya OCR ekomonana awa…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ya Telefɔni",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Na Aparɛyi · Minɔkɔ 108 · Botindi na Cloud Te",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Na Aparɛyi · Minɔkɔ 108 · Botindi na Cloud Te",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Botali nyonso ya PDF, kobongisa nkasa, kosinyɛ, kopesa bapwɛ na biki motane, kolimbola OFD, motango ya e-Fapiao, Kotanga na Mongongo Makasi, mpe OCR na aparɛyi esalaka 100% na aparɛyi na yo. Mokanda, sinyatire, to faktire moko te ebimaka na aparɛyi na yo.",
   "Install": "Tia na aparɛyi",
   "Install on Chromebook": "Tia na Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Bomba na Buku ya Fapiao",
   "Language pack unavailable offline": "Liboke ya monɔkɔ ezali te kozanga intɛrnɛt",
   "Interface Languages": "Minɔkɔ ya Elenge",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Fungola to sala PDF liboso",
+  "Open or create a document first": "Fungola to sala mokanda liboso",
+  "No grading marks to save": "Bilembo ya botali ezali te mpo na kobomba",
+  "Saved Red-Pen marks into PDF": "Bilembo ya bik ya motane ebombami na PDF",
+  "Enter custom stamp text": "Koma makomi ya kashe na yo moko",
+  "No marks to undo on this page": "Bilembo ezali te ya kozongisa na lokasa oyo",
+  "No marks to clear on this page": "Bilembo ezali te ya kolongola na lokasa oyo",
+  "Clear all Red-Pen marks on this page?": "Kolongola bilembo nyonso ya bik ya motane na lokasa oyo?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Bilembo oyo ebombamaki te elongolami nsima ya bobongoli nkasa",
+  "Unable to modify PDF": "Ekoki kobongola PDF te",
+  "Please wait for the current operation to finish": "Zela mosala oyo ezali kosalema esila",
+  "You have unsaved changes. Discard them and open a new document?": "Ozali na mbongwana oyo ebombami te. Kobwaka yango mpe kofungola mokanda ya sika?",
+  "Converted OFD to editable PDF": "OFD ebongwani na PDF oyo ekoki kobongolama",
+  "Clear all invoices from the Fapiao Ledger?": "Kolongola bafaktire nyonso na buku ya Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Elembo ya IB ezali kosala: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Elembo ezali kosala: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Kasɛ "${m[1]}" etiamami`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Kasɛ ${m[1]} etiamami`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Ebongiseli ya botali: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Kashe ezali pene: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kobomba bilembo elongi te: ${t(m[1].trim(), 'ln')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(bapwɛ ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Eponami otomatiki • bosaleli ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ekangami na Etanda ya Mosala`;

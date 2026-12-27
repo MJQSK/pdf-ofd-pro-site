@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Icelandic (Íslenska) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Icelandic (Íslenska) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Valmynd",
   "Outline": "Útlína",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Umbreyta OFD í PDF og vista",
   "About PDF-OFD Pro": "Um PDF-OFD Pro",
   "Runtime Environment": "Keyrsluumhverfi",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 tungumál · PDF og OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 tungumál · PDF og OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Opnaðu PDF, OFD, e-Fapiao XML eða búðu til autt PDF til að byrja.",
   "Page scrubber": "Síðusleði",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Opnaðu eða búðu til PDF til að endurraða, snúa, afrita, eyða eða draga út síður.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Texti dreginn út af núverandi síðu:",
   "OCR text will appear here…": "OCR texti birtist hér…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Farsímaútgáfa",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% staðbundið · 108 tungumál · Engin skýupphleðsla",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% staðbundið · 108 tungumál · Engin skýupphleðsla",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Öll PDF skoðun, síðuskipulag, undirritun, yfirferð með rauðum penna, OFD afkóðun, e-Fapiao bókhald, upplestur og OCR á tæki keyra 100% staðbundið á tækinu þínu. Engin skjöl, undirskriftir eða reikningar fara af tækinu.",
   "Install": "Setja upp",
   "Install on Chromebook": "Setja upp á Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Vista í Fapiao bókhald",
   "Language pack unavailable offline": "Tungumálapakki ekki tiltækur án nettengingar",
   "Interface Languages": "Tungumál viðmóts",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Opnaðu eða búðu til PDF fyrst",
+  "Open or create a document first": "Opnaðu eða búðu til skjal fyrst",
+  "No grading marks to save": "Engar einkunnamerkingar til að vista",
+  "Saved Red-Pen marks into PDF": "Rauðpennamerkingar vistaðar í PDF",
+  "Enter custom stamp text": "Sláðu inn sérsniðinn stimpiltexta",
+  "No marks to undo on this page": "Engar merkingar til að afturkalla á þessari síðu",
+  "No marks to clear on this page": "Engar merkingar til að hreinsa á þessari síðu",
+  "Clear all Red-Pen marks on this page?": "Hreinsa allar rauðpennamerkingar á þessari síðu?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Óvistaðar merkingar hreinsaðar eftir breytingu á síðuröð",
+  "Unable to modify PDF": "Ekki tókst að breyta PDF",
+  "Please wait for the current operation to finish": "Bíddu þar til núverandi aðgerð lýkur",
+  "You have unsaved changes. Discard them and open a new document?": "Óvistaðar breytingar eru til staðar. Henda þeim og opna nýtt skjal?",
+  "Converted OFD to editable PDF": "OFD breytt í breytanlegt PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Hreinsa alla reikninga úr Fapiao-bókinni?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -758,6 +773,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Virkt IB-merki: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Virkt merki: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Stimplaði „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Stimplaði „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Einkunnakerfi: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stimpill tilbúinn: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Mistókst að vista merkingar: ${t(m[1].trim(), 'is')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${isCount(m[1], 'merki', 'merki')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Sjálfvirkt val • ${m[1]} ${isCount(m[1], 'notkun', 'notkanir')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Festi „${m[1]}“ á stjórnborð`;

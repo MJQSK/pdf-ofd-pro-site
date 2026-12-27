@@ -762,7 +762,7 @@ export const RU_DICT = {
   "Convert OFD to PDF & Save": "Конвертировать OFD в PDF и сохранить",
   "About PDF-OFD Pro": "О PDF-OFD Pro",
   "Runtime Environment": "Среда выполнения",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 языков · PDF и OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 языков · PDF и OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Откройте PDF, OFD, XML e-Fapiao или создайте пустой PDF, чтобы начать.",
   "Page scrubber": "Прокрутка страниц",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Откройте или создайте PDF для сортировки, поворота, дублирования, удаления или извлечения страниц.",
@@ -772,7 +772,7 @@ export const RU_DICT = {
   "Extracted text from current page:": "Извлечённый текст текущей страницы:",
   "OCR text will appear here…": "Здесь появится распознанный текст OCR…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Мобильный",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% локально · 108 языков · Без загрузки в облако",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% локально · 108 языков · Без загрузки в облако",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Просмотр PDF, организация страниц, подпись, проверка красной ручкой, декодирование OFD, учёт e-Fapiao, чтение вслух и встроенное OCR выполняются на 100% локально на вашем устройстве. Ни документы, ни подписи, ни счета никогда не покидают ваше устройство.",
   "Install": "Установить",
   "Install on Chromebook": "Установить на Chromebook",
@@ -792,6 +792,21 @@ export const RU_DICT = {
   "Save to Fapiao Ledger": "Сохранить в реестр Fapiao",
   "Language pack unavailable offline": "Языковой пакет недоступен офлайн",
   "Interface Languages": "Языки интерфейса",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Сначала откройте или создайте PDF",
+  "Open or create a document first": "Сначала откройте или создайте документ",
+  "No grading marks to save": "Нет отметок проверки для сохранения",
+  "Saved Red-Pen marks into PDF": "Пометки красной ручкой сохранены в PDF",
+  "Enter custom stamp text": "Введите текст своего штампа",
+  "No marks to undo on this page": "На этой странице нет отметок для отмены",
+  "No marks to clear on this page": "На этой странице нет отметок для очистки",
+  "Clear all Red-Pen marks on this page?": "Очистить все пометки красной ручкой на этой странице?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Несохранённые пометки красной ручкой очищены после изменения страниц",
+  "Unable to modify PDF": "Не удалось изменить PDF",
+  "Please wait for the current operation to finish": "Дождитесь завершения текущей операции",
+  "You have unsaved changes. Discard them and open a new document?": "Есть несохранённые изменения. Отбросить их и открыть новый документ?",
+  "Converted OFD to editable PDF": "OFD конвертирован в редактируемый PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Очистить все счета из реестра Fapiao?",
 };
 
 export function translatePatternRu(lookupKey, translateStringFn) {
@@ -814,6 +829,10 @@ export function translatePatternRu(lookupKey, translateStringFn) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Активный термин IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Активная отметка: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Поставлен штамп «${m[1]}»`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Поставлен штамп ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Система оценивания: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Штамп готов: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Не удалось сохранить пометки: ${translateStringFn(m[1].trim(), 'ru')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(отметок: ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Автоподбор • исп.: ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» закреплено на панели`;

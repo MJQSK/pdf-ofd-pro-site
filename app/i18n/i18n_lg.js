@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Luganda (Luganda) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Luganda (Luganda) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Outline": "Olukugiro",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Kyusa OFD okufuuka PDF era Otereke",
   "About PDF-OFD Pro": "Ebikwata ku PDF-OFD Pro",
   "Runtime Environment": "Embeera y'Emirimu",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Ennimi 108 · PDF ne OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Ennimi 108 · PDF ne OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ggulawo PDF, OFD, e-Fapiao XML, oba kola PDF enkalu okutandika.",
   "Page scrubber": "Ekyukakyuka ky'olupapula",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ggulawo oba kola PDF okusengeka, okukyusa, okukoppa, okusangula, oba okuggyamu empapula.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Ebigambo ebiggiddwa ku lupapula luno:",
   "OCR text will appear here…": "Ebigambo bya OCR bijja kulabika wano…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ey'Essimu",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Ku Kyuma · Ennimi 108 · Tewali Kuteeka Ku Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Ku Kyuma · Ennimi 108 · Tewali Kuteeka Ku Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Okulaba PDF kwonna, okutegeka empapula, okussaako omukono, okuwa obubonero n'ekkalaamu emyufu, okusoma OFD, eby'ensimbi bya e-Fapiao, Okusoma mu Ddoboozi, ne OCR ku kyuma bikolera 100% ku kyuma kyo. Tewali kiwandiiko, mukono, oba lisiiti eva ku kyuma kyo.",
   "Install": "Teekako",
   "Install on Chromebook": "Teekako ku Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Tereka mu Kitabo kya Fapiao",
   "Language pack unavailable offline": "Ekibinja ky'olulimi tekiriiwo awatali yintaneeti",
   "Interface Languages": "Ennimi z'Omutimbagano",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Sooka oggulewo oba okole PDF",
+  "Open or create a document first": "Sooka oggulewo oba okole ekiwandiiko",
+  "No grading marks to save": "Tewali bubonero bwa magezi bwa kutereka",
+  "Saved Red-Pen marks into PDF": "Obubonero bw'ekkalaamu emmyufu buterekeddwa mu PDF",
+  "Enter custom stamp text": "Wandiika ebigambo bya sitampu eyiyo",
+  "No marks to undo on this page": "Tewali bubonero bwa kuddayo mabega ku lupapula luno",
+  "No marks to clear on this page": "Tewali bubonero bwa kusangula ku lupapula luno",
+  "Clear all Red-Pen marks on this page?": "Osangule obubonero bwonna obw'ekkalaamu emmyufu ku lupapula luno?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Obubonero obutaterekeddwa busanguddwa oluvannyuma lw'okukyusa empapula",
+  "Unable to modify PDF": "Tekisobose kukyusa PDF",
+  "Please wait for the current operation to finish": "Lindako omulimu oguliwo guggwe",
+  "You have unsaved changes. Discard them and open a new document?": "Olina enkyukakyuka ezitaterekeddwa. Ozireke oggulewo ekiwandiiko ekipya?",
+  "Converted OFD to editable PDF": "OFD efuuliddwa PDF esobola okukyusibwa",
+  "Clear all invoices from the Fapiao Ledger?": "Osangule empapula z'ensimbi zonna mu kitabo kya Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Akabonero ka IB akakola: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Akabonero akakola: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Sitampu "${m[1]}" ekubiddwa`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Sitampu ${m[1]} ekubiddwa`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Enkola y'okugezesa: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Sitampu etegekeddwa: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Okutereka obubonero kulemye: ${t(m[1].trim(), 'lg')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(obubonero ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Bisengekeddwa kyokka • emirundi ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ekubiddwa ku Dashiboodi`;

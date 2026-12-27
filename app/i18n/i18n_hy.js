@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Armenian (Հայերեն) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Armenian (Հայերեն) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Ընտրացանկ",
   "Outline": "Եզրագիծ",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Փոխակերպել OFD-ն PDF-ի և պահել",
   "About PDF-OFD Pro": "PDF-OFD Pro-ի մասին",
   "Runtime Environment": "Կատարման միջավայր",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 լեզու · PDF և OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 լեզու · PDF և OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Սկսելու համար բացեք PDF, OFD, e-Fapiao XML կամ ստեղծեք դատարկ PDF:",
   "Page scrubber": "Էջերի սահիչ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Բացեք կամ ստեղծեք PDF՝ էջերը վերադասավորելու, պտտելու, կրկնօրինակելու, ջնջելու կամ արտահանելու համար:",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Ընթացիկ էջից արտահանված տեքստը.",
   "OCR text will appear here…": "OCR տեքստը կհայտնվի այստեղ…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Շարժական",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% տեղային · 108 լեզու · Առանց ամպային վերբեռնման",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% տեղային · 108 լեզու · Առանց ամպային վերբեռնման",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF դիտումը, էջերի կազմակերպումը, ստորագրումը, կարմիր գրիչով գնահատումը, OFD վերծանումը, e-Fapiao հաշվառումը, բարձրաձայն ընթերցումը և սարքի OCR-ը 100% տեղային են աշխատում ձեր սարքում: Ոչ մի փաստաթուղթ, ստորագրություն կամ հաշիվ չի լքում ձեր սարքը:",
   "Install": "Տեղադրել",
   "Install on Chromebook": "Տեղադրել Chromebook-ում",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Պահել Fapiao մատյանում",
   "Language pack unavailable offline": "Լեզվի փաթեթը հասանելի չէ անցանց",
   "Interface Languages": "Ինտերֆեյսի լեզուներ",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Նախ բացեք կամ ստեղծեք PDF",
+  "Open or create a document first": "Նախ բացեք կամ ստեղծեք փաստաթուղթ",
+  "No grading marks to save": "Պահպանելու գնահատման նշումներ չկան",
+  "Saved Red-Pen marks into PDF": "Կարմիր գրիչի նշումները պահպանվեցին PDF-ում",
+  "Enter custom stamp text": "Մուտքագրեք հատուկ կնիքի տեքստը",
+  "No marks to undo on this page": "Այս էջում չեղարկելու նշումներ չկան",
+  "No marks to clear on this page": "Այս էջում մաքրելու նշումներ չկան",
+  "Clear all Red-Pen marks on this page?": "Մաքրե՞լ այս էջի կարմիր գրիչի բոլոր նշումները",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Չպահպանված նշումները մաքրվեցին էջերի փոփոխությունից հետո",
+  "Unable to modify PDF": "Հնարավոր չէ փոփոխել PDF-ը",
+  "Please wait for the current operation to finish": "Սպասեք ընթացիկ գործողության ավարտին",
+  "You have unsaved changes. Discard them and open a new document?": "Կան չպահպանված փոփոխություններ։ Անտեսե՞լ և բացել նոր փաստաթուղթ",
+  "Converted OFD to editable PDF": "OFD-ն փոխակերպվեց խմբագրելի PDF-ի",
+  "Clear all invoices from the Fapiao Ledger?": "Մաքրե՞լ բոլոր հաշիվները Fapiao մատյանից",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Ակտիվ IB նշան՝ ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Ակտիվ նշան՝ ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Դրվեց «${m[1]}» կնիքը`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Դրվեց ${m[1]} կնիքը`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Գնահատման համակարգ՝ ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Կնիքը պատրաստ է՝ ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Չհաջողվեց պահպանել նշումները՝ ${t(m[1].trim(), 'hy')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} նշան)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Ավտո-ընտրված • ${m[1]} կիրառում`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}»-ը ամրացվեց վահանակին`;

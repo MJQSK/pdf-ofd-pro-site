@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Latvian (Latviešu) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Latvian (Latviešu) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Izvēlne",
   "Outline": "Kontūra",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konvertēt OFD uz PDF un saglabāt",
   "About PDF-OFD Pro": "Par PDF-OFD Pro",
   "Runtime Environment": "Izpildes vide",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 valodas · PDF un OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 valodas · PDF un OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Lai sāktu, atveriet PDF, OFD, e-Fapiao XML vai izveidojiet tukšu PDF.",
   "Page scrubber": "Lapu slīdnis",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Atveriet vai izveidojiet PDF, lai pārkārtotu, pagrieztu, dublētu, dzēstu vai izvilktu lapas.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Teksts, kas izvilkts no pašreizējās lapas:",
   "OCR text will appear here…": "OCR teksts parādīsies šeit…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobilais",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokāli · 108 valodas · Nekādas augšupielādes mākonī",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokāli · 108 valodas · Nekādas augšupielādes mākonī",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Visa PDF skatīšana, lapu kārtošana, parakstīšana, vērtēšana ar sarkano pildspalvu, OFD dekodēšana, e-Fapiao uzskaite, lasīšana skaļi un ierīces OCR darbojas 100% lokāli jūsu ierīcē. Neviens dokuments, paraksts vai rēķins nekad neatstāj jūsu ierīci.",
   "Install": "Instalēt",
   "Install on Chromebook": "Instalēt Chromebook ierīcē",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Saglabāt Fapiao žurnālā",
   "Language pack unavailable offline": "Valodas pakotne nav pieejama bezsaistē",
   "Interface Languages": "Saskarnes valodas",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Vispirms atveriet vai izveidojiet PDF",
+  "Open or create a document first": "Vispirms atveriet vai izveidojiet dokumentu",
+  "No grading marks to save": "Nav vērtēšanas atzīmju saglabāšanai",
+  "Saved Red-Pen marks into PDF": "Sarkanās pildspalvas atzīmes saglabātas PDF",
+  "Enter custom stamp text": "Ievadiet pielāgotā zīmoga tekstu",
+  "No marks to undo on this page": "Šajā lapā nav atzīmju, ko atsaukt",
+  "No marks to clear on this page": "Šajā lapā nav atzīmju, ko notīrīt",
+  "Clear all Red-Pen marks on this page?": "Notīrīt visas sarkanās pildspalvas atzīmes šajā lapā?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Nesaglabātās atzīmes tika notīrītas pēc lapu izmaiņām",
+  "Unable to modify PDF": "Nevar modificēt PDF",
+  "Please wait for the current operation to finish": "Lūdzu, uzgaidiet, līdz pašreizējā darbība pabeidzas",
+  "You have unsaved changes. Discard them and open a new document?": "Ir nesaglabātas izmaiņas. Atmests tās un atvērt jaunu dokumentu?",
+  "Converted OFD to editable PDF": "OFD konvertēts par rediģējamu PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Notīrīt visus rēķinus no Fapiao reģistra?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -758,6 +773,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktīvā IB atzīme: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktīvā atzīme: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Uzspiests „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Uzspiests „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Vērtēšanas sistēma: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Zīmogs gatavs: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Neizdevās saglabāt atzīmes: ${t(m[1].trim(), 'lv')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${lvCount(m[1], 'atzīme', 'atzīmes')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automātiskā atlase • ${m[1]} ${lvCount(m[1], 'lietošanas reize', 'lietošanas reizes')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ piesprausts panelim`;

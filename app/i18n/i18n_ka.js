@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Georgian (ქართული) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Georgian (ქართული) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "მენიუ",
   "Outline": "სარჩევი",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ის PDF-ად გარდაქმნა და შენახვა",
   "About PDF-OFD Pro": "PDF-OFD Pro-ს შესახებ",
   "Runtime Environment": "გაშვების გარემო",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ენა · PDF და OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ენა · PDF და OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "დასაწყებად გახსენით PDF, OFD, e-Fapiao XML ან შექმენით ცარიელი PDF.",
   "Page scrubber": "გვერდის სლაიდერი",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "გახსენით ან შექმენით PDF გვერდების გადასალაგებლად, მოსაბრუნებლად, დუბლირებისთვის, წასაშლელად ან ამოსაღებად.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "მიმდინარე გვერდიდან ამოღებული ტექსტი:",
   "OCR text will appear here…": "OCR ტექსტი აქ გამოჩნდება…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro მობილური",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% ლოკალური · 108 ენა · ღრუბელში ატვირთვის გარეშე",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% ლოკალური · 108 ენა · ღრუბელში ატვირთვის გარეშე",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF-ის ნახვა, გვერდების ორგანიზება, ხელმოწერა, წითელი კალმით შეფასება, OFD დეკოდირება, e-Fapiao აღრიცხვა, ხმამაღლა კითხვა და მოწყობილობაზე OCR 100% ლოკალურად მუშაობს თქვენს მოწყობილობაზე. არცერთი დოკუმენტი, ხელმოწერა ან ინვოისი არ ტოვებს თქვენს მოწყობილობას.",
   "Install": "დაყენება",
   "Install on Chromebook": "დაყენება Chromebook-ზე",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "შენახვა Fapiao ჟურნალში",
   "Language pack unavailable offline": "ენის პაკეტი ოფლაინ მიუწვდომელია",
   "Interface Languages": "ინტერფეისის ენები",
+  "OFD": "OFD",
+  "Open or create a PDF first": "ჯერ გახსენით ან შექმენით PDF",
+  "Open or create a document first": "ჯერ გახსენით ან შექმენით დოკუმენტი",
+  "No grading marks to save": "შესანახი შეფასების ნიშნები არ არის",
+  "Saved Red-Pen marks into PDF": "წითელი კალმის ნიშნები შენახულია PDF-ში",
+  "Enter custom stamp text": "შეიყვანეთ მორგებული შტამპის ტექსტი",
+  "No marks to undo on this page": "ამ გვერდზე გასაუქმებელი ნიშნები არ არის",
+  "No marks to clear on this page": "ამ გვერდზე წასაშლელი ნიშნები არ არის",
+  "Clear all Red-Pen marks on this page?": "წაიშალოს ამ გვერდის ყველა წითელი კალმის ნიშანი?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "შეუნახავი ნიშნები გასუფთავდა გვერდების შეცვლის შემდეგ",
+  "Unable to modify PDF": "PDF-ის შეცვლა ვერ მოხერხდა",
+  "Please wait for the current operation to finish": "გთხოვთ დაელოდოთ მიმდინარე ოპერაციის დასრულებას",
+  "You have unsaved changes. Discard them and open a new document?": "გაქვთ შეუნახავი ცვლილებები. გაუქმდეს და გაიხსნას ახალი დოკუმენტი?",
+  "Converted OFD to editable PDF": "OFD გარდაიქმნა რედაქტირებად PDF-ად",
+  "Clear all invoices from the Fapiao Ledger?": "წაიშალოს ყველა ინვოისი Fapiao რეესტრიდან?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `აქტიური IB ნიშანი: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `აქტიური ნიშანი: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `დაისვა შტამპი „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `დაისვა შტამპი „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `შეფასების სისტემა: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `შტამპი მზადაა: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `ნიშნების შენახვა ვერ მოხერხდა: ${t(m[1].trim(), 'ka')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ნიშანი)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `ავტო-შერჩევა • ${m[1]} გამოყენება`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ მიმაგრდა დაფაზე`;

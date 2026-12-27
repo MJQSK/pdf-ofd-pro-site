@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Xhosa (isiXhosa) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Xhosa (isiXhosa) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Imenyu",
   "Outline": "Umda",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Guqula i-OFD ibe yi-PDF uze Ugcine",
   "About PDF-OFD Pro": "Malunga ne-PDF-OFD Pro",
   "Runtime Environment": "Indawo Yokusebenza",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Iilwimi ezili-108 · PDF ne-OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Iilwimi ezili-108 · PDF ne-OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Vula i-PDF, OFD, e-Fapiao XML, okanye wenze i-PDF engenanto ukuze uqale.",
   "Page scrubber": "Isilayida sephepha",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Vula okanye wenze i-PDF ukulungelelanisa, ukujikelezisa, ukuphinda, ukucima, okanye ukukhupha amaphepha.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Umbhalo okhutshwe kwiphepha langoku:",
   "OCR text will appear here…": "Umbhalo we-OCR uya kuvela apha…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Yeselula",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Kwisixhobo · Iilwimi ezili-108 · Akukho Kulayishwa Kwilifu",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Kwisixhobo · Iilwimi ezili-108 · Akukho Kulayishwa Kwilifu",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Konke ukujonga i-PDF, ukulungelelanisa amaphepha, ukusayina, ukumakisha ngosiba olubomvu, ukuchaza i-OFD, ukubalwa kwe-e-Fapiao, Ukufunda Ngokuvakalayo, ne-OCR kwisixhobo kusebenza 100% kwisixhobo sakho. Akukho xwebhu, siginitsha, okanye invoyisi iphuma kwisixhobo sakho.",
   "Install": "Fakela",
   "Install on Chromebook": "Fakela kwi-Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Gcina kwiLeja ye-Fapiao",
   "Language pack unavailable offline": "Iphakheji yolwimi ayifumaneki ungaxhunywanga",
   "Interface Languages": "Iilwimi Zojongano",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Vula okanye yenza i-PDF kuqala",
+  "Open or create a document first": "Vula okanye yenza uxwebhu kuqala",
+  "No grading marks to save": "Akukho zimpawu zamanqaku zokugcinwa",
+  "Saved Red-Pen marks into PDF": "Iimpawu zosiba olubomvu zigcinwe kwi-PDF",
+  "Enter custom stamp text": "Faka umbhalo wesitampu esilungiselelweyo",
+  "No marks to undo on this page": "Akukho zimpawu zokurhoxisa kweli phepha",
+  "No marks to clear on this page": "Akukho zimpawu zokucima kweli phepha",
+  "Clear all Red-Pen marks on this page?": "Cima zonke iimpawu zosiba olubomvu kweli phepha?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Iimpawu ezingagcinwanga zicinyiwe emva kokutshintsha amaphepha",
+  "Unable to modify PDF": "Ayikwazi ukuguqula i-PDF",
+  "Please wait for the current operation to finish": "Nceda ulinde de kugqitywe umsebenzi wangoku",
+  "You have unsaved changes. Discard them and open a new document?": "Uneenguqu ezingagcinwanga. Zilahle kwaye uvule uxwebhu olutsha?",
+  "Converted OFD to editable PDF": "I-OFD iguqulelwe kwi-PDF ehlelekayo",
+  "Clear all invoices from the Fapiao Ledger?": "Cima zonke ii-invoyisi kuleja ye-Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Uphawu lwe-IB olusebenzayo: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Uphawu olusebenzayo: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Kufakwe isitampu "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Kufakwe isitampu ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Inkqubo yamanqaku: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Isitampu silungile: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Ukugcinwa kweempawu akuphumelelanga: ${t(m[1].trim(), 'xh')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(amanqaku a-${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Kukhethwe ngokuzenzekelayo • ukusetyenziswa oku-${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" iqhoboshelwe Kwidashbhodi`;

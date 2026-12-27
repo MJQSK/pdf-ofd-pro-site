@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Cantonese (粵語) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Cantonese (粵語) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "選單",
   "Home & Recent Files": "首頁及最近檔案",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "將 OFD 轉成 PDF 並儲存",
   "About PDF-OFD Pro": "關於 PDF-OFD Pro",
   "Runtime Environment": "執行環境",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 種語言 · PDF 同 OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 種語言 · PDF 同 OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "開啟 PDF、OFD、數電發票 XML，或者建立空白 PDF 開始。",
   "Page scrubber": "頁面進度條",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "開啟或建立 PDF 去重新排序、旋轉、複製、刪除或擷取頁面。",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "由目前頁面擷取嘅文字：",
   "OCR text will appear here…": "OCR 辨識文字會顯示喺呢度…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro 行動版",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% 本機 · 108 種語言 · 零雲端上傳",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% 本機 · 108 種語言 · 零雲端上傳",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "所有 PDF 檢視、頁面整理、電子簽名、紅筆批改、OFD 解碼、數電發票台帳核算、語音朗讀同裝置端 OCR 都 100% 喺你嘅裝置本機執行。任何文件資料、簽名或發票都唔會離開你嘅裝置。",
   "Install": "安裝",
   "Install on Chromebook": "安裝到 Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "存入發票台帳",
   "Language pack unavailable offline": "離線狀態下語言包無法使用",
   "Interface Languages": "介面語言",
+  "OFD": "OFD",
+  "Open or create a PDF first": "請先開啟或建立 PDF 檔案",
+  "Open or create a document first": "請先開啟或建立文件",
+  "No grading marks to save": "冇需要儲存嘅批改標記",
+  "Saved Red-Pen marks into PDF": "已經將紅筆批改儲存入 PDF",
+  "Enter custom stamp text": "請輸入自訂圖章文字",
+  "No marks to undo on this page": "呢頁冇可以復原嘅標記",
+  "No marks to clear on this page": "呢頁冇可以清除嘅標記",
+  "Clear all Red-Pen marks on this page?": "確定清除呢頁全部紅筆標記？",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "頁面重新排序或刪除後，未儲存嘅紅筆標記已清除",
+  "Unable to modify PDF": "無法修改 PDF",
+  "Please wait for the current operation to finish": "請等目前操作完成先",
+  "You have unsaved changes. Discard them and open a new document?": "你有未儲存嘅更改。確定放棄並開啟新文件？",
+  "Converted OFD to editable PDF": "已將 OFD 轉換成可編輯 PDF",
+  "Clear all invoices from the Fapiao Ledger?": "確定清空發票台帳入面全部發票？",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `目前 IB 評語：${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `目前標記：${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `已經蓋章「${m[1]}」`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `已經蓋章${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `評分體系：${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `圖章就緒：${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `儲存批改失敗：${t(m[1].trim(), 'yue')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} 個評分)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `自動精選 • 用過 ${m[1]} 次`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `已經釘選「${m[1]}」到常用面板`;

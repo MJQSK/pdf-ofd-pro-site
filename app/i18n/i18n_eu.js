@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Basque (Euskara) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Basque (Euskara) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menua",
   "Outline": "Ingerada",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Bihurtu OFD PDFra eta gorde",
   "About PDF-OFD Pro": "PDF-OFD Pro-ri buruz",
   "Runtime Environment": "Exekuzio-ingurunea",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 hizkuntza · PDF eta OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 hizkuntza · PDF eta OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ireki PDF, OFD, e-Fapiao XML bat edo sortu PDF huts bat hasteko.",
   "Page scrubber": "Orri-graduatzailea",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ireki edo sortu PDF bat orriak berrantolatzeko, biratzeko, bikoizteko, ezabatzeko edo ateratzeko.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Uneko orritik ateratako testua:",
   "OCR text will appear here…": "OCR testua hemen agertuko da…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mugikorra",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokala · 108 hizkuntza · Hodeira igoerarik ez",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokala · 108 hizkuntza · Hodeira igoerarik ez",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF bistaratze, orri-antolaketa, sinadura, luma gorriz zuzentze, OFD deskodetze, e-Fapiao kontabilitate, ozen irakurtze eta gailuko OCR guztiak 100% lokalean exekutatzen dira zure gailuan. Ez da dokumenturik, sinadurarik edo fakturarik inoiz ateratzen zure gailutik.",
   "Install": "Instalatu",
   "Install on Chromebook": "Instalatu Chromebook-en",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Gorde Fapiao erregistroan",
   "Language pack unavailable offline": "Hizkuntza-paketea ez dago erabilgarri lineaz kanpo",
   "Interface Languages": "Interfazearen hizkuntzak",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ireki edo sortu PDF bat lehenik",
+  "Open or create a document first": "Ireki edo sortu dokumentu bat lehenik",
+  "No grading marks to save": "Ez dago gordetzeko kalifikazio-markarik",
+  "Saved Red-Pen marks into PDF": "Boligrafo gorriko markak PDFan gordeta",
+  "Enter custom stamp text": "Idatzi zigilu pertsonalizatuaren testua",
+  "No marks to undo on this page": "Ez dago desegiteko markarik orrialde honetan",
+  "No marks to clear on this page": "Ez dago garbitzeko markarik orrialde honetan",
+  "Clear all Red-Pen marks on this page?": "Orrialde honetako boligrafo gorriko marka guztiak garbitu?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Gorde gabeko markak garbitu dira orrialdeak aldatu ondoren",
+  "Unable to modify PDF": "Ezin da PDFa aldatu",
+  "Please wait for the current operation to finish": "Itxaron uneko eragiketa amaitu arte",
+  "You have unsaved changes. Discard them and open a new document?": "Gorde gabeko aldaketak daude. Baztertu eta dokumentu berria ireki?",
+  "Converted OFD to editable PDF": "OFD editagarria den PDF bihurtuta",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao erregistroko faktura guztiak garbitu?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `IB marka aktiboa: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marka aktiboa: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `«${m[1]}» zigilatu da`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} zigilatu da`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Kalifikazio-sistema: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Zigilua prest: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Ezin izan dira markak gorde: ${t(m[1].trim(), 'eu')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} marka)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Hautapen automatikoa • ${m[1]} erabilera`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» panelean ainguratu da`;

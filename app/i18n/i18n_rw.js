@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Kinyarwanda Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Kinyarwanda Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Outline": "Incamake",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Hindura OFD mo PDF kandi Ubikire",
   "About PDF-OFD Pro": "Ibyerekeye PDF-OFD Pro",
   "Runtime Environment": "Imikorere y'Igikoresho",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Indimi 108 · PDF na OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Indimi 108 · PDF na OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Fungura PDF, OFD, e-Fapiao XML, cyangwa ukore PDF irimo ubusa kugira ngo utangire.",
   "Page scrubber": "Akayunguruzo k'urupapuro",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Fungura cyangwa ukore PDF kugira ngo utondeke, uhindukize, ukope, usibe, cyangwa ukuremo impapuro.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Inyandiko yakuwe ku rupapuro uriho:",
   "OCR text will appear here…": "Inyandiko ya OCR izagaragara hano…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ya Telefoni",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Ku Gikoresho · Indimi 108 · Nta Kohereza Mu Gicu",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Ku Gikoresho · Indimi 108 · Nta Kohereza Mu Gicu",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Kureba PDF kose, gutunganya impapuro, gusinya, gutanga amanota n'ikalamu itukura, gusobanura OFD, ibaruramari rya e-Fapiao, Gusoma Mu Ijwi Riranguruye, na OCR ku gikoresho bikora 100% ku gikoresho cyawe. Nta nyandiko, umukono, cyangwa inyemezabuguzi isohoka ku gikoresho cyawe.",
   "Install": "Shyiramo",
   "Install on Chromebook": "Shyira kuri Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Bika mu Gitabo cya Fapiao",
   "Language pack unavailable offline": "Paki y'ururimi ntiboneka nta interineti",
   "Interface Languages": "Indimi z'Imigaragarire",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Banza ufungure cyangwa uhange PDF",
+  "Open or create a document first": "Banza ufungure cyangwa uhange inyandiko",
+  "No grading marks to save": "Nta bimenyetso by'amanota byo kubika bihari",
+  "Saved Red-Pen marks into PDF": "Ibimenyetso by'ikaramu itukura byabitswe muri PDF",
+  "Enter custom stamp text": "Andika inyandiko ya kashe wihariye",
+  "No marks to undo on this page": "Nta bimenyetso byo gusubira inyuma kuri uru rupapuro",
+  "No marks to clear on this page": "Nta bimenyetso byo gusiba kuri uru rupapuro",
+  "Clear all Red-Pen marks on this page?": "Siba ibimenyetso byose by'ikaramu itukura kuri uru rupapuro?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Ibimenyetso bitabitswe byasibwe nyuma yo guhindura impapuro",
+  "Unable to modify PDF": "Ntibishoboka guhindura PDF",
+  "Please wait for the current operation to finish": "Tegereza igikorwa kiri gukorwa kirangire",
+  "You have unsaved changes. Discard them and open a new document?": "Ufite impinduka zitabitswe. Uzireke ufungure inyandiko nshya?",
+  "Converted OFD to editable PDF": "OFD yahinduwe PDF ishobora guhindurwa",
+  "Clear all invoices from the Fapiao Ledger?": "Siba inyemezabwishyu zose mu gitabo cya Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Ikimenyetso cya IB gikora: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Ikimenyetso gikora: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Kashe "${m[1]}" yashyizweho`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Kashe ${m[1]} yashyizweho`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Uburyo bw'amanota: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Kashe iriteguye: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kubika ibimenyetso byanze: ${t(m[1].trim(), 'rw')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(amanota ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Byateguwe mu buryo bwikora • inshuro ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" yafashwe ku Kibaho`;

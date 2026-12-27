@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Finnish (Suomi) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Finnish (Suomi) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Valikko",
   "Home & Recent Files": "Aloitus ja viimeisimmät tiedostot",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Muunna OFD PDF:ksi ja tallenna",
   "About PDF-OFD Pro": "Tietoja PDF-OFD Prosta",
   "Runtime Environment": "Suoritusympäristö",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 kieltä · PDF ja OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 kieltä · PDF ja OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Aloita avaamalla PDF, OFD, e-Fapiao XML tai luomalla tyhjä PDF.",
   "Page scrubber": "Sivuliukusäädin",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Avaa tai luo PDF sivujen järjestämiseen, kääntämiseen, monistamiseen, poistamiseen tai poimimiseen.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Nykyiseltä sivulta poimittu teksti:",
   "OCR text will appear here…": "OCR-teksti näkyy tässä…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobiili",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100 % paikallinen · 108 kieltä · Ei pilvilatauksia",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100 % paikallinen · 108 kieltä · Ei pilvilatauksia",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Kaikki PDF-katselu, sivujen järjestäminen, allekirjoittaminen, punakynäarviointi, OFD-purku, e-Fapiao-kirjanpito, ääneen lukeminen ja laitteen OCR toimivat 100 % paikallisesti laitteellasi. Yksikään asiakirja, allekirjoitus tai lasku ei poistu laitteeltasi.",
   "Install": "Asenna",
   "Install on Chromebook": "Asenna Chromebookiin",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Tallenna Fapiao-kirjanpitoon",
   "Language pack unavailable offline": "Kielipaketti ei ole käytettävissä offline-tilassa",
   "Interface Languages": "Käyttöliittymän kielet",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Avaa tai luo PDF ensin",
+  "Open or create a document first": "Avaa tai luo asiakirja ensin",
+  "No grading marks to save": "Ei tallennettavia arvostelumerkintöjä",
+  "Saved Red-Pen marks into PDF": "Punakynämerkinnät tallennettu PDF:ään",
+  "Enter custom stamp text": "Syötä mukautettu leimateksti",
+  "No marks to undo on this page": "Tällä sivulla ei ole kumottavia merkintöjä",
+  "No marks to clear on this page": "Tällä sivulla ei ole tyhjennettäviä merkintöjä",
+  "Clear all Red-Pen marks on this page?": "Tyhjennetäänkö kaikki punakynämerkinnät tältä sivulta?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Tallentamattomat merkinnät tyhjennettiin sivumuutoksen jälkeen",
+  "Unable to modify PDF": "PDF-tiedostoa ei voitu muokata",
+  "Please wait for the current operation to finish": "Odota, että nykyinen toiminto valmistuu",
+  "You have unsaved changes. Discard them and open a new document?": "Sinulla on tallentamattomia muutoksia. Hylätäänkö ne ja avataan uusi asiakirja?",
+  "Converted OFD to editable PDF": "OFD muunnettu muokattavaksi PDF:ksi",
+  "Clear all invoices from the Fapiao Ledger?": "Tyhjennetäänkö kaikki laskut Fapiao-kirjanpidosta?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktiivinen IB-piste: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktiivinen merkintä: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Leimattu "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Leimattu ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Arvostelujärjestelmä: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Leima valmis: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Merkintöjen tallennus epäonnistui: ${t(m[1].trim(), 'fi')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'merkintä' : 'merkintää'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automaattisesti koottu • ${m[1]} ${Number(m[1]) === 1 ? 'käyttökerta' : 'käyttökertaa'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" kiinnitetty koontinäyttöön`;

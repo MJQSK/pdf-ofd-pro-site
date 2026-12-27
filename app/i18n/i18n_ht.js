@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Haitian Creole (Kreyòl Ayisyen) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Haitian Creole (Kreyòl Ayisyen) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Meni",
   "Outline": "Kontou",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konvèti OFD an PDF epi Anrejistre",
   "About PDF-OFD Pro": "Konsènan PDF-OFD Pro",
   "Runtime Environment": "Anviwònman Egzekisyon",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Lang · PDF ak OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Lang · PDF ak OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ouvri yon PDF, OFD, e-Fapiao XML, oswa kreye yon PDF vid pou kòmanse.",
   "Page scrubber": "Klisè paj",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ouvri oswa kreye yon PDF pou reòdone, vire, kopi, efase, oswa ekstrè paj.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Tèks ki ekstrè nan paj aktyèl la:",
   "OCR text will appear here…": "Tèks OCR la ap parèt isit la…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Lokal · 108 Lang · Okenn Voye nan Nwaj",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Lokal · 108 Lang · Okenn Voye nan Nwaj",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Tout gade PDF, òganizasyon paj, siyati, koreksyon ak plim wouj, dekodaj OFD, kontablite e-Fapiao, Li Avozwòt, ak OCR sou aparèy la mache 100% lokalman sou aparèy ou. Okenn dokiman, siyati, oswa fakti pa janm kite aparèy ou.",
   "Install": "Enstale",
   "Install on Chromebook": "Enstale sou Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Anrejistre nan Rejis Fapiao",
   "Language pack unavailable offline": "Pake lang lan pa disponib san entènèt",
   "Interface Languages": "Lang Entèfas",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ouvri oswa kreye yon PDF anvan",
+  "Open or create a document first": "Ouvri oswa kreye yon dokiman anvan",
+  "No grading marks to save": "Pa gen okenn mak koreksyon pou anrejistre",
+  "Saved Red-Pen marks into PDF": "Mak plim wouj yo anrejistre nan PDF la",
+  "Enter custom stamp text": "Antre tèks kachè pèsonalize a",
+  "No marks to undo on this page": "Pa gen mak pou anile sou paj sa a",
+  "No marks to clear on this page": "Pa gen mak pou efase sou paj sa a",
+  "Clear all Red-Pen marks on this page?": "Efase tout mak plim wouj yo sou paj sa a?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Mak ki pa t anrejistre yo efase apre chanjman paj yo",
+  "Unable to modify PDF": "Pa ka modifye PDF la",
+  "Please wait for the current operation to finish": "Tanpri tann jiskaske operasyon aktyèl la fini",
+  "You have unsaved changes. Discard them and open a new document?": "Ou gen chanjman ki pa anrejistre. Jete yo epi ouvri yon nouvo dokiman?",
+  "Converted OFD to editable PDF": "OFD konvèti an PDF ki ka modifye",
+  "Clear all invoices from the Fapiao Ledger?": "Efase tout fakti yo nan rejis Fapiao a?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Mak IB aktif: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Mak aktif: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Tanponen "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Tanponen ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistèm koreksyon: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Kachè pare: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Echèk lè anrejistre mak yo: ${t(m[1].trim(), 'ht')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} pwen)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Klase otomatikman • ${m[1]} itilizasyon`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" epengle sou Tablo a`;

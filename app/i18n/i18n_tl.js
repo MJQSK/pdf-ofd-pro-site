@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Tagalog (Filipino) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Tagalog (Filipino) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Home at Mga Kamakailang File",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "I-convert ang OFD sa PDF at I-save",
   "About PDF-OFD Pro": "Tungkol sa PDF-OFD Pro",
   "Runtime Environment": "Kapaligiran ng Pagpapatakbo",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Wika · PDF at OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Wika · PDF at OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Magbukas ng PDF, OFD, e-Fapiao XML, o gumawa ng blangkong PDF upang magsimula.",
   "Page scrubber": "Slider ng pahina",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Magbukas o gumawa ng PDF upang ayusin, i-rotate, kopyahin, burahin, o kunin ang mga pahina.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Tekstong nakuha mula sa kasalukuyang pahina:",
   "OCR text will appear here…": "Lilitaw dito ang teksto ng OCR…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Lokal · 108 Wika · Walang Cloud Upload",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Lokal · 108 Wika · Walang Cloud Upload",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Lahat ng pagtingin sa PDF, pag-aayos ng pahina, pagpirma, pagmamarka gamit ang pulang panulat, pag-decode ng OFD, pagtatala ng e-Fapiao, Pagbasa nang Malakas, at on-device OCR ay gumagana nang 100% lokal sa iyong device. Walang dokumento, lagda, o resibo ang umaalis sa iyong device.",
   "Install": "I-install",
   "Install on Chromebook": "I-install sa Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "I-save sa Fapiao Ledger",
   "Language pack unavailable offline": "Hindi magagamit offline ang language pack",
   "Interface Languages": "Mga Wika ng Interface",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Magbukas o gumawa muna ng PDF",
+  "Open or create a document first": "Magbukas o gumawa muna ng dokumento",
+  "No grading marks to save": "Walang marka ng pagmamarka na ise-save",
+  "Saved Red-Pen marks into PDF": "Nai-save ang mga pulang marka sa PDF",
+  "Enter custom stamp text": "Maglagay ng custom na teksto ng selyo",
+  "No marks to undo on this page": "Walang marka na maaaring i-undo sa pahinang ito",
+  "No marks to clear on this page": "Walang marka na maaaring burahin sa pahinang ito",
+  "Clear all Red-Pen marks on this page?": "Burahin ang lahat ng pulang marka sa pahinang ito?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Nabura ang mga hindi nai-save na marka matapos baguhin ang mga pahina",
+  "Unable to modify PDF": "Hindi mabago ang PDF",
+  "Please wait for the current operation to finish": "Pakihintay na matapos ang kasalukuyang operasyon",
+  "You have unsaved changes. Discard them and open a new document?": "May mga hindi nai-save na pagbabago. Itapon ang mga ito at magbukas ng bagong dokumento?",
+  "Converted OFD to editable PDF": "Na-convert ang OFD sa nae-edit na PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Burahin ang lahat ng invoice mula sa Fapiao Ledger?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktibong marka ng IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktibong marka: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Tinatakan ng "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Tinatakan ng ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistema ng pagmamarka: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Handa na ang selyo: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Nabigong i-save ang mga marka: ${t(m[1].trim(), 'tl')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} marka)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Awtomatikong pinili • ${m[1]} gamit`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Nai-pin ang "${m[1]}" sa Dashboard`;

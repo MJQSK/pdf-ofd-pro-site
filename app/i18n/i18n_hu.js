@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Hungarian (Magyar) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Hungarian (Magyar) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menü",
   "Home & Recent Files": "Kezdőlap és legutóbbi fájlok",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD konvertálása PDF-be és mentés",
   "About PDF-OFD Pro": "A PDF-OFD Pro névjegye",
   "Runtime Environment": "Futtatási környezet",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 nyelv · PDF és OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 nyelv · PDF és OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Kezdéshez nyisson meg egy PDF, OFD, e-Fapiao XML fájlt, vagy hozzon létre üres PDF-et.",
   "Page scrubber": "Oldalcsúszka",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Nyisson meg vagy hozzon létre PDF-et oldalak átrendezéséhez, forgatásához, másolásához, törléséhez vagy kivonatolásához.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Az aktuális oldalról kinyert szöveg:",
   "OCR text will appear here…": "Az OCR szöveg itt fog megjelenni…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% helyi · 108 nyelv · Nulla felhőfeltöltés",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% helyi · 108 nyelv · Nulla felhőfeltöltés",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Minden PDF-megtekintés, oldalrendezés, aláírás, piros tollas javítás, OFD-dekódolás, e-Fapiao könyvelés, felolvasás és eszközön belüli OCR 100%-ban helyben fut az eszközén. Egyetlen dokumentum, aláírás vagy számla sem hagyja el az eszközét.",
   "Install": "Telepítés",
   "Install on Chromebook": "Telepítés Chromebookra",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Mentés a Fapiao nyilvántartásba",
   "Language pack unavailable offline": "A nyelvi csomag offline nem érhető el",
   "Interface Languages": "Felület nyelvei",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Előbb nyisson meg vagy hozzon létre egy PDF-et",
+  "Open or create a document first": "Előbb nyisson meg vagy hozzon létre egy dokumentumot",
+  "No grading marks to save": "Nincs menthető értékelési jelölés",
+  "Saved Red-Pen marks into PDF": "Piros tollas jelölések elmentve a PDF-be",
+  "Enter custom stamp text": "Adjon meg egyéni bélyegzőszöveget",
+  "No marks to undo on this page": "Nincs visszavonható jelölés ezen az oldalon",
+  "No marks to clear on this page": "Nincs törölhető jelölés ezen az oldalon",
+  "Clear all Red-Pen marks on this page?": "Törli az összes piros tollas jelölést ezen az oldalon?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "A nem mentett jelölések törlődtek az oldalak módosítása után",
+  "Unable to modify PDF": "A PDF nem módosítható",
+  "Please wait for the current operation to finish": "Kérjük, várja meg az aktuális művelet befejezését",
+  "You have unsaved changes. Discard them and open a new document?": "Nem mentett módosításai vannak. Elveti őket és új dokumentumot nyit meg?",
+  "Converted OFD to editable PDF": "Az OFD szerkeszthető PDF-fé alakítva",
+  "Clear all invoices from the Fapiao Ledger?": "Törli az összes számlát a Fapiao-nyilvántartásból?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktív IB-értékelés: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktív jelölés: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `„${m[1]}” lebélyegezve`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} lebélyegezve`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Értékelési rendszer: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Bélyegző kész: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `A jelölések mentése sikertelen: ${t(m[1].trim(), 'hu')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} jelölés)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatikusan válogatott • ${m[1]} használat`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}” kitűzve az irányítópultra`;

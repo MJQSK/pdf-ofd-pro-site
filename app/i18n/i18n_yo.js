@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Yoruba (Yorùbá) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Yoruba (Yorùbá) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Àtòjọ àṣàyàn",
   "Home & Recent Files": "Ilé àti àwọn fáìlì àìpẹ́",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Yi OFD pada si PDF ki o Fipamọ",
   "About PDF-OFD Pro": "Nipa PDF-OFD Pro",
   "Runtime Environment": "Ayika Iṣiṣẹ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Awọn ede 108 · PDF ati OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Awọn ede 108 · PDF ati OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ṣii PDF, OFD, e-Fapiao XML, tabi ṣẹda PDF ofo lati bẹrẹ.",
   "Page scrubber": "Oluyipada oju-iwe",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ṣii tabi ṣẹda PDF lati tunto, yi pada, ṣe ẹda, parẹ, tabi yọ awọn oju-iwe kuro.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Ọrọ ti a yọ jade lati oju-iwe lọwọlọwọ:",
   "OCR text will appear here…": "Ọrọ OCR yoo han nibi…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Alagbeka",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Agbegbe · Awọn ede 108 · Ko si Ikopọ Awọsanma",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Agbegbe · Awọn ede 108 · Ko si Ikopọ Awọsanma",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Gbogbo wiwo PDF, siseto oju-iwe, ifọwọsi, iṣayẹwo kalamu pupa, itumọ OFD, iṣiro e-Fapiao, Kika Soke, ati OCR ori ẹrọ n ṣiṣẹ 100% ni agbegbe lori ẹrọ rẹ. Ko si iwe, ibuwọlu, tabi iwe-owo ti o fi ẹrọ rẹ silẹ.",
   "Install": "Fi sori ẹrọ",
   "Install on Chromebook": "Fi sori Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fipamọ si Iwe-akọsilẹ Fapiao",
   "Language pack unavailable offline": "Idii ede ko si laisi intanẹẹti",
   "Interface Languages": "Awọn ede Oju-iwoye",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ṣii tabi ṣẹda PDF ni akọkọ",
+  "Open or create a document first": "Ṣii tabi ṣẹda iwe ni akọkọ",
+  "No grading marks to save": "Ko si ami ayẹwo lati fipamọ",
+  "Saved Red-Pen marks into PDF": "A ti fi awọn ami peni pupa pamọ sinu PDF",
+  "Enter custom stamp text": "Tẹ ọrọ ontẹ ti ara rẹ sii",
+  "No marks to undo on this page": "Ko si ami lati da pada lori oju-iwe yii",
+  "No marks to clear on this page": "Ko si ami lati pa rẹ lori oju-iwe yii",
+  "Clear all Red-Pen marks on this page?": "Pa gbogbo awọn ami peni pupa rẹ lori oju-iwe yii?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "A pa awọn ami ti a ko fipamọ rẹ lẹhin iyipada oju-iwe",
+  "Unable to modify PDF": "Ko le yi PDF pada",
+  "Please wait for the current operation to finish": "Jọwọ duro titi iṣẹ lọwọlọwọ yoo fi pari",
+  "You have unsaved changes. Discard them and open a new document?": "O ni awọn ayipada ti a ko fipamọ. Kọ wọn silẹ ki o ṣii iwe tuntun?",
+  "Converted OFD to editable PDF": "A yi OFD pada si PDF ti a le ṣatunkọ",
+  "Clear all invoices from the Fapiao Ledger?": "Pa gbogbo iwe-owo rẹ kuro ninu iwe Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Àmì IB tó ń ṣiṣẹ́: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Àmì tó ń ṣiṣẹ́: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Ti tẹ tẹ́mpù "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Ti tẹ tẹ́mpù ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Eto igbelewọn: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Ontẹ ti ṣetan: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kuna lati fipamọ awọn ami: ${t(m[1].trim(), 'yo')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(máàkì ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Àṣàyàn aládàáṣe • ìlò ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Ti so "${m[1]}" mọ́ Pátákó iṣẹ́`;

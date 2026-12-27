@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Mongolian (Монгол) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Mongolian (Монгол) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Цэс",
   "Outline": "Бүтэц",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ийг PDF болгож хадгалах",
   "About PDF-OFD Pro": "PDF-OFD Pro-ийн тухай",
   "Runtime Environment": "Ажиллах орчин",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 хэл · PDF ба OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 хэл · PDF ба OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Эхлэхийн тулд PDF, OFD, e-Fapiao XML нээх эсвэл хоосон PDF үүсгэнэ үү.",
   "Page scrubber": "Хуудас гүйлгэгч",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Хуудсыг дахин эрэмбэлэх, эргүүлэх, хувилах, устгах эсвэл салгахын тулд PDF нээнэ үү эсвэл үүсгэнэ үү.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Одоогийн хуудаснаас авсан текст:",
   "OCR text will appear here…": "OCR текст энд харагдана…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Мобайл",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% дотоод · 108 хэл · Үүлэн байршуулалтгүй",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% дотоод · 108 хэл · Үүлэн байршуулалтгүй",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF үзэх, хуудас зохион байгуулах, гарын үсэг зурах, улаан үзгээр дүгнэх, OFD тайлах, e-Fapiao бүртгэл, чангаар унших болон төхөөрөмжийн OCR бүгд таны төхөөрөмж дээр 100% дотоодод ажиллана. Ямар ч баримт, гарын үсэг, нэхэмжлэх төхөөрөмжөөс гарахгүй.",
   "Install": "Суулгах",
   "Install on Chromebook": "Chromebook дээр суулгах",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao бүртгэлд хадгалах",
   "Language pack unavailable offline": "Хэлний багц офлайн боломжгүй",
   "Interface Languages": "Интерфейсийн хэлнүүд",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Эхлээд PDF нээх эсвэл үүсгэнэ үү",
+  "Open or create a document first": "Эхлээд баримт бичиг нээх эсвэл үүсгэнэ үү",
+  "No grading marks to save": "Хадгалах үнэлгээний тэмдэглэгээ алга",
+  "Saved Red-Pen marks into PDF": "Улаан үзгийн тэмдэглэгээг PDF-д хадгаллаа",
+  "Enter custom stamp text": "Тусгай тамганы бичвэр оруулна уу",
+  "No marks to undo on this page": "Энэ хуудсанд буцаах тэмдэглэгээ алга",
+  "No marks to clear on this page": "Энэ хуудсанд арилгах тэмдэглэгээ алга",
+  "Clear all Red-Pen marks on this page?": "Энэ хуудасны бүх улаан үзгийн тэмдэглэгээг арилгах уу?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Хуудас өөрчлөгдсөний дараа хадгалаагүй тэмдэглэгээг цэвэрлэлээ",
+  "Unable to modify PDF": "PDF өөрчлөх боломжгүй",
+  "Please wait for the current operation to finish": "Одоогийн үйлдэл дуусахыг хүлээнэ үү",
+  "You have unsaved changes. Discard them and open a new document?": "Хадгалаагүй өөрчлөлт байна. Түүнийг орхиж шинэ баримт нээх үү?",
+  "Converted OFD to editable PDF": "OFD-г засварлах боломжтой PDF болгон хөрвүүллээ",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao бүртгэлээс бүх нэхэмжлэхийг цэвэрлэх үү?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Идэвхтэй IB үнэлгээ: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Идэвхтэй тэмдэг: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `«${m[1]}» тамга дарлаа`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} тамга дарлаа`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Үнэлгээний систем: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Тамга бэлэн: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Тэмдэглэгээ хадгалж чадсангүй: ${t(m[1].trim(), 'mn')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} тэмдэг)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Автоматаар түүсэн • ${m[1]} удаа ашигласан`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» самбарт бэхлэгдлээ`;

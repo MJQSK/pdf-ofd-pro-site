@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Kurdish Kurmanji (Kurdî) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Kurdish Kurmanji (Kurdî) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Pêşek",
   "Outline": "Xetên Giştî",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD veguherîne PDF û tomar bike",
   "About PDF-OFD Pro": "Derbarê PDF-OFD Pro",
   "Runtime Environment": "Jîngeha Xebatê",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Ziman · PDF û OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Ziman · PDF û OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ji bo destpêkirinê PDF, OFD, e-Fapiao XML veke an PDF-eke vala çêke.",
   "Page scrubber": "Xêzika rûpelan",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ji bo rêzkirin, zivirandin, dubarekirin, jêbirin an derxistina rûpelan PDF veke an çêke.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Nivîsa ji rûpela niha hatiye derxistin:",
   "OCR text will appear here…": "Nivîsa OCR dê li vir xuya bibe…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobîl",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Herêmî · 108 Ziman · Bê Barkirina Ewrê",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Herêmî · 108 Ziman · Bê Barkirina Ewrê",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Hemû dîtina PDF, birêxistinkirina rûpelan, îmzekirin, nirxandina bi pênûsa sor, vekirina OFD, hesabê deftera e-Fapiao, xwendina bi deng û OCR-a li ser cîhazê 100% herêmî li ser cîhaza te dixebitin. Tu belge, îmze an fatûre ji cîhaza te dernakeve.",
   "Install": "Saz bike",
   "Install on Chromebook": "Li ser Chromebook saz bike",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Li Deftera Fapiao tomar bike",
   "Language pack unavailable offline": "Pakêta ziman bê înternet ne berdest e",
   "Interface Languages": "Zimanên Navrûyê",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Pêşî PDF-yek veke an biafirîne",
+  "Open or create a document first": "Pêşî belgeyek veke an biafirîne",
+  "No grading marks to save": "Ti nîşanên nirxandinê ji bo tomarkirinê tune ne",
+  "Saved Red-Pen marks into PDF": "Nîşanên pênûsa sor di PDF de hatin tomarkirin",
+  "Enter custom stamp text": "Nivîsa mohra taybet binivîse",
+  "No marks to undo on this page": "Li ser vê rûpelê nîşanek ji bo vegerandinê tune ye",
+  "No marks to clear on this page": "Li ser vê rûpelê nîşanek ji bo paqijkirinê tune ye",
+  "Clear all Red-Pen marks on this page?": "Hemû nîşanên pênûsa sor li ser vê rûpelê werin paqijkirin?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Nîşanên nehatine tomarkirin piştî guhertina rûpelan hatin paqijkirin",
+  "Unable to modify PDF": "PDF nayê guhertin",
+  "Please wait for the current operation to finish": "Ji kerema xwe li benda qedandina karê heyî bisekinin",
+  "You have unsaved changes. Discard them and open a new document?": "Guhertinên nehatine tomarkirin hene. Wan betal bikin û belgeyek nû vekin?",
+  "Converted OFD to editable PDF": "OFD bû PDF-ya ku tê sererastkirin",
+  "Clear all invoices from the Fapiao Ledger?": "Hemû fatûre ji deftera Fapiao werin paqijkirin?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Nîşana IB ya çalak: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Nîşana çalak: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" hate mohrkirin`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} hate mohrkirin`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Pergala nirxandinê: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Mohr amade ye: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Tomarkirina nîşanan bi ser neket: ${t(m[1].trim(), 'ku')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} pûan)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Xweber-rêzkirî • ${m[1]} bikaranîn`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" li Panoyê hate danîn`;

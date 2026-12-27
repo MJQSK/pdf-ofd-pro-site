@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Romanian (Română) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Romanian (Română) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Meniu",
   "Home & Recent Files": "Acasă și fișiere recente",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Convertește OFD în PDF și salvează",
   "About PDF-OFD Pro": "Despre PDF-OFD Pro",
   "Runtime Environment": "Mediu de execuție",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 limbi · PDF și OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 limbi · PDF și OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Deschide un PDF, OFD, XML e-Fapiao sau creează un PDF gol pentru a începe.",
   "Page scrubber": "Cursor de pagină",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Deschide sau creează un PDF pentru a reordona, roti, duplica, șterge sau extrage pagini.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Text extras din pagina curentă:",
   "OCR text will appear here…": "Textul OCR va apărea aici…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% local · 108 limbi · Zero încărcări în cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% local · 108 limbi · Zero încărcări în cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Vizualizarea PDF, organizarea paginilor, semnarea, corectarea cu stilou roșu, decodarea OFD, contabilitatea e-Fapiao, citirea cu voce tare și OCR pe dispozitiv rulează 100% local pe dispozitivul tău. Niciun document, semnătură sau factură nu părăsește dispozitivul.",
   "Install": "Instalează",
   "Install on Chromebook": "Instalează pe Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Salvează în Registrul Fapiao",
   "Language pack unavailable offline": "Pachetul de limbă nu este disponibil offline",
   "Interface Languages": "Limbi interfață",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Deschideți sau creați mai întâi un PDF",
+  "Open or create a document first": "Deschideți sau creați mai întâi un document",
+  "No grading marks to save": "Nu există marcaje de notare de salvat",
+  "Saved Red-Pen marks into PDF": "Marcajele cu pix roșu au fost salvate în PDF",
+  "Enter custom stamp text": "Introduceți textul ștampilei personalizate",
+  "No marks to undo on this page": "Nu există marcaje de anulat pe această pagină",
+  "No marks to clear on this page": "Nu există marcaje de șters pe această pagină",
+  "Clear all Red-Pen marks on this page?": "Ștergeți toate marcajele cu pix roșu de pe această pagină?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Marcajele nesalvate au fost șterse după reordonarea/ștergerea paginilor",
+  "Unable to modify PDF": "Nu s-a putut modifica PDF-ul",
+  "Please wait for the current operation to finish": "Vă rugăm să așteptați finalizarea operațiunii curente",
+  "You have unsaved changes. Discard them and open a new document?": "Aveți modificări nesalvate. Le renunțați și deschideți un document nou?",
+  "Converted OFD to editable PDF": "OFD convertit în PDF editabil",
+  "Clear all invoices from the Fapiao Ledger?": "Ștergeți toate facturile din registrul Fapiao?",
 };
 
 function roCount(n, sg, pl) {
@@ -761,6 +776,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Marcaj IB activ: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marcaj activ: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Ștampilat „${m[1]}”`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Ștampilat ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistem de notare: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Ștampilă pregătită: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Salvarea marcajelor a eșuat: ${t(m[1].trim(), 'ro')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${roCount(m[1], 'marcaj', 'marcaje')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Selectate automat • ${roCount(m[1], 'utilizare', 'utilizări')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}” fixat pe panou`;

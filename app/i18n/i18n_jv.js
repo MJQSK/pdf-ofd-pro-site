@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Javanese (Basa Jawa) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Javanese (Basa Jawa) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Outline": "Cengkorongan",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konversi OFD dadi PDF & Simpen",
   "About PDF-OFD Pro": "Babagan PDF-OFD Pro",
   "Runtime Environment": "Lingkungan Runtime",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Basa · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Basa · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Bukak PDF, OFD, XML e-Fapiao, utawa gawé PDF kosong kanggo miwiti.",
   "Page scrubber": "Panggeser kaca",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Bukak utawa gawé PDF kanggo ngatur urutan, muter, duplikat, mbusak, utawa njupuk kaca.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Tèks sing dijupuk saka kaca saiki:",
   "OCR text will appear here…": "Tèks OCR bakal katon ing kéné…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Seluler",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Lokal · 108 Basa · Ora Ana Unggahan Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Lokal · 108 Basa · Ora Ana Unggahan Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Kabèh tampilan PDF, pangaturan kaca, tapak asma, pambijian pèna abang, dekoding OFD, akuntansi e-Fapiao, Waca Sora, lan OCR ing piranti mlaku 100% lokal ing piranti sampeyan. Ora ana dokumen, tapak asma, utawa faktur sing metu saka piranti sampeyan.",
   "Install": "Pasang",
   "Install on Chromebook": "Pasang ing Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Simpen menyang Buku Besar Fapiao",
   "Language pack unavailable offline": "Paket basa ora kasedhiya nalika offline",
   "Interface Languages": "Basa Antarmuka",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Bukak utawa gawe PDF dhisik",
+  "Open or create a document first": "Bukak utawa gawe dokumen dhisik",
+  "No grading marks to save": "Ora ana tandha biji sing arep disimpen",
+  "Saved Red-Pen marks into PDF": "Tandha pulpen abang disimpen menyang PDF",
+  "Enter custom stamp text": "Lebokake teks stempel khusus",
+  "No marks to undo on this page": "Ora ana tandha kanggo dibatalake ing kaca iki",
+  "No marks to clear on this page": "Ora ana tandha kanggo dibusak ing kaca iki",
+  "Clear all Red-Pen marks on this page?": "Busak kabeh tandha pulpen abang ing kaca iki?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Tandha sing durung disimpen dibusak sawise owah-owahan kaca",
+  "Unable to modify PDF": "Ora bisa ngowahi PDF",
+  "Please wait for the current operation to finish": "Tunggu nganti proses saiki rampung",
+  "You have unsaved changes. Discard them and open a new document?": "Ana owah-owahan sing durung disimpen. Buwang lan bukak dokumen anyar?",
+  "Converted OFD to editable PDF": "OFD diowahi dadi PDF sing bisa diowahi",
+  "Clear all invoices from the Fapiao Ledger?": "Busak kabeh faktur saka buku Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Tandha IB aktif: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Tandha aktif: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Wis dicap "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Wis dicap ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistem penilaian: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stempel siap: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Gagal nyimpen tandha: ${t(m[1].trim(), 'jv')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} tandha)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Dipilih otomatis • dienggo ${m[1]} kaping`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" dipasang ing Dasbor`;

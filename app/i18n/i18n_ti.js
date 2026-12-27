@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Tigrinya (ትግርኛ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Tigrinya (ትግርኛ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "መምረጺ",
   "Outline": "ደጋዊ ሕንጻጽ",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD ናብ PDF ቀይር እሞ ዓቅብ",
   "About PDF-OFD Pro": "ብዛዕባ PDF-OFD Pro",
   "Runtime Environment": "ከባቢ ኣሰራርሓ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ቋንቋታት · PDFን OFDን",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ቋንቋታት · PDFን OFDን",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "ንምጅማር PDF፣ OFD፣ e-Fapiao XML ክፈት ወይ ባዶ PDF ፍጠር።",
   "Page scrubber": "መንሸራተቲ ገጽ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "ገጻት ንምስራዕ፣ ንምዝዋር፣ ንምብዛሕ፣ ንምድምሳስ ወይ ንምውጻእ PDF ክፈት ወይ ፍጠር።",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "ካብ ህሉው ገጽ ዝወጸ ጽሑፍ:",
   "OCR text will appear here…": "ጽሑፍ OCR ኣብዚ ክርአ እዩ…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ሞባይል",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% ኣብ መሳርሒ · 108 ቋንቋታት · ናብ ክላውድ ኣይስቀልን",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% ኣብ መሳርሒ · 108 ቋንቋታት · ናብ ክላውድ ኣይስቀልን",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "ኩሉ ምርኣይ PDF፣ ምስራዕ ገጻት፣ ምፍራም፣ ብቀይሕ ብርዒ ምእራም፣ ምፍታሕ OFD፣ ሕሳብ e-Fapiao፣ ብድምጺ ምንባብን ኣብ መሳርሒ OCRን 100% ኣብ መሳርሒኻ ይሰርሑ። ዋላ ሓደ ሰነድ፣ ፊርማ ወይ ቅብሊት ካብ መሳርሒኻ ኣይወጽእን።",
   "Install": "ጽዓን",
   "Install on Chromebook": "ኣብ Chromebook ጽዓን",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "ኣብ መዝገብ Fapiao ዓቅብ",
   "Language pack unavailable offline": "ጥቅላላ ቋንቋ ብዘይ ኢንተርነት ኣይርከብን",
   "Interface Languages": "ቋንቋታት መርኣዪ",
+  "OFD": "OFD",
+  "Open or create a PDF first": "ቅድም PDF ክፈት ወይ ፍጠር",
+  "Open or create a document first": "ቅድም ሰነድ ክፈት ወይ ፍጠር",
+  "No grading marks to save": "ዝዕቀብ ምልክት ነጥቢ የለን",
+  "Saved Red-Pen marks into PDF": "ምልክታት ቀይሕ ብርዒ ኣብ PDF ተዓቂቦም",
+  "Enter custom stamp text": "ናይ ባዕልኻ ጽሑፍ ማሕተም ኣእቱ",
+  "No marks to undo on this page": "ኣብዚ ገጽ ዝምለስ ምልክት የለን",
+  "No marks to clear on this page": "ኣብዚ ገጽ ዝጸሪ ምልክት የለን",
+  "Clear all Red-Pen marks on this page?": "ኩሎም ምልክታት ቀይሕ ብርዒ ኣብዚ ገጽ ይጽረዩ?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "ገጻት ምስ ተቐየሩ ዘይተዓቀቡ ምልክታት ጸሪዮም",
+  "Unable to modify PDF": "PDF ምቕያር ኣይተኻእለን",
+  "Please wait for the current operation to finish": "በጃኻ ሕጂ ዘሎ ስራሕ ክሳብ ዝውዳእ ተጸበ",
+  "You have unsaved changes. Discard them and open a new document?": "ዘይተዓቀበ ለውጢ ኣሎ። ገዲፍካ ሓድሽ ሰነድ ክትከፍት?",
+  "Converted OFD to editable PDF": "OFD ናብ ዝስተኻኸል PDF ተቐዪሩ",
+  "Clear all invoices from the Fapiao Ledger?": "ኩሎም ፋክቱራት ካብ መዝገብ Fapiao ይጽረዩ?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `ንጡፍ ምልክት IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `ንጡፍ ምልክት: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `ማሕተም "${m[1]}" ተሓቲሙ`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `ማሕተም ${m[1]} ተሓቲሙ`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `ስርዓት ነጥቢ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `ማሕተም ድሉው እዩ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `ምልክታት ምዕቃብ ኣይተዓወተን: ${t(m[1].trim(), 'ti')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ነጥብታት)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `ብኣውቶማቲክ ዝተሰርዐ • ${m[1]} ግዜ`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ኣብ ዳሽቦርድ ተላጊቡ`;

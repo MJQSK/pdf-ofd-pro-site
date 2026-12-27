@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Hausa (Hausa) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Hausa (Hausa) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Jerin Zaɓi",
   "Home & Recent Files": "Shafin Farko da Fayilolin Kwanan Nan",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Canza OFD zuwa PDF kuma Ajiye",
   "About PDF-OFD Pro": "Game da PDF-OFD Pro",
   "Runtime Environment": "Yanayin Aiki",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Harsuna 108 · PDF da OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Harsuna 108 · PDF da OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Bude PDF, OFD, e-Fapiao XML, ko ƙirƙiri PDF maras komai don farawa.",
   "Page scrubber": "Mai ja shafi",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Bude ko ƙirƙiri PDF don sake tsara, juyawa, kwafa, sharewa, ko cire shafuka.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Rubutun da aka ciro daga shafin yanzu:",
   "OCR text will appear here…": "Rubutun OCR zai bayyana anan…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Na Wayar Hannu",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Na Gida · Harsuna 108 · Babu Loda Girgije",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Na Gida · Harsuna 108 · Babu Loda Girgije",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Duk kallon PDF, tsara shafuka, sa hannu, bayar da maki da alƙalami ja, warware OFD, lissafin e-Fapiao, Karanta Da Ƙarfi, da OCR na na'ura suna aiki 100% a cikin na'urarka. Babu takarda, sa hannu, ko rasit da ke barin na'urarka.",
   "Install": "Shigar",
   "Install on Chromebook": "Shigar a Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Ajiye a Littafin Fapiao",
   "Language pack unavailable offline": "Fakitin harshe ba ya samuwa ba tare da intanet ba",
   "Interface Languages": "Harsunan Fuska",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Buɗe ko ƙirƙiri PDF da farko",
+  "Open or create a document first": "Buɗe ko ƙirƙiri takarda da farko",
+  "No grading marks to save": "Babu alamun maki da za a adana",
+  "Saved Red-Pen marks into PDF": "An adana alamun jan alƙalami a cikin PDF",
+  "Enter custom stamp text": "Shigar da rubutun tambari na musamman",
+  "No marks to undo on this page": "Babu alamu da za a soke a wannan shafi",
+  "No marks to clear on this page": "Babu alamu da za a share a wannan shafi",
+  "Clear all Red-Pen marks on this page?": "A share duk alamun jan alƙalami a wannan shafi?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "An share alamun da ba a adana ba bayan canza shafuka",
+  "Unable to modify PDF": "Ba a iya gyara PDF ba",
+  "Please wait for the current operation to finish": "Da fatan za a jira aikin yanzu ya ƙare",
+  "You have unsaved changes. Discard them and open a new document?": "Akwai canje-canje da ba a adana ba. A watsar da su a buɗe sabuwar takarda?",
+  "Converted OFD to editable PDF": "An canza OFD zuwa PDF mai gyaruwa",
+  "Clear all invoices from the Fapiao Ledger?": "A share duk rasitoci daga littafin Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Makin IB da ke aiki: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Alamar da ke aiki: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `An buga hatimin "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `An buga hatimin ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Tsarin maki: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Tambari a shirye: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `An kasa adana alamu: ${t(m[1].trim(), 'ha')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${Number(m[1]) === 1 ? 'maki 1' : `maki ${m[1]}`})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Zaɓi na atomatik • amfani ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `An maƙala "${m[1]}" a Allon Aiki`;

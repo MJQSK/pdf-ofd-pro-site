@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Malayalam (മലയാളം) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Malayalam (മലയാളം) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "മെനു",
   "Home & Recent Files": "ഹോം, അടുത്തിടെയുള്ള ഫയലുകൾ",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-യെ PDF ആക്കി സേവ് ചെയ്യുക",
   "About PDF-OFD Pro": "PDF-OFD Pro കുറിച്ച്",
   "Runtime Environment": "റൺടൈം പരിസ്ഥിതി",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ഭാഷകൾ · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ഭാഷകൾ · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "ആരംഭിക്കാൻ ഒരു PDF, OFD, e-Fapiao XML തുറക്കുക അല്ലെങ്കിൽ ശൂന്യമായ PDF സൃഷ്ടിക്കുക.",
   "Page scrubber": "പേജ് സ്ലൈഡർ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "പേജുകൾ ക്രമീകരിക്കാനും തിരിക്കാനും പകർത്താനും ഇല്ലാതാക്കാനും വേർതിരിക്കാനും ഒരു PDF തുറക്കുക അല്ലെങ്കിൽ സൃഷ്ടിക്കുക.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "നിലവിലെ പേജിൽ നിന്ന് വേർതിരിച്ച ടെക്സ്റ്റ്:",
   "OCR text will appear here…": "OCR ടെക്സ്റ്റ് ഇവിടെ പ്രത്യക്ഷപ്പെടും…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro മൊബൈൽ",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% പ്രാദേശികം · 108 ഭാഷകൾ · ക്ലൗഡ് അപ്‌ലോഡ് ഇല്ല",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% പ്രാദേശികം · 108 ഭാഷകൾ · ക്ലൗഡ് അപ്‌ലോഡ് ഇല്ല",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "എല്ലാ PDF കാണലും പേജ് ക്രമീകരണവും ഒപ്പിടലും ചുവന്ന പേന മൂല്യനിർണ്ണയവും OFD ഡീകോഡിംഗും e-Fapiao കണക്കും ഉച്ചത്തിൽ വായിക്കലും ഉപകരണ OCR-ഉം നിങ്ങളുടെ ഉപകരണത്തിൽ 100% പ്രാദേശികമായി പ്രവർത്തിക്കുന്നു. ഒരു രേഖയോ ഒപ്പോ ഇൻവോയ്‌സോ നിങ്ങളുടെ ഉപകരണത്തിന് പുറത്തുപോകില്ല.",
   "Install": "ഇൻസ്റ്റാൾ ചെയ്യുക",
   "Install on Chromebook": "Chromebook-ൽ ഇൻസ്റ്റാൾ ചെയ്യുക",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao ലെഡ്ജറിൽ സേവ് ചെയ്യുക",
   "Language pack unavailable offline": "ഭാഷാ പായ്ക്ക് ഓഫ്‌ലൈനിൽ ലഭ്യമല്ല",
   "Interface Languages": "ഇന്റർഫേസ് ഭാഷകൾ",
+  "OFD": "OFD",
+  "Open or create a PDF first": "ആദ്യം ഒരു PDF തുറക്കുക അല്ലെങ്കിൽ സൃഷ്ടിക്കുക",
+  "Open or create a document first": "ആദ്യം ഒരു ഡോക്യുമെന്റ് തുറക്കുക അല്ലെങ്കിൽ സൃഷ്ടിക്കുക",
+  "No grading marks to save": "സേവ് ചെയ്യാൻ ഗ്രേഡിംഗ് അടയാളങ്ങളൊന്നുമില്ല",
+  "Saved Red-Pen marks into PDF": "ചുവന്ന പേന അടയാളങ്ങൾ PDF-ൽ സേവ് ചെയ്തു",
+  "Enter custom stamp text": "കസ്റ്റം സ്റ്റാമ്പ് ടെക്സ്റ്റ് നൽകുക",
+  "No marks to undo on this page": "ഈ പേജിൽ പഴയപടിയാക്കാൻ അടയാളങ്ങളൊന്നുമില്ല",
+  "No marks to clear on this page": "ഈ പേജിൽ മായ്ക്കാൻ അടയാളങ്ങളൊന്നുമില്ല",
+  "Clear all Red-Pen marks on this page?": "ഈ പേജിലെ എല്ലാ ചുവന്ന പേന അടയാളങ്ങളും മായ്ക്കണോ?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "പേജ് മാറ്റത്തിന് ശേഷം സേവ് ചെയ്യാത്ത അടയാളങ്ങൾ മായ്ച്ചു",
+  "Unable to modify PDF": "PDF പരിഷ്ക്കരിക്കാൻ കഴിഞ്ഞില്ല",
+  "Please wait for the current operation to finish": "നിലവിലെ പ്രവർത്തനം പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക",
+  "You have unsaved changes. Discard them and open a new document?": "സേവ് ചെയ്യാത്ത മാറ്റങ്ങളുണ്ട്. അവ ഉപേക്ഷിച്ച് പുതിയ ഡോക്യുമെന്റ് തുറക്കണോ?",
+  "Converted OFD to editable PDF": "OFD എഡിറ്റ് ചെയ്യാവുന്ന PDF ആക്കി മാറ്റി",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao ലെഡ്ജറിലെ എല്ലാ ഇൻവോയ്സുകളും മായ്ക്കണോ?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `സജീവ IB മാർക്ക്: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `സജീവ അടയാളം: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" സ്റ്റാമ്പ് ചെയ്തു`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} സ്റ്റാമ്പ് ചെയ്തു`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `ഗ്രേഡിംഗ് സംവിധാനം: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `സ്റ്റാമ്പ് തയ്യാറാണ്: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `അടയാളങ്ങൾ സേവ് ചെയ്യുന്നത് പരാജയപ്പെട്ടു: ${t(m[1].trim(), 'ml')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'മാർക്ക്' : 'മാർക്കുകൾ'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `സ്വയം തിരഞ്ഞെടുത്തത് • ${m[1]} ${Number(m[1]) === 1 ? 'തവണ' : 'തവണകൾ'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ഡാഷ്ബോർഡിൽ പിൻ ചെയ്തു`;

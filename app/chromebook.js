@@ -1,8 +1,8 @@
-/* PDF-OFD Pro v1.5.2 - Native ChromeOS (Chromebook) PWA Bridge & Desktop Enhancements */
+/* PDF-OFD Pro v1.5.3 - Native ChromeOS (Chromebook) PWA Bridge & Desktop Enhancements */
 (function initChromebookShell() {
   'use strict';
 
-  const APP_VERSION = '1.5.2';
+  const APP_VERSION = '1.5.3';
   let deferredInstallPrompt = null;
   let lastOpenedFileHandle = null;
   let swOfflineReady = false;

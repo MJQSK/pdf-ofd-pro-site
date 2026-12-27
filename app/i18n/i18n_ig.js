@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Igbo Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Igbo Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Nchịkọta nhọrọ",
   "Outline": "Ahịrị oke",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Tụgharịa OFD gaa PDF ma Chekwaa",
   "About PDF-OFD Pro": "Gbasara PDF-OFD Pro",
   "Runtime Environment": "Gburugburu Ọrụ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Asụsụ 108 · PDF na OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Asụsụ 108 · PDF na OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Mepee PDF, OFD, e-Fapiao XML, ma ọ bụ mepụta PDF efu iji malite.",
   "Page scrubber": "Ihe mbugharị ibe",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Mepee ma ọ bụ mepụta PDF iji hazie, tụgharịa, mepụta oyiri, hichapụ, ma ọ bụ wepụta ibe.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Ederede ewepụtara na ibe ugbu a:",
   "OCR text will appear here…": "Ederede OCR ga-apụta ebe a…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mkpọchi",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Mpaghara · Asụsụ 108 · Enweghị Nbulite Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Mpaghara · Asụsụ 108 · Enweghị Nbulite Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Nlele PDF niile, nhazi ibe, mbinye aka, ntụle mkpịsị uhie, nkọwa OFD, ndekọ e-Fapiao, Ịgụ N'olu Dara Uda, na OCR ngwaọrụ na-arụ ọrụ 100% na ngwaọrụ gị. Enweghị akwụkwọ, mbinye aka, ma ọ bụ akwụkwọ ọnụahịa na-apụ na ngwaọrụ gị.",
   "Install": "Wụnye",
   "Install on Chromebook": "Wụnye na Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Chekwaa na Akwụkwọ Ndekọ Fapiao",
   "Language pack unavailable offline": "Ngwugwu asụsụ adịghị na-enweghị ịntanetị",
   "Interface Languages": "Asụsụ Ihu",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Mepee ma ọ bụ mepụta PDF buru ụzọ",
+  "Open or create a document first": "Mepee ma ọ bụ mepụta akwụkwọ buru ụzọ",
+  "No grading marks to save": "Enweghị akara nyocha a ga-echekwa",
+  "Saved Red-Pen marks into PDF": "Echekwara akara mkpịsị uhie n'ime PDF",
+  "Enter custom stamp text": "Tinye ederede stampụ nke gị",
+  "No marks to undo on this page": "Enweghị akara a ga-emeghachi na ibe a",
+  "No marks to clear on this page": "Enweghị akara a ga-ehichapụ na ibe a",
+  "Clear all Red-Pen marks on this page?": "Hichapụ akara mkpịsị uhie niile na ibe a?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Ehichapụrụ akara echekwaghị mgbe agbanwere ibe",
+  "Unable to modify PDF": "Enweghị ike ịgbanwe PDF",
+  "Please wait for the current operation to finish": "Biko chere ka ọrụ dị ugbu a gwụ",
+  "You have unsaved changes. Discard them and open a new document?": "Ị nwere mgbanwe echekwaghị. Tụfuo ha ma mepee akwụkwọ ọhụrụ?",
+  "Converted OFD to editable PDF": "Agbanwere OFD ka ọ bụrụ PDF enwere ike idezi",
+  "Clear all invoices from the Fapiao Ledger?": "Hichapụ akwụkwọ ọnụahịa niile na akwụkwọ Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Akara IB na-arụ ọrụ: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Akara na-arụ ọrụ: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Etinyere stampụ "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Etinyere stampụ ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Usoro nyocha: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stampụ dị njikere: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Enweghị ike ichekwa akara: ${t(m[1].trim(), 'ig')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(akara ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Ahaziri akpaaka • ojiji ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Akpoola "${m[1]}" na Dashbọọdụ`;

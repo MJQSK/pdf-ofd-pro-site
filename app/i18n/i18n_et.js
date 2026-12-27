@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Estonian (Eesti) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Estonian (Eesti) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menüü",
   "Outline": "Kontuur",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Teisenda OFD PDF-iks ja salvesta",
   "About PDF-OFD Pro": "Teave PDF-OFD Pro kohta",
   "Runtime Environment": "Käituskeskkond",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 keelt · PDF ja OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 keelt · PDF ja OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Alustamiseks ava PDF, OFD, e-Fapiao XML või loo tühi PDF.",
   "Page scrubber": "Lehekülje liugur",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ava või loo PDF lehtede ümberjärjestamiseks, pööramiseks, kopeerimiseks, kustutamiseks või eraldamiseks.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Praeguselt lehelt eraldatud tekst:",
   "OCR text will appear here…": "OCR tekst kuvatakse siin…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobiil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% kohalik · 108 keelt · Pilve üleslaadimisi pole",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% kohalik · 108 keelt · Pilve üleslaadimisi pole",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Kogu PDF-ide vaatamine, lehtede haldus, allkirjastamine, punase pliiatsiga hindamine, OFD dekodeerimine, e-Fapiao arvestus, ettelugemine ja seadmesisene OCR töötavad 100% kohalikult sinu seadmes. Ükski dokument, allkiri ega arve ei lahku kunagi sinu seadmest.",
   "Install": "Paigalda",
   "Install on Chromebook": "Paigalda Chromebooki",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Salvesta Fapiao registrisse",
   "Language pack unavailable offline": "Keelepakett pole võrguühenduseta saadaval",
   "Interface Languages": "Liidese keeled",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ava või loo esmalt PDF",
+  "Open or create a document first": "Ava või loo esmalt dokument",
+  "No grading marks to save": "Salvestatavaid hindamismärke pole",
+  "Saved Red-Pen marks into PDF": "Punase pliiatsi märgid salvestati PDF-i",
+  "Enter custom stamp text": "Sisesta kohandatud templi tekst",
+  "No marks to undo on this page": "Sellel lehel pole tagasivõetavaid märke",
+  "No marks to clear on this page": "Sellel lehel pole kustutatavaid märke",
+  "Clear all Red-Pen marks on this page?": "Kas kustutada kõik punase pliiatsi märgid sellelt lehelt?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Salvestamata märgid kustutati pärast lehtede muutmist",
+  "Unable to modify PDF": "PDF-i ei saa muuta",
+  "Please wait for the current operation to finish": "Palun oota praeguse toimingu lõppemist",
+  "You have unsaved changes. Discard them and open a new document?": "Sul on salvestamata muudatusi. Kas loobuda neist ja avada uus dokument?",
+  "Converted OFD to editable PDF": "OFD teisendati muudetavaks PDF-iks",
+  "Clear all invoices from the Fapiao Ledger?": "Kas kustutada kõik arved Fapiao registrist?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -755,6 +770,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktiivne IB märge: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktiivne märge: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Tempeldatud „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Tempeldatud „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Hindamissüsteem: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Tempel valmis: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Märkide salvestamine ebaõnnestus: ${t(m[1].trim(), 'et')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${etCount(m[1], 'märge', 'märget')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automaatne valik • ${m[1]} ${etCount(m[1], 'kasutus', 'kasutust')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ kinnitati töölauale`;

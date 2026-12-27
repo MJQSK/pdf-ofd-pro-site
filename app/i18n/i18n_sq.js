@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Albanian (Shqip) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Albanian (Shqip) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyja",
   "Outline": "Konturë",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konverto OFD në PDF dhe ruaj",
   "About PDF-OFD Pro": "Rreth PDF-OFD Pro",
   "Runtime Environment": "Mjedisi i ekzekutimit",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 gjuhë · PDF dhe OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 gjuhë · PDF dhe OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Hapni një PDF, OFD, e-Fapiao XML ose krijoni një PDF bosh për të filluar.",
   "Page scrubber": "Rrëshqitësi i faqes",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Hapni ose krijoni një PDF për të rirenditur, rrotulluar, kopjuar, fshirë ose nxjerrë faqe.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Teksti i nxjerrë nga faqja aktuale:",
   "OCR text will appear here…": "Teksti OCR do të shfaqet këtu…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Lokal · 108 gjuhë · Zero ngarkime në re",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Lokal · 108 gjuhë · Zero ngarkime në re",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "I gjithë shikimi i PDF, organizimi i faqeve, nënshkrimi, vlerësimi me stilolaps të kuq, dekodimi i OFD, kontabiliteti i e-Fapiao, leximi me zë dhe OCR në pajisje funksionojnë 100% lokalisht në pajisjen tuaj. Asnjë dokument, nënshkrim apo faturë nuk largohet kurrë nga pajisja juaj.",
   "Install": "Instalo",
   "Install on Chromebook": "Instalo në Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Ruaj në Regjistrin Fapiao",
   "Language pack unavailable offline": "Paketa e gjuhës nuk është e disponueshme jashtë linje",
   "Interface Languages": "Gjuhët e ndërfaqes",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Hapni ose krijoni një PDF së pari",
+  "Open or create a document first": "Hapni ose krijoni një dokument së pari",
+  "No grading marks to save": "Nuk ka shenja vlerësimi për të ruajtur",
+  "Saved Red-Pen marks into PDF": "Shenjat me stilolaps të kuq u ruajtën në PDF",
+  "Enter custom stamp text": "Shkruani tekstin e vulës së personalizuar",
+  "No marks to undo on this page": "Nuk ka shenja për të zhbërë në këtë faqe",
+  "No marks to clear on this page": "Nuk ka shenja për të pastruar në këtë faqe",
+  "Clear all Red-Pen marks on this page?": "Të pastrohen të gjitha shenjat me stilolaps të kuq në këtë faqe?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Shenjat e paruajtura u pastruan pas ndryshimit të faqeve",
+  "Unable to modify PDF": "PDF nuk mund të modifikohet",
+  "Please wait for the current operation to finish": "Ju lutemi prisni derisa të përfundojë operacioni aktual",
+  "You have unsaved changes. Discard them and open a new document?": "Keni ndryshime të paruajtura. T'i hidhni poshtë dhe të hapni një dokument të ri?",
+  "Converted OFD to editable PDF": "OFD u konvertua në PDF të modifikueshëm",
+  "Clear all invoices from the Fapiao Ledger?": "Të pastrohen të gjitha faturat nga regjistri Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -755,6 +770,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Shenja aktive IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Shenja aktive: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `U vulos «${m[1]}»`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `U vulos ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistemi i vlerësimit: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Vula gati: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Ruajtja e shenjave dështoi: ${t(m[1].trim(), 'sq')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${sqCount(m[1], 'shenjë', 'shenja')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Zgjedhur automatikisht • ${m[1]} ${sqCount(m[1], 'përdorim', 'përdorime')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» u fiksua në panel`;

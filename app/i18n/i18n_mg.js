@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Malagasy Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Malagasy Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Outline": "Drafitra",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Avadiho ho PDF ny OFD ary Tehirizo",
   "About PDF-OFD Pro": "Momba ny PDF-OFD Pro",
   "Runtime Environment": "Tontolo Fiasana",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Fiteny 108 · PDF sy OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Fiteny 108 · PDF sy OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Sokafy PDF, OFD, e-Fapiao XML, na mamorona PDF foana hanombohana.",
   "Page scrubber": "Fampandehanana pejy",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Sokafy na mamorona PDF hanovana filaharana, hanodinana, handikana, hamafana, na hanesorana pejy.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Lahatsoratra nalaina tamin'ny pejy ankehitriny:",
   "OCR text will appear here…": "Hiseho eto ny lahatsoratra OCR…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Finday",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Eo An-toerana · Fiteny 108 · Tsy Misy Fampidirana Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Eo An-toerana · Fiteny 108 · Tsy Misy Fampidirana Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ny fijerena PDF rehetra, fandaminana pejy, sonia, fanitsiana penina mena, famahana OFD, kaonty e-Fapiao, Famakiana Mafy, ary OCR eo amin'ny fitaovana dia mandeha 100% eo amin'ny fitaovanao. Tsy misy antontan-taratasy, sonia, na faktiora mivoaka ny fitaovanao.",
   "Install": "Apetraho",
   "Install on Chromebook": "Apetraho amin'ny Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Tehirizo ao amin'ny Boky Fapiao",
   "Language pack unavailable offline": "Tsy misy tsy an-tserasera ny fonosana fiteny",
   "Interface Languages": "Fitenin'ny Sehatra",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Sokafy na mamorona PDF aloha",
+  "Open or create a document first": "Sokafy na mamorona antontan-taratasy aloha",
+  "No grading marks to save": "Tsy misy marika fanamarihana hotehirizina",
+  "Saved Red-Pen marks into PDF": "Voatahiry ao amin'ny PDF ny marika penina mena",
+  "Enter custom stamp text": "Ampidiro ny soratra hajia manokana",
+  "No marks to undo on this page": "Tsy misy marika azo averina amin'ity pejy ity",
+  "No marks to clear on this page": "Tsy misy marika azo fafana amin'ity pejy ity",
+  "Clear all Red-Pen marks on this page?": "Hamafa ny marika penina mena rehetra amin'ity pejy ity?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Voafafa ny marika tsy voatahiry taorian'ny fanovana pejy",
+  "Unable to modify PDF": "Tsy afaka manova ny PDF",
+  "Please wait for the current operation to finish": "Andraso azafady mandra-pahavitan'ny asa ankehitriny",
+  "You have unsaved changes. Discard them and open a new document?": "Misy fanovana tsy voatahiry. Arianao ve izany ary hanokatra antontan-taratasy vaovao?",
+  "Converted OFD to editable PDF": "Navadika ho PDF azo ovaina ny OFD",
+  "Clear all invoices from the Fapiao Ledger?": "Hamafa ny faktiora rehetra ao amin'ny boky Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Marika IB miasa: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marika miasa: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Voapetaka fitomboka "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Voapetaka fitomboka ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Rafitra fanamarihana: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Vonona ny hajia: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Tsy nahomby ny fitehirizana marika: ${t(m[1].trim(), 'mg')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(naoty ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Voalamina ho azy • fampiasana ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Voapetaka tamin'ny Tabilao ny "${m[1]}"`;

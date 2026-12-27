@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Dutch (Nederlands) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Dutch (Nederlands) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Start en recente bestanden",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD naar PDF converteren en opslaan",
   "About PDF-OFD Pro": "Over PDF-OFD Pro",
   "Runtime Environment": "Uitvoeringsomgeving",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 talen · PDF en OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 talen · PDF en OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Open een PDF, OFD, e-Fapiao XML of maak een lege PDF om te beginnen.",
   "Page scrubber": "Paginaschuifregelaar",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Open of maak een PDF om pagina's te herordenen, draaien, dupliceren, verwijderen of extraheren.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Geëxtraheerde tekst van de huidige pagina:",
   "OCR text will appear here…": "OCR-tekst verschijnt hier…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobiel",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokaal · 108 talen · Geen clouduploads",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokaal · 108 talen · Geen clouduploads",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Alle PDF-weergave, paginabeheer, ondertekening, nakijken met rode pen, OFD-decodering, e-Fapiao-boekhouding, voorlezen en OCR op het apparaat draaien 100% lokaal op uw apparaat. Geen enkel document, handtekening of factuur verlaat ooit uw apparaat.",
   "Install": "Installeren",
   "Install on Chromebook": "Installeren op Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Opslaan in Fapiao-overzicht",
   "Language pack unavailable offline": "Taalpakket offline niet beschikbaar",
   "Interface Languages": "Interfacetalen",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Open of maak eerst een PDF",
+  "Open or create a document first": "Open of maak eerst een document",
+  "No grading marks to save": "Geen beoordelingsmarkeringen om op te slaan",
+  "Saved Red-Pen marks into PDF": "Rode-penmarkeringen opgeslagen in PDF",
+  "Enter custom stamp text": "Voer aangepaste stempeltekst in",
+  "No marks to undo on this page": "Geen markeringen om ongedaan te maken op deze pagina",
+  "No marks to clear on this page": "Geen markeringen om te wissen op deze pagina",
+  "Clear all Red-Pen marks on this page?": "Alle rode-penmarkeringen op deze pagina wissen?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Niet-opgeslagen markeringen gewist na herordenen/verwijderen van pagina's",
+  "Unable to modify PDF": "Kan PDF niet wijzigen",
+  "Please wait for the current operation to finish": "Wacht tot de huidige bewerking is voltooid",
+  "You have unsaved changes. Discard them and open a new document?": "Je hebt niet-opgeslagen wijzigingen. Verwerpen en een nieuw document openen?",
+  "Converted OFD to editable PDF": "OFD geconverteerd naar bewerkbare PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Alle facturen uit het Fapiao-register wissen?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Actieve IB-markering: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Actieve markering: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" gestempeld`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} gestempeld`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Beoordelingssysteem: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stempel gereed: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Opslaan van markeringen mislukt: ${t(m[1].trim(), 'nl')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'markering' : 'markeringen'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatisch geselecteerd • ${m[1]}× gebruikt`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" vastgepind aan Dashboard`;

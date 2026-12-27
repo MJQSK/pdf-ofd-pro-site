@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Turkmen (Türkmençe) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Turkmen (Türkmençe) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menýu",
   "Outline": "Mazmuny",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ni PDF-e öwür we sakla",
   "About PDF-OFD Pro": "PDF-OFD Pro barada",
   "Runtime Environment": "Işleýiş gurşawy",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 dil · PDF we OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 dil · PDF we OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Başlamak üçin PDF, OFD, e-Fapiao XML açyň ýa-da boş PDF dörediň.",
   "Page scrubber": "Sahypa süýşürijisi",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Sahypalary tertiplemek, öwürmek, köpeltmek, pozmak ýa-da çykarmak üçin PDF açyň ýa-da dörediň.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Häzirki sahypadan alnan tekst:",
   "OCR text will appear here…": "OCR teksti şu ýerde görner…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% ýerli · 108 dil · Bulut ýüklemesi ýok",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% ýerli · 108 dil · Bulut ýüklemesi ýok",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ähli PDF görmek, sahypa guramak, gol çekmek, gyzyl ruçka bilen baha bermek, OFD kod açmak, e-Fapiao hasaby, sesli okamak we enjamdaky OCR 100% enjamyňyzda ýerli işleýär. Hiç bir resminama, gol ýa-da hasap-faktura enjamyňyzdan çykmaýar.",
   "Install": "Gurna",
   "Install on Chromebook": "Chromebook-a gurna",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao depderine sakla",
   "Language pack unavailable offline": "Dil bukjasy oflaýn elýeterli däl",
   "Interface Languages": "Interfeýs dilleri",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ilki bilen PDF açyň ýa-da dörediň",
+  "Open or create a document first": "Ilki bilen resminama açyň ýa-da dörediň",
+  "No grading marks to save": "Ýatda saklamak üçin baha bellikleri ýok",
+  "Saved Red-Pen marks into PDF": "Gyzyl galam bellikleri PDF-e ýatda saklandy",
+  "Enter custom stamp text": "Ýörite möhür tekstini giriziň",
+  "No marks to undo on this page": "Bu sahypada yzyna gaýtaryljak bellik ýok",
+  "No marks to clear on this page": "Bu sahypada arassalanjak bellik ýok",
+  "Clear all Red-Pen marks on this page?": "Bu sahypadaky ähli gyzyl galam belliklerini arassalamalymy?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Sahypalar üýtgedilenden soň ýatda saklanmadyk bellikler arassalandy",
+  "Unable to modify PDF": "PDF üýtgedip bolmady",
+  "Please wait for the current operation to finish": "Häzirki amalyň tamamlanmagyna garaşyň",
+  "You have unsaved changes. Discard them and open a new document?": "Ýatda saklanmadyk üýtgeşmeler bar. Olary ýatyryp täze resminama açmalymy?",
+  "Converted OFD to editable PDF": "OFD redaktirlenýän PDF-e öwrüldi",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao žurnalyndaky ähli hasaplary arassalamalymy?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Işjeň IB bahasy: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Işjeň bellik: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `«${m[1]}» möhüri basyldy`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} möhüri basyldy`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Baha ulgamy: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Möhür taýýar: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Bellikleri ýatda saklap bolmady: ${t(m[1].trim(), 'tk')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} bellik)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Awto-saýlanan • ${m[1]} gezek ulanyldy`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» panele berkidildi`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Galician (Galego) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Galician (Galego) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menú",
   "Outline": "Contorno",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Converter OFD a PDF e gardar",
   "About PDF-OFD Pro": "Acerca de PDF-OFD Pro",
   "Runtime Environment": "Contorno de execución",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 idiomas · PDF e OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 idiomas · PDF e OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Abre un PDF, OFD, XML e-Fapiao ou crea un PDF en branco para comezar.",
   "Page scrubber": "Control deslizante de páxina",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Abre ou crea un PDF para reordenar, rotar, duplicar, eliminar ou extraer páxinas.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Texto extraído da páxina actual:",
   "OCR text will appear here…": "O texto OCR aparecerá aquí…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Móbil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% local · 108 idiomas · Cero cargas na nube",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% local · 108 idiomas · Cero cargas na nube",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Toda a visualización de PDF, organización de páxinas, sinatura, corrección con bolígrafo vermello, descodificación OFD, contabilidade e-Fapiao, lectura en voz alta e OCR no dispositivo execútanse 100% localmente. Ningún documento, sinatura ou factura sae do teu dispositivo.",
   "Install": "Instalar",
   "Install on Chromebook": "Instalar en Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Gardar no rexistro Fapiao",
   "Language pack unavailable offline": "Paquete de idioma non dispoñible sen conexión",
   "Interface Languages": "Idiomas da interface",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Abre ou crea primeiro un PDF",
+  "Open or create a document first": "Abre ou crea primeiro un documento",
+  "No grading marks to save": "Non hai marcas de cualificación para gardar",
+  "Saved Red-Pen marks into PDF": "Marcas de bolígrafo vermello gardadas no PDF",
+  "Enter custom stamp text": "Introduce o texto do selo personalizado",
+  "No marks to undo on this page": "Non hai marcas para desfacer nesta páxina",
+  "No marks to clear on this page": "Non hai marcas para limpar nesta páxina",
+  "Clear all Red-Pen marks on this page?": "Limpar todas as marcas de bolígrafo vermello nesta páxina?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "As marcas sen gardar borráronse tras reordenar ou eliminar páxinas",
+  "Unable to modify PDF": "Non se puido modificar o PDF",
+  "Please wait for the current operation to finish": "Agarda a que remate a operación actual",
+  "You have unsaved changes. Discard them and open a new document?": "Tes cambios sen gardar. Descartalos e abrir un novo documento?",
+  "Converted OFD to editable PDF": "OFD convertido a PDF editable",
+  "Clear all invoices from the Fapiao Ledger?": "Limpar todas as facturas do rexistro Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -755,6 +770,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Marca IB activa: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marca activa: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Selado «${m[1]}»`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Selado ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistema de cualificación: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Selo listo: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Erro ao gardar as marcas: ${t(m[1].trim(), 'gl')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${glPlural(m[1], 'marca', 'marcas')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Selección automática • ${m[1]} ${glPlural(m[1], 'uso', 'usos')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» fixado no panel`;

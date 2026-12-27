@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Somali (Soomaali) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Somali (Soomaali) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Liiska",
   "Outline": "Dulmar",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "U beddel OFD una beddel PDF & Kaydi",
   "About PDF-OFD Pro": "Ku saabsan PDF-OFD Pro",
   "Runtime Environment": "Deegaanka Shaqada",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Luqadood · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Luqadood · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Fur PDF, OFD, e-Fapiao XML, ama abuur PDF madhan si aad u bilowdo.",
   "Page scrubber": "Hagaha bogga",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Fur ama abuur PDF si aad u habayso, u wareejiso, u koobiyayso, u tirtirto, ama u soo saarto bogag.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Qoraalka laga soo saaray bogga hadda:",
   "OCR text will appear here…": "Qoraalka OCR halkan ayuu ka soo muuqan doonaa…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Gudaha · 108 Luqadood · Ma jiro Cloud Upload",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Gudaha · 108 Luqadood · Ma jiro Cloud Upload",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Dhammaan daawashada PDF, habaynta bogagga, saxiixa, qiimaynta qalinka cas, furitaanka OFD, xisaabinta e-Fapiao, Akhriska Codka leh, iyo OCR ee qalabka waxay 100% gudaha ugu shaqeeyaan qalabkaaga. Ma jiro dukumeenti, saxiix, ama biil ka baxa qalabkaaga.",
   "Install": "Rakib",
   "Install on Chromebook": "Ku rakib Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Ku kaydi Diiwaanka Fapiao",
   "Language pack unavailable offline": "Xirmada luqaddu lama heli karo offline",
   "Interface Languages": "Luqadaha Muuqaalka",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Marka hore fur ama abuur PDF",
+  "Open or create a document first": "Marka hore fur ama abuur dukumeenti",
+  "No grading marks to save": "Ma jiraan calaamado qiimeyn oo la kaydiyo",
+  "Saved Red-Pen marks into PDF": "Calaamadaha qalinka cas waxaa lagu kaydiyay PDF",
+  "Enter custom stamp text": "Geli qoraalka shaabadda gaarka ah",
+  "No marks to undo on this page": "Ma jiraan calaamado dib loogu celiyo boggan",
+  "No marks to clear on this page": "Ma jiraan calaamado laga nadiifiyo boggan",
+  "Clear all Red-Pen marks on this page?": "Ma la nadiifiyaa dhammaan calaamadaha qalinka cas ee boggan?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Calaamadaha aan la kaydin waa la nadiifiyay ka dib beddelka bogagga",
+  "Unable to modify PDF": "Lama beddeli karo PDF",
+  "Please wait for the current operation to finish": "Fadlan sug inta hawsha hadda socota ay dhammaanayso",
+  "You have unsaved changes. Discard them and open a new document?": "Waxaa jira isbeddello aan la kaydin. Ma tuurtaa oo ma furtaa dukumeenti cusub?",
+  "Converted OFD to editable PDF": "OFD waxaa loo beddelay PDF la tafatiri karo",
+  "Clear all invoices from the Fapiao Ledger?": "Ma la nadiifiyaa dhammaan qaansheegyada diiwaanka Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Calaamadda IB firfircoon: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Calaamadda firfircoon: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Waa la shaabadeeyay "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Waa la shaabadeeyay ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Nidaamka qiimeynta: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Shaabaddu way diyaar tahay: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kaydinta calaamaduhu way fashilantay: ${t(m[1].trim(), 'so')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} dhibic)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Si toos ah loo habeeyay • ${m[1]} isticmaal`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" waxaa lagu xiray Looxa`;

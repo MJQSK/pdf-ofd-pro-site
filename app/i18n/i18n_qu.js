@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Quechua (Runasimi) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Quechua (Runasimi) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Akllana",
   "Outline": "Muyuriq siqi",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ta PDF-man tukuy hinaspa waqaychay",
   "About PDF-OFD Pro": "PDF-OFD Pro imamanta",
   "Runtime Environment": "Llamk'ana pacha",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Rimaykuna · PDF hinaspa OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Rimaykuna · PDF hinaspa OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Qallarinapaq PDF, OFD, e-Fapiao XML kichay utaq ch'usaq PDF kamariy.",
   "Page scrubber": "Raphi kuyuchiq",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Raphikunata allichanapaq, muyuchinapaq, iskaychanapaq, qichunapaq utaq hurqunapaq PDF kichay utaq kamariy.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Kunan raphimanta hurqusqa qillqa:",
   "OCR text will appear here…": "OCR qillqa kaypi rikhurinqa…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Kuyuriq",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Llaqtapi · 108 Rimaykuna · Mana Phuyuman Apachiy",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Llaqtapi · 108 Rimaykuna · Mana Phuyuman Apachiy",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Tukuy PDF qhaway, raphi allichay, silq'uy, puka qillqanawan chaninchay, OFD t'ikray, e-Fapiao yupay, Kunkawan Ñawinchay hinaspa makinapi OCR 100% makinaykipi llamk'an. Mana ima qillqapas, silq'uypas, fakturapas makinaykimanta lluqsinchu.",
   "Install": "Churay",
   "Install on Chromebook": "Chromebook-pi churay",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao Qillqa Mayt'upi waqaychay",
   "Language pack unavailable offline": "Rimay q'ipiqa mana internetwanchu kan",
   "Interface Languages": "Uya Rimaykuna",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ñawpaqta huk PDF kichay utaq kamariy",
+  "Open or create a document first": "Ñawpaqta huk qillqata kichay utaq kamariy",
+  "No grading marks to save": "Mana waqaychanapaq chaninchay markakuna kanchu",
+  "Saved Red-Pen marks into PDF": "Puka qillqanap markankuna PDF-pi waqaychasqa",
+  "Enter custom stamp text": "Kikillayki sellop qillqanta qillqay",
+  "No marks to undo on this page": "Kay p'anqapi mana kutichinapaq markakuna kanchu",
+  "No marks to clear on this page": "Kay p'anqapi mana pichanapaq markakuna kanchu",
+  "Clear all Red-Pen marks on this page?": "Kay p'anqapi llapa puka qillqana markakunata pichaychu?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Mana waqaychasqa markakuna p'anqa t'ikrasqamanta qhipaman pichasqa",
+  "Unable to modify PDF": "PDF mana t'ikrayta atikunchu",
+  "Please wait for the current operation to finish": "Ama hina kaspa kunan ruray tukunankama suyay",
+  "You have unsaved changes. Discard them and open a new document?": "Mana waqaychasqa t'ikraykuna kan. Saqispa musuq qillqata kichaychu?",
+  "Converted OFD to editable PDF": "OFD qillqay atina PDF-man t'ikrasqa",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao qillqamanta llapa facturakunata pichaychu?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Llamk'achkaq IB chimpu: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Llamk'achkaq chimpu: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" sillusqa`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} sillusqa`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Chaninchay llikacha: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Sello kamarisqa: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Markakunata waqaychay pantarqan: ${t(m[1].trim(), 'qu')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} chanikuna)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Kikinmanta akllasqa • ${m[1]} kuti`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" Kamachina pampaman t'ipasqa`;

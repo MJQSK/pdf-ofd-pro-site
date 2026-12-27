@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Polish (Polski) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Polish (Polski) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Start i ostatnie pliki",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konwertuj OFD na PDF i zapisz",
   "About PDF-OFD Pro": "O PDF-OFD Pro",
   "Runtime Environment": "Środowisko uruchomieniowe",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 języków · PDF i OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 języków · PDF i OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Otwórz plik PDF, OFD, XML e-Fapiao lub utwórz pusty PDF, aby rozpocząć.",
   "Page scrubber": "Suwak stron",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Otwórz lub utwórz PDF, aby zmienić kolejność, obrócić, zduplikować, usunąć lub wyodrębnić strony.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Tekst wyodrębniony z bieżącej strony:",
   "OCR text will appear here…": "Tekst OCR pojawi się tutaj…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokalnie · 108 języków · Zero wysyłania w chmurę",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokalnie · 108 języków · Zero wysyłania w chmurę",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Przeglądanie PDF, organizowanie stron, podpisywanie, ocenianie czerwonym długopisem, dekodowanie OFD, księgowość e-Fapiao, czytanie na głos oraz OCR na urządzeniu działają w 100% lokalnie. Żadne dokumenty, podpisy ani faktury nigdy nie opuszczają Twojego urządzenia.",
   "Install": "Zainstaluj",
   "Install on Chromebook": "Zainstaluj na Chromebooku",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Zapisz w rejestrze Fapiao",
   "Language pack unavailable offline": "Pakiet językowy niedostępny offline",
   "Interface Languages": "Języki interfejsu",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Najpierw otwórz lub utwórz plik PDF",
+  "Open or create a document first": "Najpierw otwórz lub utwórz dokument",
+  "No grading marks to save": "Brak oznaczeń oceniania do zapisania",
+  "Saved Red-Pen marks into PDF": "Zapisano oznaczenia czerwonym długopisem w PDF",
+  "Enter custom stamp text": "Wpisz własny tekst pieczątki",
+  "No marks to undo on this page": "Brak oznaczeń do cofnięcia na tej stronie",
+  "No marks to clear on this page": "Brak oznaczeń do wyczyszczenia na tej stronie",
+  "Clear all Red-Pen marks on this page?": "Wyczyścić wszystkie oznaczenia czerwonym długopisem na tej stronie?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Niezapisane oznaczenia zostały wyczyszczone po zmianie stron",
+  "Unable to modify PDF": "Nie można zmodyfikować pliku PDF",
+  "Please wait for the current operation to finish": "Poczekaj na zakończenie bieżącej operacji",
+  "You have unsaved changes. Discard them and open a new document?": "Masz niezapisane zmiany. Odrzucić je i otworzyć nowy dokument?",
+  "Converted OFD to editable PDF": "Przekonwertowano OFD na edytowalny PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Wyczyścić wszystkie faktury z rejestru Fapiao?",
 };
 
 function plPlural(n, one, few, many) {
@@ -763,6 +778,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktywna ocena IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktywne oznaczenie: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Przybito pieczątkę „${m[1]}”`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Przybito pieczątkę ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `System oceniania: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Pieczątka gotowa: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Nie udało się zapisać oznaczeń: ${t(m[1].trim(), 'pl')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${plPlural(m[1], 'ocena', 'oceny', 'ocen')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Auto-dobór • ${m[1]} ${plPlural(m[1], 'użycie', 'użycia', 'użyć')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Przypięto „${m[1]}” do panelu`;

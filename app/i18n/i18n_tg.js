@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Tajik (Тоҷикӣ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Tajik (Тоҷикӣ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Меню",
   "Outline": "Мундариҷа",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Табдили OFD ба PDF ва захира",
   "About PDF-OFD Pro": "Дар бораи PDF-OFD Pro",
   "Runtime Environment": "Муҳити иҷро",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 забон · PDF ва OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 забон · PDF ва OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Барои оғоз PDF, OFD, e-Fapiao XML кушоед ё PDF-и холӣ созед.",
   "Page scrubber": "Лағжандаи саҳифа",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Барои тартиб додан, гардондан, нусхабардорӣ, нест кардан ё ҷудо кардани саҳифаҳо PDF кушоед ё созед.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Матни истихроҷшуда аз саҳифаи ҷорӣ:",
   "OCR text will appear here…": "Матни OCR дар ин ҷо пайдо мешавад…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Мобилӣ",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% маҳаллӣ · 108 забон · Бе боркунии абрӣ",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% маҳаллӣ · 108 забон · Бе боркунии абрӣ",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ҳамаи намоиши PDF, ташкили саҳифаҳо, имзо, баҳогузорӣ бо қалами сурх, кушодани рамзи OFD, ҳисобдории e-Fapiao, хониши овозӣ ва OCR дар дастгоҳ 100% маҳаллӣ иҷро мешаванд. Ҳеҷ ҳуҷҷат, имзо ё ҳисобнома аз дастгоҳи шумо берун намешавад.",
   "Install": "Насб кардан",
   "Install on Chromebook": "Насб дар Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Захира дар дафтари Fapiao",
   "Language pack unavailable offline": "Бастаи забон дар ҳолати офлайн дастрас нест",
   "Interface Languages": "Забонҳои интерфейс",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Аввал PDF кушоед ё эҷод кунед",
+  "Open or create a document first": "Аввал ҳуҷҷат кушоед ё эҷод кунед",
+  "No grading marks to save": "Ягон аломати баҳогузорӣ барои захира нест",
+  "Saved Red-Pen marks into PDF": "Аломатҳои қалами сурх дар PDF захира шуданд",
+  "Enter custom stamp text": "Матни мӯҳри фармоиширо ворид кунед",
+  "No marks to undo on this page": "Дар ин саҳифа аломате барои бекор кардан нест",
+  "No marks to clear on this page": "Дар ин саҳифа аломате барои пок кардан нест",
+  "Clear all Red-Pen marks on this page?": "Ҳамаи аломатҳои қалами сурх дар ин саҳифа пок шаванд?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Аломатҳои захиранашуда пас аз тағйири саҳифаҳо пок шуданд",
+  "Unable to modify PDF": "Тағйир додани PDF имконнопазир аст",
+  "Please wait for the current operation to finish": "Лутфан анҷоми амали ҷориро интизор шавед",
+  "You have unsaved changes. Discard them and open a new document?": "Тағйироти захиранашуда мавҷуданд. Онҳоро рад карда ҳуҷҷати нав кушоед?",
+  "Converted OFD to editable PDF": "OFD ба PDF-и таҳриршаванда табдил дода шуд",
+  "Clear all invoices from the Fapiao Ledger?": "Ҳамаи ҳисобномаҳо аз дафтари Fapiao пок шаванд?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Баҳои фаъоли IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Нишонаи фаъол: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Мӯҳри «${m[1]}» зада шуд`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Мӯҳри ${m[1]} зада шуд`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Низоми баҳогузорӣ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Мӯҳр омода аст: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Захира кардани аломатҳо нашуд: ${t(m[1].trim(), 'tg')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} нишона)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Худҷамъшуда • ${m[1]} истифода`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» дар лавҳа насб шуд`;

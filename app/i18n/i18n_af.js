@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Afrikaans Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Afrikaans Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Kieslys",
   "Home & Recent Files": "Tuis en onlangse lêers",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Skakel OFD om na PDF en stoor",
   "About PDF-OFD Pro": "Oor PDF-OFD Pro",
   "Runtime Environment": "Looptydomgewing",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Tale · PDF en OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Tale · PDF en OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Open 'n PDF, OFD, e-Fapiao XML of skep 'n leë PDF om te begin.",
   "Page scrubber": "Bladsyglyer",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Open of skep 'n PDF om bladsye te herrangskik, draai, dupliseer, uitvee of onttrek.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Teks onttrek vanaf huidige bladsy:",
   "OCR text will appear here…": "OCR-teks sal hier verskyn…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobiel",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Plaaslik · 108 Tale · Geen Wolkoplaai",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Plaaslik · 108 Tale · Geen Wolkoplaai",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Alle PDF-besigtiging, bladsyorganisasie, ondertekening, rooi pen-merk, OFD-dekodering, e-Fapiao-boekhouding, Voorlees en OCR op die toestel loop 100% plaaslik op jou toestel. Geen dokumente, handtekeninge of fakture verlaat ooit jou toestel nie.",
   "Install": "Installeer",
   "Install on Chromebook": "Installeer op Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Stoor in Fapiao-grootboek",
   "Language pack unavailable offline": "Taalpakket is nie vanlyn beskikbaar nie",
   "Interface Languages": "Koppelvlaktale",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Maak eers 'n PDF oop of skep een",
+  "Open or create a document first": "Maak eers 'n dokument oop of skep een",
+  "No grading marks to save": "Geen nasienmerke om te stoor nie",
+  "Saved Red-Pen marks into PDF": "Rooipen-merke in PDF gestoor",
+  "Enter custom stamp text": "Voer pasgemaakte stempelteks in",
+  "No marks to undo on this page": "Geen merke om op hierdie bladsy te ontdoen nie",
+  "No marks to clear on this page": "Geen merke om op hierdie bladsy skoon te maak nie",
+  "Clear all Red-Pen marks on this page?": "Maak alle rooipen-merke op hierdie bladsy skoon?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Ongestoorde rooipen-merke is skoongemaak na bladsyverandering",
+  "Unable to modify PDF": "Kan nie PDF wysig nie",
+  "Please wait for the current operation to finish": "Wag asseblief totdat die huidige bewerking klaar is",
+  "You have unsaved changes. Discard them and open a new document?": "Jy het ongestoorde veranderinge. Gooi dit weg en maak 'n nuwe dokument oop?",
+  "Converted OFD to editable PDF": "OFD na redigeerbare PDF omgeskakel",
+  "Clear all invoices from the Fapiao Ledger?": "Maak alle fakture uit die Fapiao-grootboek skoon?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktiewe IB-merk: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktiewe merk: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" gestempel`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} gestempel`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Nasienkurrikulum: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stempel gereed: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kon nie merke stoor nie: ${t(m[1].trim(), 'af')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${m[1] === '1' ? 'merk' : 'merke'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Outomaties saamgestel • ${m[1]} keer gebruik`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" op paneelbord vasgespeld`;

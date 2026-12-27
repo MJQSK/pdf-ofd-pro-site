@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Chichewa (Chichewa) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Chichewa (Chichewa) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Outline": "Mzere Wakunja",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Sinthani OFD kukhala PDF ndi Kusunga",
   "About PDF-OFD Pro": "Zokhudza PDF-OFD Pro",
   "Runtime Environment": "Malo Ogwirira Ntchito",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Ziyankhulo 108 · PDF ndi OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Ziyankhulo 108 · PDF ndi OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Tsegulani PDF, OFD, e-Fapiao XML, kapena pangani PDF yopanda kanthu kuti muyambe.",
   "Page scrubber": "Chosinthira tsamba",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Tsegulani kapena pangani PDF kuti mukonzenso, kutembenuza, kukopera, kufufuta, kapena kuchotsa masamba.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Mawu otengedwa patsamba lino:",
   "OCR text will appear here…": "Mawu a OCR adzawoneka pano…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Yam'manja",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Pa Chipangizo · Ziyankhulo 108 · Palibe Kutumiza Ku Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Pa Chipangizo · Ziyankhulo 108 · Palibe Kutumiza Ku Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Kuwona konse kwa PDF, kukonza masamba, kusayina, kuyika malaki ndi cholembera chofiira, kumasulira OFD, kuwerengera e-Fapiao, Kuwerenga Mokweza, ndi OCR pa chipangizo zimagwira ntchito 100% pa chipangizo chanu. Palibe chikalata, siginecha, kapena risiti yomwe imachoka pa chipangizo chanu.",
   "Install": "Ikani",
   "Install on Chromebook": "Ikani pa Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Sungani ku Buku la Fapiao",
   "Language pack unavailable offline": "Phukusi la chiyankhulo silipezeka popanda intaneti",
   "Interface Languages": "Ziyankhulo za Mawonekedwe",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Tsegulani kapena pangani PDF kaye",
+  "Open or create a document first": "Tsegulani kapena pangani chikalata kaye",
+  "No grading marks to save": "Palibe zizindikiro zamakisi zosunga",
+  "Saved Red-Pen marks into PDF": "Zizindikiro za cholembera chofiira zasungidwa mu PDF",
+  "Enter custom stamp text": "Lowetsani mawu achidindo anu",
+  "No marks to undo on this page": "Palibe zizindikiro zobwezeretsa patsamba lino",
+  "No marks to clear on this page": "Palibe zizindikiro zofufuta patsamba lino",
+  "Clear all Red-Pen marks on this page?": "Fufutani zizindikiro zonse zacholembera chofiira patsamba lino?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Zizindikiro zosasungidwa zafufutidwa pambuyo posintha masamba",
+  "Unable to modify PDF": "Sitingathe kusintha PDF",
+  "Please wait for the current operation to finish": "Chonde dikirani ntchito yomwe ikuchitika imalize",
+  "You have unsaved changes. Discard them and open a new document?": "Muli ndi zosintha zosasungidwa. Muzitaye ndikutsegula chikalata chatsopano?",
+  "Converted OFD to editable PDF": "OFD yasinthidwa kukhala PDF yosinthika",
+  "Clear all invoices from the Fapiao Ledger?": "Fufutani ma invoice onse mubuku la Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Chizindikiro cha IB chogwira ntchito: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Chizindikiro chogwira ntchito: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Sitampu ya "${m[1]}" yaikidwa`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Sitampu ya ${m[1]} yaikidwa`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Dongosolo lamakisi: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Chidindo chakonzeka: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kulephera kusunga zizindikiro: ${t(m[1].trim(), 'ny')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(malikisi ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Zosankhidwa zokha • kugwiritsidwa ntchito ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" yamatidwa ku Dashibodi`;

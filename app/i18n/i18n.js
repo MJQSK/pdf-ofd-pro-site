@@ -1084,7 +1084,7 @@ const DICT = {
   'Tax': ['税额', '稅額'],
   'Item / Description': ['货物或应税劳务 / 项目', '品項 / 說明'],
   'Flight / Train Itinerary': ['机票 / 火车行程单', '機票 / 火車行程單'],
-  'v1.5.2 · 108 Languages · PDF & OFD': ['v1.5.2 · 108 种语言 · PDF 与 OFD', 'v1.5.2 · 108 種語言 · PDF 與 OFD'],
+  'v1.5.3 · 108 Languages · PDF & OFD': ['v1.5.3 · 108 种语言 · PDF 与 OFD', 'v1.5.3 · 108 種語言 · PDF 與 OFD'],
   'Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.': ['打开 PDF、OFD、数电发票 XML，或创建空白 PDF 以开始。', '開啟 PDF、OFD、數電發票 XML，或建立空白 PDF 以開始。'],
   'Page scrubber': ['页面进度滑块', '頁面進度滑桿'],
   'Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.': ['打开或创建 PDF 以重新排序、旋转、复制、删除或提取页面。', '開啟或建立 PDF 以重新排序、旋轉、複製、刪除或擷取頁面。'],
@@ -1094,7 +1094,7 @@ const DICT = {
   'Extracted text from current page:': ['当前页提取的文本：', '目前頁面擷取的文字：'],
   'OCR text will appear here…': ['OCR 识别文本将显示在此处…', 'OCR 辨識文字將顯示於此處…'],
   'PDF-OFD Pro Mobile': ['PDF-OFD Pro 移动版', 'PDF-OFD Pro 行動版'],
-  'v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads': ['v1.5.2 · 100% 本地 · 108 种语言 · 零云端上传', 'v1.5.2 · 100% 本機 · 108 種語言 · 零雲端上傳'],
+  'v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads': ['v1.5.3 · 100% 本地 · 108 种语言 · 零云端上传', 'v1.5.3 · 100% 本機 · 108 種語言 · 零雲端上傳'],
   'All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.': ['所有 PDF 浏览、页面整理、电子签名、红笔批改、OFD 解码、数电发票台账核算、语音朗读与端侧 OCR 均 100% 在您的设备本地运行。任何文档数据、签名或发票都不会离开您的设备。', '所有 PDF 檢視、頁面整理、電子簽名、紅筆批改、OFD 解碼、數電發票台帳核算、語音朗讀與裝置端 OCR 皆 100% 在您的裝置本機執行。任何文件資料、簽名或發票都不會離開您的裝置。'],
   'Install': ['安装', '安裝'],
   'Install on Chromebook': ['安装到 Chromebook', '安裝至 Chromebook'],
@@ -1103,6 +1103,20 @@ const DICT = {
   'Drop PDF, OFD, XML, or Image': ['拖放 PDF、OFD、XML 或图片', '拖放 PDF、OFD、XML 或圖片'],
   'Opens 100% locally on your Chromebook': ['100% 在您的 Chromebook 本地打开', '100% 在您的 Chromebook 本機開啟'],
   'Language pack unavailable offline': ['离线状态下语言包不可用', '離線狀態下語言套件無法使用'],
+  'Open or create a PDF first': ['请先打开或创建 PDF 文件', '請先開啟或建立 PDF 檔案'],
+  'Open or create a document first': ['请先打开或创建文档', '請先開啟或建立文件'],
+  'No grading marks to save': ['没有可保存的批改标记', '沒有可儲存的批改標記'],
+  'Saved Red-Pen marks into PDF': ['已将红笔批改保存到 PDF', '已將紅筆批改儲存至 PDF'],
+  'Enter custom stamp text': ['请输入自定义图章文字', '請輸入自訂圖章文字'],
+  'No marks to undo on this page': ['当前页没有可撤销的标记', '目前頁面沒有可復原的標記'],
+  'No marks to clear on this page': ['当前页没有可清除的标记', '目前頁面沒有可清除的標記'],
+  'Clear all Red-Pen marks on this page?': ['确定清除当前页的所有红笔标记吗？', '確定清除目前頁面的所有紅筆標記嗎？'],
+  'Unsaved Red-Pen marks cleared after page reorder/delete': ['页面排序或删除后，未保存的红笔标记已清除', '頁面排序或刪除後，未儲存的紅筆標記已清除'],
+  'Unable to modify PDF': ['无法修改 PDF', '無法修改 PDF'],
+  'Please wait for the current operation to finish': ['请等待当前操作完成', '請等待目前操作完成'],
+  'You have unsaved changes. Discard them and open a new document?': ['您有未保存的更改。要放弃更改并打开新文档吗？', '您有未儲存的變更。要捨棄變更並開啟新文件嗎？'],
+  'Converted OFD to editable PDF': ['已将 OFD 转换为可编辑 PDF', '已將 OFD 轉換為可編輯 PDF'],
+  'Clear all invoices from the Fapiao Ledger?': ['确定清空发票台账中的所有发票吗？', '確定清空發票台帳中的所有發票嗎？'],
 };
 
 // Dynamic regex patterns for parameterized messages & headings
@@ -1126,6 +1140,13 @@ const PATTERNS = [
   [/^Active IB mark: (.+)$/, (m, l) => l === 'zh-Hans' ? `当前 IB 评语：${m[1]}` : `目前 IB 評語：${m[1]}`],
   [/^Active mark: (.+)$/, (m, l) => l === 'zh-Hans' ? `当前标记：${m[1]}` : `目前標記：${m[1]}`],
   [/^Stamped "(.+)"$/, (m, l) => l === 'zh-Hans' ? `已盖章「${m[1]}」` : `已蓋章「${m[1]}」`],
+  [/^Stamped (.+)$/, (m, l) => l === 'zh-Hans' ? `已盖章 ${m[1]}` : `已蓋章 ${m[1]}`],
+  [/^Grading curriculum: (.+)$/, (m, l) => l === 'zh-Hans' ? `评分体系：${m[1]}` : `評分體系：${m[1]}`],
+  [/^Stamp ready: (.+)$/, (m, l) => l === 'zh-Hans' ? `图章就绪：${m[1]}` : `圖章就緒：${m[1]}`],
+  [/^Failed to save marks: (.+)$/, (m, l) => {
+    const reason = translateString(m[1].trim(), l);
+    return l === 'zh-Hans' ? `保存批改失败：${reason}` : `儲存批改失敗：${reason}`;
+  }],
   [/^\((\d+) marks?\)$/, (m, l) => l === 'zh-Hans' ? `(${m[1]} 处评分)` : `(${m[1]} 處評分)`],
   [/^Auto-curated • (\d+) uses$/, (m, l) => l === 'zh-Hans' ? `自动优选 • 已记录 ${m[1]} 次` : `自動優選 • 已紀錄 ${m[1]} 次`],
   [/^Pinned "(.+)" to Dashboard$/, (m, l) => l === 'zh-Hans' ? `已固定「${m[1]}」到主面板` : `已釘選「${m[1]}」至主面板`],

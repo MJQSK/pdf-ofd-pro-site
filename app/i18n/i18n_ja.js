@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Japanese (日本語) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Japanese (日本語) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "メニュー",
   "Home & Recent Files": "ホームと最近使ったファイル",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFDをPDFに変換して保存",
   "About PDF-OFD Pro": "PDF-OFD Pro について",
   "Runtime Environment": "実行環境",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108言語 · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108言語 · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "PDF、OFD、電子発票XMLを開くか、空白のPDFを作成して始めましょう。",
   "Page scrubber": "ページスライダー",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "PDFを開くか作成して、ページの並べ替え、回転、複製、削除、抽出を行えます。",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "現在のページから抽出したテキスト：",
   "OCR text will appear here…": "OCRテキストがここに表示されます…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro モバイル",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% ローカル · 108言語 · クラウド送信なし",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% ローカル · 108言語 · クラウド送信なし",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF表示、ページ整理、署名、赤ペン採点、OFD復号、電子発票台帳集計、音声読み上げ、端末内OCRはすべてお使いの端末上で100%ローカル実行されます。文書データ、署名、請求書が外部へ送信されることは一切ありません。",
   "Install": "インストール",
   "Install on Chromebook": "Chromebookにインストール",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "発票台帳に保存",
   "Language pack unavailable offline": "オフラインでは言語パックを利用できません",
   "Interface Languages": "インターフェース言語",
+  "OFD": "OFD",
+  "Open or create a PDF first": "先にPDFを開くか作成してください",
+  "Open or create a document first": "先にドキュメントを開くか作成してください",
+  "No grading marks to save": "保存する採点マークがありません",
+  "Saved Red-Pen marks into PDF": "赤ペンマークをPDFに保存しました",
+  "Enter custom stamp text": "カスタムスタンプの文字を入力してください",
+  "No marks to undo on this page": "このページに元に戻すマークはありません",
+  "No marks to clear on this page": "このページに消去するマークはありません",
+  "Clear all Red-Pen marks on this page?": "このページの赤ペンマークをすべて消去しますか？",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "ページの並び替え・削除に伴い未保存の赤ペンマークを消去しました",
+  "Unable to modify PDF": "PDFを変更できません",
+  "Please wait for the current operation to finish": "現在の処理が完了するまでお待ちください",
+  "You have unsaved changes. Discard them and open a new document?": "未保存の変更があります。破棄して新しいドキュメントを開きますか？",
+  "Converted OFD to editable PDF": "OFDを編集可能なPDFに変換しました",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao台帳のすべての請求書を消去しますか？",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `選択中のIBマーク: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `選択中のマーク: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `「${m[1]}」をスタンプしました`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]}をスタンプしました`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `採点方式: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `スタンプ準備完了: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `マークの保存に失敗しました: ${t(m[1].trim(), 'ja')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} マーク)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `自動選択 • ${m[1]}回使用`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `「${m[1]}」をダッシュボードにピン留めしました`;

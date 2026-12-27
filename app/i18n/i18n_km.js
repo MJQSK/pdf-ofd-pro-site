@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Khmer (ខ្មែរ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Khmer (ខ្មែរ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "ម៉ឺនុយ",
   "Home & Recent Files": "ទំព័រដើម និងឯកសារថ្មីៗ",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "បម្លែង OFD ទៅ PDF និងរក្សាទុក",
   "About PDF-OFD Pro": "អំពី PDF-OFD Pro",
   "Runtime Environment": "បរិស្ថានដំណើរការ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ភាសា · PDF និង OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ភាសា · PDF និង OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "បើក PDF, OFD, e-Fapiao XML ឬបង្កើត PDF ទទេដើម្បីចាប់ផ្ដើម។",
   "Page scrubber": "របាររំកិលទំព័រ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "បើក ឬបង្កើត PDF ដើម្បីរៀបលំដាប់ បង្វិល ចម្លង លុប ឬដកស្រង់ទំព័រ។",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "អត្ថបទដែលដកស្រង់ពីទំព័របច្ចុប្បន្ន៖",
   "OCR text will appear here…": "អត្ថបទ OCR នឹងបង្ហាញនៅទីនេះ…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ចល័ត",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · ក្នុងម៉ាស៊ីន 100% · 108 ភាសា · គ្មានការបង្ហោះឡើង Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · ក្នុងម៉ាស៊ីន 100% · 108 ភាសា · គ្មានការបង្ហោះឡើង Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "ការមើល PDF ការរៀបចំទំព័រ ការចុះហត្ថលេខា ការដាក់ពិន្ទុប៊ិចក្រហម ការឌីកូដ OFD បញ្ជី e-Fapiao ការអានឮៗ និង OCR ក្នុងឧបករណ៍ដំណើរការ 100% ក្នុងឧបករណ៍របស់អ្នក។ គ្មានឯកសារ ហត្ថលេខា ឬវិក្កយបត្រណាចាកចេញពីឧបករណ៍របស់អ្នកឡើយ។",
   "Install": "ដំឡើង",
   "Install on Chromebook": "ដំឡើងលើ Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "រក្សាទុកក្នុងបញ្ជី Fapiao",
   "Language pack unavailable offline": "កញ្ចប់ភាសាមិនអាចប្រើក្រៅបណ្ដាញបានទេ",
   "Interface Languages": "ភាសាចំណុចប្រទាក់",
+  "OFD": "OFD",
+  "Open or create a PDF first": "សូមបើក ឬបង្កើត PDF ជាមុនសិន",
+  "Open or create a document first": "សូមបើក ឬបង្កើតឯកសារជាមុនសិន",
+  "No grading marks to save": "គ្មានសញ្ញាដាក់ពិន្ទុសម្រាប់រក្សាទុកទេ",
+  "Saved Red-Pen marks into PDF": "បានរក្សាទុកសញ្ញាប៊ិចក្រហមក្នុង PDF ហើយ",
+  "Enter custom stamp text": "បញ្ចូលអត្ថបទត្រាផ្ទាល់ខ្លួន",
+  "No marks to undo on this page": "គ្មានសញ្ញាសម្រាប់មិនធ្វើវិញនៅលើទំព័រនេះទេ",
+  "No marks to clear on this page": "គ្មានសញ្ញាសម្រាប់លុបនៅលើទំព័រនេះទេ",
+  "Clear all Red-Pen marks on this page?": "លុបសញ្ញាប៊ិចក្រហមទាំងអស់នៅលើទំព័រនេះឬ?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "សញ្ញាដែលមិនទាន់រក្សាទុកត្រូវបានលុបបន្ទាប់ពីប្ដូរទំព័រ",
+  "Unable to modify PDF": "មិនអាចកែប្រែ PDF បានទេ",
+  "Please wait for the current operation to finish": "សូមរង់ចាំដល់ប្រតិបត្តិការបច្ចុប្បន្នបញ្ចប់",
+  "You have unsaved changes. Discard them and open a new document?": "អ្នកមានការផ្លាស់ប្តូរដែលមិនទាន់រក្សាទុក។ បោះបង់វាហើយបើកឯកសារថ្មីឬ?",
+  "Converted OFD to editable PDF": "បានបម្លែង OFD ទៅជា PDF ដែលអាចកែសម្រួលបាន",
+  "Clear all invoices from the Fapiao Ledger?": "លុបវិក្កយបត្រទាំងអស់ចេញពីបញ្ជី Fapiao ឬ?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `ពាក្យបញ្ជា IB ដែលកំពុងប្រើ៖ ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `សញ្ញាដែលកំពុងប្រើ៖ ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `បានបោះត្រា "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `បានបោះត្រា ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `ប្រព័ន្ធដាក់ពិន្ទុ៖ ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `ត្រារួចរាល់៖ ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `រក្សាទុកសញ្ញាមិនបានសម្រេច៖ ${t(m[1].trim(), 'km')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} សញ្ញា)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `ជ្រើសរើសស្វ័យប្រវត្តិ • ប្រើ ${m[1]} ដង`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `បានខ្ទាស់ "${m[1]}" ទៅផ្ទាំងគ្រប់គ្រង`;

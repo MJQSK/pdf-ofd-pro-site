@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Azerbaijani (Azərbaycanca) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Azerbaijani (Azərbaycanca) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Home & Recent Files": "Başlanğıc və son fayllar",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ni PDF-ə çevir və saxla",
   "About PDF-OFD Pro": "PDF-OFD Pro haqqında",
   "Runtime Environment": "İcra mühiti",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 dil · PDF və OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 dil · PDF və OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Başlamaq üçün PDF, OFD, e-Fapiao XML açın və ya boş PDF yaradın.",
   "Page scrubber": "Səhifə sürüşdürücüsü",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Səhifələri yenidən sıralamaq, döndərmək, kopyalamaq, silmək və ya çıxarmaq üçün PDF açın və ya yaradın.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Cari səhifədən çıxarılan mətn:",
   "OCR text will appear here…": "OCR mətni burada görünəcək…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Yerli · 108 dil · Bulud yükləməsi yoxdur",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Yerli · 108 dil · Bulud yükləməsi yoxdur",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Bütün PDF baxışı, səhifə təşkili, imzalama, qırmızı qələmlə qiymətləndirmə, OFD dekodlaşdırma, e-Fapiao uçotu, səsli oxuma və cihazdaxili OCR 100% yerli olaraq cihazınızda işləyir. Heç bir sənəd, imza və ya faktura cihazınızdan kənara çıxmır.",
   "Install": "Quraşdır",
   "Install on Chromebook": "Chromebook-da quraşdır",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao jurnalına saxla",
   "Language pack unavailable offline": "Dil paketi oflayn mövcud deyil",
   "Interface Languages": "İnterfeys dilləri",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Əvvəlcə PDF açın və ya yaradın",
+  "Open or create a document first": "Əvvəlcə sənəd açın və ya yaradın",
+  "No grading marks to save": "Yadda saxlanılacaq qiymətləndirmə qeydi yoxdur",
+  "Saved Red-Pen marks into PDF": "Qırmızı qələm qeydləri PDF-ə yadda saxlanıldı",
+  "Enter custom stamp text": "Fərdi möhür mətnini daxil edin",
+  "No marks to undo on this page": "Bu səhifədə geri qaytarılacaq qeyd yoxdur",
+  "No marks to clear on this page": "Bu səhifədə təmizlənəcək qeyd yoxdur",
+  "Clear all Red-Pen marks on this page?": "Bu səhifədəki bütün qırmızı qələm qeydləri təmizlənsin?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Səhifə dəyişikliyindən sonra saxlanılmamış qeydlər təmizləndi",
+  "Unable to modify PDF": "PDF dəyişdirilə bilmədi",
+  "Please wait for the current operation to finish": "Zəhmət olmasa cari əməliyyatın bitməsini gözləyin",
+  "You have unsaved changes. Discard them and open a new document?": "Saxlanılmamış dəyişikliklər var. Ləğv edilib yeni sənəd açılsın?",
+  "Converted OFD to editable PDF": "OFD redaktə edilə bilən PDF-ə çevrildi",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao jurnalındakı bütün fakturalar təmizlənsin?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktiv IB qiyməti: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktiv işarə: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" möhürü vuruldu`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} möhürü vuruldu`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Qiymətləndirmə sistemi: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Möhür hazırdır: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Qeydləri yadda saxlamaq alınmadı: ${t(m[1].trim(), 'az')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} bal)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Avto-seçim • ${m[1]} istifadə`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" idarə panelinə bərkidildi`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Hmong (Hmoob) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Hmong (Hmoob) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Ntawv Qhia",
   "Outline": "Ntug Kab",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Hloov OFD ua PDF & Khaws",
   "About PDF-OFD Pro": "Hais Txog PDF-OFD Pro",
   "Runtime Environment": "Ib puag ncig khiav",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Hom Lus · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Hom Lus · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Qhib PDF, OFD, e-Fapiao XML, lossis tsim ib daim PDF dawb kom pib.",
   "Page scrubber": "Tus qhib nplooj ntawv",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Qhib lossis tsim PDF kom kho dua, tig, luam, rho tawm, lossis rho nplooj ntawv.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Cov ntawv rho los ntawm nplooj ntawv tam sim no:",
   "OCR text will appear here…": "Cov ntawv OCR yuav tshwm ntawm no…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Xov Tooj",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Hauv Tshuab · 108 Hom Lus · Tsis Xa Rau Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Hauv Tshuab · 108 Hom Lus · Tsis Xa Rau Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Txhua qhov kev saib PDF, npaj nplooj ntawv, kos npe, muab qhab nias nrog cwj mem liab, txhais OFD, suav nyiaj e-Fapiao, Nyeem Nrov, thiab OCR hauv tshuab khiav 100% hauv koj lub tshuab. Tsis muaj ntaub ntawv, kos npe, lossis daim nqi tawm ntawm koj lub tshuab.",
   "Install": "Nruab",
   "Install on Chromebook": "Nruab rau Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Khaws rau Phau Ntawv Fapiao",
   "Language pack unavailable offline": "Cov pob lus tsis muaj thaum offline",
   "Interface Languages": "Cov Hom Lus Ntawm Lub Tshuab",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Qhib lossis tsim ib daim PDF ua ntej",
+  "Open or create a document first": "Qhib lossis tsim ib daim ntawv ua ntej",
+  "No grading marks to save": "Tsis muaj cim qhab nia kom khaws",
+  "Saved Red-Pen marks into PDF": "Khaws cov cim cwj mem liab rau hauv PDF lawm",
+  "Enter custom stamp text": "Ntaus cov ntawv rau lub cim tshwj xeeb",
+  "No marks to undo on this page": "Tsis muaj cim rov qab ntawm nplooj ntawv no",
+  "No marks to clear on this page": "Tsis muaj cim tshem tawm ntawm nplooj ntawv no",
+  "Clear all Red-Pen marks on this page?": "Tshem tag nrho cov cim cwj mem liab ntawm nplooj ntawv no?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Cov cim tsis tau khaws raug tshem tom qab hloov nplooj ntawv",
+  "Unable to modify PDF": "Tsis tuaj yeem hloov PDF",
+  "Please wait for the current operation to finish": "Thov tos kom txog thaum lub luag haujlwm tam sim no tiav",
+  "You have unsaved changes. Discard them and open a new document?": "Koj muaj kev hloov tsis tau khaws. Tso tseg thiab qhib daim ntawv tshiab?",
+  "Converted OFD to editable PDF": "Hloov OFD mus ua PDF kho tau lawm",
+  "Clear all invoices from the Fapiao Ledger?": "Tshem tag nrho cov ntawv them nqi hauv Fapiao Ledger?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Cim IB tab tom siv: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Cim tab tom siv: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Ntaus thwj "${m[1]}" lawm`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Ntaus thwj ${m[1]} lawm`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Txheej txheem qhab nia: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Lub cim npaj txhij: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Khaws cov cim tsis tau: ${t(m[1].trim(), 'hmn')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} qhab nias)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Xaiv cia li • siv ${m[1]} zaug`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Pin "${m[1]}" rau Phiaj Tswj lawm`;

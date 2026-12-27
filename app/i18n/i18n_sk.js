@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Slovak (Slovenčina) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Slovak (Slovenčina) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Outline": "Osnova",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konvertovať OFD na PDF a uložiť",
   "About PDF-OFD Pro": "O PDF-OFD Pro",
   "Runtime Environment": "Behové prostredie",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 jazykov · PDF a OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 jazykov · PDF a OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Začnite otvorením súboru PDF, OFD, XML e-Fapiao alebo vytvorením prázdneho PDF.",
   "Page scrubber": "Posuvník strán",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Otvorte alebo vytvorte PDF na zmenu poradia, otočenie, duplikovanie, odstránenie alebo extrahovanie strán.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Text extrahovaný z aktuálnej strany:",
   "OCR text will appear here…": "Text OCR sa zobrazí tu…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokálne · 108 jazykov · Žiadne nahrávanie do cloudu",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokálne · 108 jazykov · Žiadne nahrávanie do cloudu",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Všetko prezeranie PDF, správa strán, podpisovanie, hodnotenie červeným perom, dekódovanie OFD, účtovníctvo e-Fapiao, čítanie nahlas a OCR v zariadení bežia 100% lokálne. Žiadne dokumenty, podpisy ani faktúry nikdy neopustia vaše zariadenie.",
   "Install": "Inštalovať",
   "Install on Chromebook": "Inštalovať na Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Uložiť do evidencie Fapiao",
   "Language pack unavailable offline": "Jazykový balík nie je dostupný offline",
   "Interface Languages": "Jazyky rozhrania",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Najprv otvorte alebo vytvorte PDF",
+  "Open or create a document first": "Najprv otvorte alebo vytvorte dokument",
+  "No grading marks to save": "Žiadne hodnotiace značky na uloženie",
+  "Saved Red-Pen marks into PDF": "Značky červeným perom uložené do PDF",
+  "Enter custom stamp text": "Zadajte vlastný text pečiatky",
+  "No marks to undo on this page": "Na tejto strane nie sú žiadne značky na vrátenie späť",
+  "No marks to clear on this page": "Na tejto strane nie sú žiadne značky na vymazanie",
+  "Clear all Red-Pen marks on this page?": "Vymazať všetky značky červeným perom na tejto strane?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Neuložené značky boli po zmene strán vymazané",
+  "Unable to modify PDF": "PDF sa nepodarilo upraviť",
+  "Please wait for the current operation to finish": "Počkajte na dokončenie aktuálnej operácie",
+  "You have unsaved changes. Discard them and open a new document?": "Máte neuložené zmeny. Zahodiť ich a otvoriť nový dokument?",
+  "Converted OFD to editable PDF": "OFD skonvertované na upraviteľné PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Vymazať všetky faktúry z evidencie Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -760,6 +775,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktívne IB hodnotenie: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktívna značka: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Opečiatkované „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Opečiatkované „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Hodnotiaci systém: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Pečiatka pripravená: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Nepodarilo sa uložiť značky: ${t(m[1].trim(), 'sk')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${skCount(m[1], 'značka', 'značky', 'značiek')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatický výber • ${m[1]} ${skCount(m[1], 'použitie', 'použitia', 'použití')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ pripnuté na nástenku`;

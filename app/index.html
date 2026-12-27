@@ -185,7 +185,7 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                 <span>100% Local · Zero Cloud Uploads</span>
               </div>
-              <div class="muted">v1.5.2 · 108 Languages · PDF &amp; OFD</div>
+              <div class="muted">v1.5.3 · 108 Languages · PDF &amp; OFD</div>
               <div id="chromeosOfflinePill" class="chromeos-offline-pill" data-no-i18n="true">100% Local · Chromebook Offline App</div>
             </div>
             <button class="btn btn-sm" id="btnOpenAbout">About</button>
@@ -255,7 +255,7 @@
 
         <div class="search-bar" id="viewerSearchBar" hidden>
           <input type="search" id="viewerSearchInput" placeholder="Find text in PDF…" aria-label="Find text in PDF" />
-          <span class="muted" id="viewerSearchCount" data-no-i18n="true">0/0</span>
+          <span class="muted" id="viewerSearchCount" dir="ltr" data-no-i18n="true">0/0</span>
           <button class="btn btn-sm" id="btnSearchPrev" title="Previous">‹</button>
           <button class="btn btn-sm" id="btnSearchNext" title="Next">›</button>
           <button class="btn btn-sm" id="btnSearchClose" title="Close">✕</button>
@@ -290,7 +290,7 @@
 
         <div class="page-nav-bar" id="viewerPageNav">
           <button class="btn btn-sm" id="btnPrevPage" title="Previous Page" aria-label="Previous Page">‹</button>
-          <span class="page-counter" id="pageCounter" data-no-i18n="true">0 / 0</span>
+          <span class="page-counter" id="pageCounter" dir="ltr" data-no-i18n="true">0 / 0</span>
           <input type="range" class="page-scrubber" id="pageScrubber" min="1" max="1" value="1" aria-label="Page scrubber" />
           <button class="btn btn-sm" id="btnNextPage" title="Next Page" aria-label="Next Page">›</button>
         </div>
@@ -371,36 +371,36 @@
       <!-- 5. GRADE TAB (Red-Pen Studio) -->
       <section class="tab-view" id="view-grade" data-view="grade">
         <div class="grade-strip">
-          <button class="chip-btn active" data-grade-tool="stamp">Stamp</button>
-          <button class="chip-btn" data-grade-tool="pen">Red Pen</button>
-          <button class="chip-btn" data-grade-tool="highlight">Highlight</button>
-          <button class="chip-btn" data-grade-tool="pan" id="btnGradePan">Pan</button>
-          <button class="chip-btn" data-grade-style="badge" id="btnStyleBadge">Badge</button>
-          <button class="chip-btn" data-grade-style="outline" id="btnStyleOutline">Outline</button>
-          <button class="chip-btn" data-grade-style="plain" id="btnStylePlain">Plain</button>
-          <button class="chip-btn" id="btnGradeUndo">Undo</button>
-          <button class="chip-btn" id="btnGradeClear">Clear</button>
-          <button class="btn btn-sm btn-ok" id="btnGradeSave">Save Marks to PDF</button>
+          <button type="button" class="chip-btn active" data-grade-tool="stamp" aria-pressed="true">Stamp</button>
+          <button type="button" class="chip-btn" data-grade-tool="pen" aria-pressed="false">Red Pen</button>
+          <button type="button" class="chip-btn" data-grade-tool="highlight" aria-pressed="false">Highlight</button>
+          <button type="button" class="chip-btn" data-grade-tool="pan" id="btnGradePan" aria-pressed="false">Pan</button>
+          <button type="button" class="chip-btn active" data-grade-style="badge" id="btnStyleBadge" aria-pressed="true">Badge</button>
+          <button type="button" class="chip-btn" data-grade-style="outline" id="btnStyleOutline" aria-pressed="false">Outline</button>
+          <button type="button" class="chip-btn" data-grade-style="plain" id="btnStylePlain" aria-pressed="false">Plain</button>
+          <button type="button" class="chip-btn" id="btnGradeUndo">Undo</button>
+          <button type="button" class="chip-btn" id="btnGradeClear">Clear</button>
+          <button type="button" class="btn btn-sm btn-ok" id="btnGradeSave">Save Marks to PDF</button>
         </div>
 
         <div class="grade-strip" id="gradeStampsBar">
-          <button class="chip-btn active" data-grade-curr="ib" data-no-i18n="true">IB</button>
-          <button class="chip-btn" data-grade-curr="alevel" data-no-i18n="true">A-Levels</button>
-          <button class="chip-btn" data-grade-curr="ap" data-no-i18n="true">AP</button>
+          <button type="button" class="chip-btn active" data-grade-curr="ib" aria-pressed="true" data-no-i18n="true">IB</button>
+          <button type="button" class="chip-btn" data-grade-curr="alevel" aria-pressed="false" data-no-i18n="true">A-Levels</button>
+          <button type="button" class="chip-btn" data-grade-curr="ap" aria-pressed="false" data-no-i18n="true">AP</button>
           <span style="width:1px;height:22px;background:var(--border-strong);flex-shrink:0;" aria-hidden="true"></span>
-          <div id="gradeStampChips" style="display:inline-flex;align-items:center;gap:6px;">
-            <button class="stamp-chip active" data-stamp="+1" data-no-i18n="true">+1</button>
-            <button class="stamp-chip" data-stamp="+2" data-no-i18n="true">+2</button>
-            <button class="stamp-chip" data-stamp="+3" data-no-i18n="true">+3</button>
-            <button class="stamp-chip" data-stamp="+4" data-no-i18n="true">+4</button>
-            <button class="stamp-chip" data-stamp="1/2" data-no-i18n="true">1/2</button>
-            <button class="stamp-chip" data-stamp="✓" data-no-i18n="true">✓</button>
-            <button class="stamp-chip" data-stamp="✗" data-no-i18n="true">✗</button>
-            <button class="stamp-chip" data-stamp="?" data-no-i18n="true">?</button>
-            <button class="stamp-chip" data-stamp="EVALUATE +4" data-no-i18n="true">EVALUATE +4</button>
+          <div id="gradeStampChips" style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button type="button" class="stamp-chip active" data-stamp="+1" dir="ltr" aria-pressed="true" data-no-i18n="true">+1</button>
+            <button type="button" class="stamp-chip" data-stamp="+2" dir="ltr" aria-pressed="false" data-no-i18n="true">+2</button>
+            <button type="button" class="stamp-chip" data-stamp="+3" dir="ltr" aria-pressed="false" data-no-i18n="true">+3</button>
+            <button type="button" class="stamp-chip" data-stamp="+4" dir="ltr" aria-pressed="false" data-no-i18n="true">+4</button>
+            <button type="button" class="stamp-chip" data-stamp="1/2" dir="ltr" aria-pressed="false" data-no-i18n="true">1/2</button>
+            <button type="button" class="stamp-chip" data-stamp="✓" dir="ltr" aria-pressed="false" data-no-i18n="true">✓</button>
+            <button type="button" class="stamp-chip" data-stamp="✗" dir="ltr" aria-pressed="false" data-no-i18n="true">✗</button>
+            <button type="button" class="stamp-chip" data-stamp="?" dir="ltr" aria-pressed="false" data-no-i18n="true">?</button>
+            <button type="button" class="stamp-chip" data-stamp="EVALUATE +4" dir="ltr" aria-pressed="false" data-no-i18n="true">EVALUATE +4</button>
           </div>
-          <input type="text" id="customStampInput" placeholder="Custom…" aria-label="Custom stamp text" style="width:110px;height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-chrome);" />
-          <button class="chip-btn" id="btnUseCustomStamp">Use</button>
+          <input type="text" id="customStampInput" placeholder="Custom…" aria-label="Custom stamp text" style="width:110px;height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-chrome);flex-shrink:0;" />
+          <button type="button" class="chip-btn" id="btnUseCustomStamp">Use</button>
         </div>
 
         <div class="grade-strip" style="justify-content:space-between;">
@@ -409,11 +409,11 @@
             <span>|</span>
             <span>Doc: <strong id="gradeDocTotal" data-no-i18n="true">0</strong></span>
           </div>
-          <div class="row-wrap">
-            <button class="btn btn-sm btn-danger" id="btnStampTotal">Stamp Total</button>
-            <button class="btn btn-sm" id="btnGradePrevPg">‹</button>
-            <span class="muted" id="gradePageLabel" data-no-i18n="true">1 / 1</span>
-            <button class="btn btn-sm" id="btnGradeNextPg">›</button>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;flex-shrink:0;">
+            <button type="button" class="btn btn-sm btn-danger" id="btnStampTotal">Stamp Total</button>
+            <button type="button" class="btn btn-sm" id="btnGradePrevPg">‹</button>
+            <span class="muted" id="gradePageLabel" dir="ltr" data-no-i18n="true">1 / 1</span>
+            <button type="button" class="btn btn-sm" id="btnGradeNextPg">›</button>
           </div>
         </div>
 
@@ -459,7 +459,7 @@
               </div>
               <div class="ledger-stat">
                 <div class="fapiao-label">Subtotal / Tax</div>
-                <div class="fapiao-val" id="ledgerSubTax" data-no-i18n="true">¥0.00 / ¥0.00</div>
+                <div class="fapiao-val" id="ledgerSubTax" dir="ltr" data-no-i18n="true">¥0.00 / ¥0.00</div>
               </div>
               <div class="ledger-stat">
                 <div class="fapiao-label">Total</div>
@@ -623,7 +623,7 @@
           <img src="./logo-128.png" alt="PDF-OFD Pro" style="width:48px;height:48px;border-radius:10px;" />
           <div>
             <div id="aboutAppTitle" style="font-size:16px;font-weight:700;" data-no-i18n="true">PDF-OFD Pro for Chromebook (ChromeOS)</div>
-            <div class="muted">v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads</div>
+            <div class="muted">v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads</div>
           </div>
         </div>
         <p class="muted">All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and local PDF/OFD text extraction run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.</p>

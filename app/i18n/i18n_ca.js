@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Catalan (Català) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Catalan (Català) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menú",
   "Outline": "Contorn",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Converteix OFD a PDF i desa",
   "About PDF-OFD Pro": "Quant a PDF-OFD Pro",
   "Runtime Environment": "Entorn d'execució",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 idiomes · PDF i OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 idiomes · PDF i OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Obre un PDF, OFD, XML e-Fapiao o crea un PDF en blanc per començar.",
   "Page scrubber": "Control lliscant de pàgina",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Obre o crea un PDF per reordenar, girar, duplicar, eliminar o extreure pàgines.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Text extret de la pàgina actual:",
   "OCR text will appear here…": "El text OCR apareixerà aquí…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mòbil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% local · 108 idiomes · Zero càrregues al núvol",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% local · 108 idiomes · Zero càrregues al núvol",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Tota la visualització de PDF, organització de pàgines, signatura, correcció amb bolígraf vermell, descodificació OFD, comptabilitat e-Fapiao, lectura en veu alta i OCR al dispositiu funcionen 100% localment. Cap document, signatura o factura surt mai del teu dispositiu.",
   "Install": "Instal·la",
   "Install on Chromebook": "Instal·la a Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Desa al registre Fapiao",
   "Language pack unavailable offline": "Paquet d'idioma no disponible sense connexió",
   "Interface Languages": "Idiomes de la interfície",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Obre o crea primer un PDF",
+  "Open or create a document first": "Obre o crea primer un document",
+  "No grading marks to save": "No hi ha marques de qualificació per desar",
+  "Saved Red-Pen marks into PDF": "Marques de bolígraf vermell desades al PDF",
+  "Enter custom stamp text": "Introdueix el text del segell personalitzat",
+  "No marks to undo on this page": "No hi ha marques per desfer en aquesta pàgina",
+  "No marks to clear on this page": "No hi ha marques per esborrar en aquesta pàgina",
+  "Clear all Red-Pen marks on this page?": "Vols esborrar totes les marques de bolígraf vermell d'aquesta pàgina?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Les marques no desades s'han esborrat després de reordenar o suprimir pàgines",
+  "Unable to modify PDF": "No s'ha pogut modificar el PDF",
+  "Please wait for the current operation to finish": "Espera que acabi l'operació actual",
+  "You have unsaved changes. Discard them and open a new document?": "Tens canvis sense desar. Vols descartar-los i obrir un document nou?",
+  "Converted OFD to editable PDF": "OFD convertit a PDF editable",
+  "Clear all invoices from the Fapiao Ledger?": "Vols esborrar totes les factures del registre Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -755,6 +770,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Marca IB activa: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marca activa: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Segellat «${m[1]}»`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Segellat ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistema de qualificació: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Segell llest: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Error en desar les marques: ${t(m[1].trim(), 'ca')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${caPlural(m[1], 'marca', 'marques')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Selecció automàtica • ${m[1]} ${caPlural(m[1], 'ús', 'usos')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» fixat al tauler`;

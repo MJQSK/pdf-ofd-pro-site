@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Lao (ລາວ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Lao (ລາວ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "ເມນູ",
   "Home & Recent Files": "ໜ້າຫຼັກ ແລະ ໄຟລ໌ຫຼ້າສຸດ",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "ແປງ OFD ເປັນ PDF ແລະ ບັນທຶກ",
   "About PDF-OFD Pro": "ກ່ຽວກັບ PDF-OFD Pro",
   "Runtime Environment": "ສະພາບແວດລ້ອມການເຮັດວຽກ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ພາສາ · PDF ແລະ OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ພາສາ · PDF ແລະ OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "ເປີດ PDF, OFD, e-Fapiao XML ຫຼື ສ້າງ PDF ຫວ່າງເພື່ອເລີ່ມຕົ້ນ.",
   "Page scrubber": "ແຖບເລື່ອນໜ້າ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "ເປີດ ຫຼື ສ້າງ PDF ເພື່ອຈັດລຽງ, ໝຸນ, ສຳເນົາ, ລຶບ ຫຼື ແຍກໜ້າ.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "ຂໍ້ຄວາມທີ່ດຶງມາຈາກໜ້າປັດຈຸບັນ:",
   "OCR text will appear here…": "ຂໍ້ຄວາມ OCR ຈະປາກົດຢູ່ທີ່ນີ້…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ມືຖື",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · ໃນເຄື່ອງ 100% · 108 ພາສາ · ບໍ່ມີການອັບໂຫຼດຄລາວ",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · ໃນເຄື່ອງ 100% · 108 ພາສາ · ບໍ່ມີການອັບໂຫຼດຄລາວ",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "ການເບິ່ງ PDF, ຈັດການໜ້າ, ເຊັນຊື່, ໃຫ້ຄະແນນປາກກາແດງ, ຖອດລະຫັດ OFD, ບັນຊີ e-Fapiao, ອ່ານອອກສຽງ ແລະ OCR ໃນອຸປະກອນເຮັດວຽກ 100% ໃນເຄື່ອງຂອງທ່ານ. ບໍ່ມີເອກະສານ, ລາຍເຊັນ ຫຼື ໃບເກັບເງິນອອກຈາກອຸປະກອນຂອງທ່ານ.",
   "Install": "ຕິດຕັ້ງ",
   "Install on Chromebook": "ຕິດຕັ້ງໃນ Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "ບັນທຶກລົງບັນຊີ Fapiao",
   "Language pack unavailable offline": "ຊຸດພາສາບໍ່ສາມາດໃຊ້ໄດ້ໃນໂໝດອອບໄລນ໌",
   "Interface Languages": "ພາສາສ່ວນຕິດຕໍ່",
+  "OFD": "OFD",
+  "Open or create a PDF first": "ກະລຸນາເປີດ ຫຼື ສ້າງ PDF ກ່ອນ",
+  "Open or create a document first": "ກະລຸນາເປີດ ຫຼື ສ້າງເອກະສານກ່ອນ",
+  "No grading marks to save": "ບໍ່ມີເຄື່ອງໝາຍໃຫ້ຄະແນນທີ່ຈະບັນທຶກ",
+  "Saved Red-Pen marks into PDF": "ບັນທຶກເຄື່ອງໝາຍປາກກາແດງໃສ່ PDF ແລ້ວ",
+  "Enter custom stamp text": "ປ້ອນຂໍ້ຄວາມຕາປະທັບແບບກຳນົດເອງ",
+  "No marks to undo on this page": "ບໍ່ມີເຄື່ອງໝາຍໃຫ້ຍົກເລີກໃນໜ້ານີ້",
+  "No marks to clear on this page": "ບໍ່ມີເຄື່ອງໝາຍໃຫ້ລ້າງໃນໜ້ານີ້",
+  "Clear all Red-Pen marks on this page?": "ລ້າງເຄື່ອງໝາຍປາກກາແດງທັງໝົດໃນໜ້ານີ້ບໍ?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "ລ້າງເຄື່ອງໝາຍທີ່ບໍ່ໄດ້ບັນທຶກແລ້ວຫຼັງປ່ຽນໜ້າ",
+  "Unable to modify PDF": "ບໍ່ສາມາດແກ້ໄຂ PDF ໄດ້",
+  "Please wait for the current operation to finish": "ກະລຸນາລໍຖ້າໃຫ້ການດຳເນີນການປັດຈຸບັນສຳເລັດ",
+  "You have unsaved changes. Discard them and open a new document?": "ທ່ານມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ. ຍົກເລີກ ແລະ ເປີດເອກະສານໃໝ່ບໍ?",
+  "Converted OFD to editable PDF": "ແປງ OFD ເປັນ PDF ທີ່ແກ້ໄຂໄດ້ແລ້ວ",
+  "Clear all invoices from the Fapiao Ledger?": "ລ້າງໃບເກັບເງິນທັງໝົດອອກຈາກບັນຊີ Fapiao ບໍ?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `ຄະແນນ IB ທີ່ເລືອກ: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `ເຄື່ອງໝາຍທີ່ເລືອກ: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `ປະທັບ "${m[1]}" ແລ້ວ`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `ປະທັບ ${m[1]} ແລ້ວ`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `ລະບົບການໃຫ້ຄະແນນ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `ຕາປະທັບພ້ອມແລ້ວ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `ບັນທຶກເຄື່ອງໝາຍບໍ່ສຳເລັດ: ${t(m[1].trim(), 'lo')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ຄະແນນ)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `ຄັດສັນອັດຕະໂນມັດ • ໃຊ້ແລ້ວ ${m[1]} ຄັ້ງ`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `ປັກໝຸດ "${m[1]}" ໄວ້ທີ່ແຜງຄວບຄຸມແລ້ວ`;

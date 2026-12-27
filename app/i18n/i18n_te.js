@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Telugu (తెలుగు) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Telugu (తెలుగు) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "మెనూ",
   "Home & Recent Files": "హోమ్ & ఇటీవలి ఫైల్‌లు",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFDని PDFగా మార్చి సేవ్ చేయండి",
   "About PDF-OFD Pro": "PDF-OFD Pro గురించి",
   "Runtime Environment": "రన్‌టైమ్ పర్యావరణం",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 భాషలు · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 భాషలు · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "ప్రారంభించడానికి PDF, OFD, e-Fapiao XML తెరవండి లేదా ఖాళీ PDF సృష్టించండి.",
   "Page scrubber": "పేజీ స్లైడర్",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "పేజీలను క్రమబద్ధీకరించడానికి, తిప్పడానికి, నకిలీ చేయడానికి, తొలగించడానికి లేదా వేరు చేయడానికి PDF తెరవండి లేదా సృష్టించండి.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "ప్రస్తుత పేజీ నుండి సేకరించిన టెక్స్ట్:",
   "OCR text will appear here…": "OCR టెక్స్ట్ ఇక్కడ కనిపిస్తుంది…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro మొబైల్",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% స్థానికం · 108 భాషలు · క్లౌడ్ అప్‌లోడ్‌లు లేవు",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% స్థానికం · 108 భాషలు · క్లౌడ్ అప్‌లోడ్‌లు లేవు",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "అన్ని PDF వీక్షణ, పేజీ నిర్వహణ, సంతకం, ఎరుపు పెన్ మూల్యాంకనం, OFD డీకోడింగ్, e-Fapiao ఖాతా లెక్కింపు, బిగ్గరగా చదవడం మరియు పరికర OCR మీ పరికరంలో 100% స్థానికంగా నడుస్తాయి. ఏ పత్రాలు, సంతకాలు లేదా ఇన్‌వాయిస్‌లు మీ పరికరం నుండి బయటకు వెళ్ళవు.",
   "Install": "ఇన్‌స్టాల్ చేయండి",
   "Install on Chromebook": "Chromebookలో ఇన్‌స్టాల్ చేయండి",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao ఖాతాలో సేవ్ చేయండి",
   "Language pack unavailable offline": "ఆఫ్‌లైన్‌లో భాషా ప్యాక్ అందుబాటులో లేదు",
   "Interface Languages": "ఇంటర్‌ఫేస్ భాషలు",
+  "OFD": "OFD",
+  "Open or create a PDF first": "ముందుగా PDFని తెరవండి లేదా సృష్టించండి",
+  "Open or create a document first": "ముందుగా డాక్యుమెంట్‌ను తెరవండి లేదా సృష్టించండి",
+  "No grading marks to save": "సేవ్ చేయడానికి గ్రేడింగ్ గుర్తులు లేవు",
+  "Saved Red-Pen marks into PDF": "ఎరుపు పెన్ గుర్తులు PDFలో సేవ్ చేయబడ్డాయి",
+  "Enter custom stamp text": "కస్టమ్ స్టాంప్ వచనాన్ని నమోదు చేయండి",
+  "No marks to undo on this page": "ఈ పేజీలో అన్డూ చేయడానికి గుర్తులు లేవు",
+  "No marks to clear on this page": "ఈ పేజీలో క్లియర్ చేయడానికి గుర్తులు లేవు",
+  "Clear all Red-Pen marks on this page?": "ఈ పేజీలోని అన్ని ఎరుపు పెన్ గుర్తులను క్లియర్ చేయాలా?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "పేజీల మార్పు తర్వాత సేవ్ చేయని గుర్తులు క్లియర్ చేయబడ్డాయి",
+  "Unable to modify PDF": "PDFని సవరించడం సాధ్యం కాలేదు",
+  "Please wait for the current operation to finish": "దయచేసి ప్రస్తుత ప్రక్రియ పూర్తయ్యే వరకు వేచి ఉండండి",
+  "You have unsaved changes. Discard them and open a new document?": "సేవ్ చేయని మార్పులు ఉన్నాయి. వాటిని విస్మరించి కొత్త డాక్యుమెంట్ తెరవాలా?",
+  "Converted OFD to editable PDF": "OFD సవరించదగిన PDFగా మార్చబడింది",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao లెడ్జర్ నుండి అన్ని ఇన్‌వాయిస్‌లను క్లియర్ చేయాలా?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `సక్రియ IB మార్కు: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `సక్రియ మార్కు: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" స్టాంప్ చేయబడింది`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} స్టాంప్ చేయబడింది`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `గ్రేడింగ్ విధానం: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `స్టాంప్ సిద్ధంగా ఉంది: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `గుర్తులను సేవ్ చేయడం విఫలమైంది: ${t(m[1].trim(), 'te')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'మార్కు' : 'మార్కులు'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `ఆటో-ఎంపిక • ${m[1]} ${Number(m[1]) === 1 ? 'వినియోగం' : 'వినియోగాలు'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" డాష్‌బోర్డ్‌కు పిన్ చేయబడింది`;

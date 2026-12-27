@@ -456,13 +456,13 @@ select.btn-sm,
 }
 
 .btn-ok {
-  background: var(--ok);
+  background: #047857;
   border-color: transparent;
   color: #ffffff;
 }
 
 .btn-danger {
-  background: var(--danger);
+  background: #b91c1c;
   border-color: transparent;
   color: #ffffff;
 }
@@ -1058,7 +1058,7 @@ select.btn-sm,
 }
 
 body.light .stamp-chip {
-  color: #b91c1c;
+  color: #991b1b;
   background: rgba(220, 38, 38, 0.10);
 }
 

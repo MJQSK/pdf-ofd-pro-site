@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Māori (Te Reo Māori) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Māori (Te Reo Māori) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Tahua",
   "Outline": "Taitapa",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Huri OFD ki te PDF ka Tiaki",
   "About PDF-OFD Pro": "Mō PDF-OFD Pro",
   "Runtime Environment": "Taiao Whakahaere",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Reo · PDF me OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Reo · PDF me OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Whakatuwheratia he PDF, OFD, e-Fapiao XML, waihangahia rānei he PDF wātea hei tīmata.",
   "Page scrubber": "Kairēti whārangi",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Whakatuwhera, waihanga rānei i tētahi PDF hei raupapa anō, huri, tārua, muku, tango rānei i ngā whārangi.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Kupu i tangohia mai i te whārangi onāianei:",
   "OCR text will appear here…": "Ka puta te kupu OCR ki konei…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Pūkoro",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Paetata · 108 Reo · Kāore he Tuku Kapua",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Paetata · 108 Reo · Kāore he Tuku Kapua",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ka mahi paetata 100% ki tō pūrere ngā tirohanga PDF, whakarite whārangi, waitohu, māka pene whero, wetewaehere OFD, kaute e-Fapiao, Pānui Reo Nui, me te OCR pūrere. Kāore he tuhinga, waitohu, nama rānei e wehe atu i tō pūrere.",
   "Install": "Tāuta",
   "Install on Chromebook": "Tāuta ki runga Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Tiaki ki te Rēhita Fapiao",
   "Language pack unavailable offline": "Kāore te pōkai reo i te wātea tuimotu",
   "Interface Languages": "Ngā Reo Atanga",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Tuwhera, waihanga rānei i tētahi PDF i te tuatahi",
+  "Open or create a document first": "Tuwhera, waihanga rānei i tētahi tuhinga i te tuatahi",
+  "No grading marks to save": "Kāore he tohu māka hei tiaki",
+  "Saved Red-Pen marks into PDF": "Kua tiakina ngā tohu pene whero ki te PDF",
+  "Enter custom stamp text": "Tāuruhia he kupu tānga ritenga",
+  "No marks to undo on this page": "Kāore he tohu hei wetewete i tēnei whārangi",
+  "No marks to clear on this page": "Kāore he tohu hei ūkui i tēnei whārangi",
+  "Clear all Red-Pen marks on this page?": "Ūkui i ngā tohu pene whero katoa i tēnei whārangi?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Kua ūkuia ngā tohu kāore i tiakina whai muri i te huringa whārangi",
+  "Unable to modify PDF": "Kāore e taea te whakarerekē i te PDF",
+  "Please wait for the current operation to finish": "Taihoa kia oti te mahi o nāianei",
+  "You have unsaved changes. Discard them and open a new document?": "He huringa kāore anō kia tiakina. Maka atu ka huaki tuhinga hou?",
+  "Converted OFD to editable PDF": "Kua hurihia te OFD hei PDF taea te whakatika",
+  "Clear all invoices from the Fapiao Ledger?": "Ūkui i ngā nama katoa i te rēhita Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Māka IB hohe: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Māka hohe: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Kua hītapahia "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Kua hītapahia ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Pūnaha māka: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Kua reri te tānga: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `I rahua te tiaki tohu: ${t(m[1].trim(), 'mi')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ngā māka)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Kua tīpako aunoa • ${m[1]} ngā whakamahinga`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Kua pinihia "${m[1]}" ki te Papatohu`;

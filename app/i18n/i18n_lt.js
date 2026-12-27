@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Lithuanian (Lietuvių) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Lithuanian (Lietuvių) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Meniu",
   "Outline": "Kontūras",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konvertuoti OFD į PDF ir išsaugoti",
   "About PDF-OFD Pro": "Apie PDF-OFD Pro",
   "Runtime Environment": "Vykdymo aplinka",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 kalbos · PDF ir OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 kalbos · PDF ir OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Norėdami pradėti, atidarykite PDF, OFD, e-Fapiao XML arba sukurkite tuščią PDF.",
   "Page scrubber": "Puslapių slankiklis",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Atidarykite arba sukurkite PDF, kad galėtumėte pertvarkyti, pasukti, dubliuoti, ištrinti ar išgauti puslapius.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Tekstas, išgautas iš dabartinio puslapio:",
   "OCR text will appear here…": "OCR tekstas atsiras čia…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobilus",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokaliai · 108 kalbos · Jokio įkėlimo į debesį",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokaliai · 108 kalbos · Jokio įkėlimo į debesį",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Visa PDF peržiūra, puslapių tvarkymas, pasirašymas, vertinimas raudonu rašikliu, OFD dekodavimas, e-Fapiao apskaita, skaitymas garsiai ir OCR įrenginyje veikia 100% lokaliai jūsų įrenginyje. Jokie dokumentai, parašai ar sąskaitos niekada nepalieka jūsų įrenginio.",
   "Install": "Įdiegti",
   "Install on Chromebook": "Įdiegti Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Išsaugoti Fapiao žurnale",
   "Language pack unavailable offline": "Kalbos paketas nepasiekiamas neprisijungus",
   "Interface Languages": "Sąsajos kalbos",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Pirmiausia atidarykite arba sukurkite PDF",
+  "Open or create a document first": "Pirmiausia atidarykite arba sukurkite dokumentą",
+  "No grading marks to save": "Nėra vertinimo žymų, kurias būtų galima išsaugoti",
+  "Saved Red-Pen marks into PDF": "Raudono rašiklio žymos išsaugotos PDF faile",
+  "Enter custom stamp text": "Įveskite pasirinktinio antspaudo tekstą",
+  "No marks to undo on this page": "Šiame puslapyje nėra žymų, kurias būtų galima atšaukti",
+  "No marks to clear on this page": "Šiame puslapyje nėra žymų, kurias būtų galima išvalyti",
+  "Clear all Red-Pen marks on this page?": "Išvalyti visas raudono rašiklio žymas šiame puslapyje?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Neišsaugotos žymos išvalytos pakeitus puslapius",
+  "Unable to modify PDF": "Nepavyko pakeisti PDF",
+  "Please wait for the current operation to finish": "Palaukite, kol baigsis dabartinė operacija",
+  "You have unsaved changes. Discard them and open a new document?": "Turite neišsaugotų pakeitimų. Atmesti juos ir atidaryti naują dokumentą?",
+  "Converted OFD to editable PDF": "OFD konvertuotas į redaguojamą PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Išvalyti visas sąskaitas iš Fapiao žurnalo?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -762,6 +777,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktyvus IB įvertinimas: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktyvi žyma: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Uždėtas antspaudas „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Uždėtas antspaudas „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Vertinimo sistema: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Antspaudas paruoštas: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Nepavyko išsaugoti žymų: ${t(m[1].trim(), 'lt')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${ltCount(m[1], 'žyma', 'žymos', 'žymų')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatinė atranka • ${m[1]} ${ltCount(m[1], 'kartas', 'kartai', 'kartų')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ prisegta prie skydelio`;

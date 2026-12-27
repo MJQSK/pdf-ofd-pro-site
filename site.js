@@ -13,8 +13,8 @@
   };
   var LANG_META = {
     'en': { short: 'EN', label: 'English', en: 'English' },
-    'zh-Hans': { short: '简体', label: '简体中文', en: 'Chinese Simplified', aliases: 'mandarin zhongwen putonghua cn china' },
-    'zh-Hant': { short: '繁體', label: '繁體中文', en: 'Chinese Traditional', aliases: 'mandarin zhongwen tw taiwan' },
+    'zh-Hans': { short: '简体', label: '简体中文', en: 'Chinese Simplified', aliases: 'mandarin zhongwen putonghua jianti' },
+    'zh-Hant': { short: '繁體', label: '繁體中文', en: 'Chinese Traditional', aliases: 'mandarin zhongwen fantizi fanti' },
     'yue': { short: '粵', label: '粵語', en: 'Cantonese', aliases: 'chinese yueyu guangdonghua' },
     'es': { short: 'ES', label: 'Español', en: 'Spanish', aliases: 'castellano espanol' },
     'pt': { short: 'PT', label: 'Português', en: 'Portuguese', aliases: 'portugues brazil brasil' },
@@ -149,7 +149,7 @@
     },
     grade: {
       title: 'Red-Pen Grading & 9 Subject Banks',
-      sub: 'Running score tallies, rubric stamps & IB terms',
+      sub: 'Toggleable IB, A-Levels & AP panels (IB default) · running tallies',
       badge: 'EVALUATE +4 ✓',
       rows: [
         ['Math & Logic', '∑ ∫ ∂ ∞ ≠ ≤ ≥ ∀ ∃ ∈ ⇒'],
@@ -420,7 +420,7 @@
     var p = new Promise(function (resolve) {
       var settled = false;
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=152i';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=153';
       s.async = true;
       var finish = function (pack) {
         if (settled) return;
@@ -641,7 +641,7 @@
     } else if (isMobile) {
       clearAllRec();
       if (heroBtn) {
-        heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.2';
+        heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.3';
         heroBtn.setAttribute('href', '#downloads');
       }
       if (heroSec) {
@@ -687,7 +687,7 @@
     } else if (!isMac) {
       clearAllRec();
       if (heroBtn) {
-        heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.2';
+        heroBtn.textContent = strings.dl_heading || enOriginals.dl_heading || 'Download PDF-OFD Pro v1.5.3';
         heroBtn.setAttribute('href', '#downloads');
       }
       if (heroSec) {

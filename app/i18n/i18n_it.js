@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Italian (Italiano) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Italian (Italiano) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Home e file recenti",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Converti OFD in PDF e salva",
   "About PDF-OFD Pro": "Informazioni su PDF-OFD Pro",
   "Runtime Environment": "Ambiente di esecuzione",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 lingue · PDF e OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 lingue · PDF e OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Apri un PDF, OFD, XML e-Fapiao o crea un PDF vuoto per iniziare.",
   "Page scrubber": "Barra di scorrimento pagine",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Apri o crea un PDF per riordinare, ruotare, duplicare, eliminare o estrarre pagine.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Testo estratto dalla pagina corrente:",
   "OCR text will appear here…": "Il testo OCR apparirà qui…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% locale · 108 lingue · Zero caricamenti cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% locale · 108 lingue · Zero caricamenti cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Visualizzazione PDF, organizzazione pagine, firma, correzione con penna rossa, decodifica OFD, registro e-Fapiao, lettura ad alta voce e OCR sul dispositivo funzionano al 100% localmente. Nessun documento, firma o fattura lascia mai il tuo dispositivo.",
   "Install": "Installa",
   "Install on Chromebook": "Installa su Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Salva nel registro Fapiao",
   "Language pack unavailable offline": "Pacchetto lingua non disponibile offline",
   "Interface Languages": "Lingue dell'interfaccia",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Apri o crea prima un PDF",
+  "Open or create a document first": "Apri o crea prima un documento",
+  "No grading marks to save": "Nessun segno di valutazione da salvare",
+  "Saved Red-Pen marks into PDF": "Segni a penna rossa salvati nel PDF",
+  "Enter custom stamp text": "Inserisci il testo del timbro personalizzato",
+  "No marks to undo on this page": "Nessun segno da annullare in questa pagina",
+  "No marks to clear on this page": "Nessun segno da cancellare in questa pagina",
+  "Clear all Red-Pen marks on this page?": "Cancellare tutti i segni a penna rossa in questa pagina?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Segni non salvati rimossi dopo il riordino o l'eliminazione delle pagine",
+  "Unable to modify PDF": "Impossibile modificare il PDF",
+  "Please wait for the current operation to finish": "Attendi il completamento dell'operazione corrente",
+  "You have unsaved changes. Discard them and open a new document?": "Ci sono modifiche non salvate. Scartarle e aprire un nuovo documento?",
+  "Converted OFD to editable PDF": "OFD convertito in PDF modificabile",
+  "Clear all invoices from the Fapiao Ledger?": "Cancellare tutte le fatture dal registro Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Voto IB attivo: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Segno attivo: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Timbro "${m[1]}" applicato`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Timbro ${m[1]} applicato`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistema di valutazione: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Timbro pronto: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Salvataggio segni non riuscito: ${t(m[1].trim(), 'it')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'voto' : 'voti'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Selezione auto • ${m[1]} ${Number(m[1]) === 1 ? 'utilizzo' : 'utilizzi'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" fissato alla Dashboard`;

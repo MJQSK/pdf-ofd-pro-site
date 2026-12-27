@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Kazakh (Қазақша) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Kazakh (Қазақша) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Мәзір",
   "Home & Recent Files": "Басты бет және соңғы файлдар",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ді PDF-ке түрлендіру және сақтау",
   "About PDF-OFD Pro": "PDF-OFD Pro туралы",
   "Runtime Environment": "Орындалу ортасы",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 тіл · PDF және OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 тіл · PDF және OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Бастау үшін PDF, OFD, e-Fapiao XML ашыңыз немесе бос PDF жасаңыз.",
   "Page scrubber": "Бет жүгірткісі",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Беттерді реттеу, бұру, көшіру, жою немесе шығару үшін PDF ашыңыз немесе жасаңыз.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Ағымдағы беттен алынған мәтін:",
   "OCR text will appear here…": "OCR мәтіні осында пайда болады…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Мобильді",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% жергілікті · 108 тіл · Бұлтқа жүктелмейді",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% жергілікті · 108 тіл · Бұлтқа жүктелмейді",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Барлық PDF қарау, беттерді реттеу, қол қою, қызыл қаламмен бағалау, OFD декодтау, e-Fapiao есебі, дауыстап оқу және құрылғыдағы OCR 100% құрылғыңызда жергілікті жұмыс істейді. Ешбір құжат, қолтаңба немесе шот құрылғыңыздан шықпайды.",
   "Install": "Орнату",
   "Install on Chromebook": "Chromebook-қа орнату",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao тізіліміне сақтау",
   "Language pack unavailable offline": "Тіл пакеті офлайн қолжетімсіз",
   "Interface Languages": "Интерфейс тілдері",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Алдымен PDF ашыңыз немесе жасаңыз",
+  "Open or create a document first": "Алдымен құжат ашыңыз немесе жасаңыз",
+  "No grading marks to save": "Сақтауға арналған бағалау белгілері жоқ",
+  "Saved Red-Pen marks into PDF": "Қызыл қалам белгілері PDF-ке сақталды",
+  "Enter custom stamp text": "Арнаулы мөр мәтінін енгізіңіз",
+  "No marks to undo on this page": "Бұл бетте болдырмайтын белгілер жоқ",
+  "No marks to clear on this page": "Бұл бетте тазалайтын белгілер жоқ",
+  "Clear all Red-Pen marks on this page?": "Бұл беттегі барлық қызыл қалам белгілерін тазалау керек пе?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Беттер өзгерген соң сақталмаған белгілер тазаланды",
+  "Unable to modify PDF": "PDF файлын өзгерту мүмкін болмады",
+  "Please wait for the current operation to finish": "Ағымдағы операцияның аяқталуын күтіңіз",
+  "You have unsaved changes. Discard them and open a new document?": "Сақталмаған өзгерістер бар. Оларды тастап, жаңа құжат ашу керек пе?",
+  "Converted OFD to editable PDF": "OFD өңделетін PDF-ке түрлендірілді",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao журналындағы барлық шоттарды тазалау керек пе?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Белсенді IB бағасы: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Белсенді белгі: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `«${m[1]}» мөртабаны қойылды`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} мөртабаны қойылды`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Бағалау жүйесі: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Мөр дайын: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Белгілерді сақтау сәтсіз аяқталды: ${t(m[1].trim(), 'kk')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} белгі)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Авто-іріктелген • ${m[1]} рет қолданылды`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `«${m[1]}» тақтаға бекітілді`;

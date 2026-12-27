@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Turkish (Türkçe) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Turkish (Türkçe) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menü",
   "Home & Recent Files": "Ana Sayfa ve Son Dosyalar",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD'yi PDF'ye Dönüştür ve Kaydet",
   "About PDF-OFD Pro": "PDF-OFD Pro Hakkında",
   "Runtime Environment": "Çalışma Ortamı",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Dil · PDF ve OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Dil · PDF ve OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Başlamak için bir PDF, OFD, e-Fapiao XML açın veya boş bir PDF oluşturun.",
   "Page scrubber": "Sayfa kaydırıcı",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Sayfaları yeniden sıralamak, döndürmek, çoğaltmak, silmek veya çıkarmak için bir PDF açın veya oluşturun.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Geçerli sayfadan çıkarılan metin:",
   "OCR text will appear here…": "OCR metni burada görünecek…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · %100 Yerel · 108 Dil · Bulut Yüklemesi Yok",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · %100 Yerel · 108 Dil · Bulut Yüklemesi Yok",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Tüm PDF görüntüleme, sayfa düzenleme, imzalama, kırmızı kalemle not verme, OFD çözme, e-Fapiao defter muhasebesi, sesli okuma ve cihaz içi OCR %100 yerel olarak cihazınızda çalışır. Hiçbir belge, imza veya fatura cihazınızdan dışarı çıkmaz.",
   "Install": "Yükle",
   "Install on Chromebook": "Chromebook'a Yükle",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao Defterine Kaydet",
   "Language pack unavailable offline": "Dil paketi çevrimdışı kullanılamıyor",
   "Interface Languages": "Arayüz Dilleri",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Önce bir PDF açın veya oluşturun",
+  "Open or create a document first": "Önce bir belge açın veya oluşturun",
+  "No grading marks to save": "Kaydedilecek notlandırma işareti yok",
+  "Saved Red-Pen marks into PDF": "Kırmızı kalem işaretleri PDF'ye kaydedildi",
+  "Enter custom stamp text": "Özel damga metni girin",
+  "No marks to undo on this page": "Bu sayfada geri alınacak işaret yok",
+  "No marks to clear on this page": "Bu sayfada temizlenecek işaret yok",
+  "Clear all Red-Pen marks on this page?": "Bu sayfadaki tüm kırmızı kalem işaretleri temizlensin mi?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Sayfa değişikliğinden sonra kaydedilmemiş işaretler temizlendi",
+  "Unable to modify PDF": "PDF değiştirilemiyor",
+  "Please wait for the current operation to finish": "Lütfen geçerli işlemin bitmesini bekleyin",
+  "You have unsaved changes. Discard them and open a new document?": "Kaydedilmemiş değişiklikleriniz var. Vazgeçip yeni belge açılsın mı?",
+  "Converted OFD to editable PDF": "OFD düzenlenebilir PDF'ye dönüştürüldü",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao defterindeki tüm faturalar temizlensin mi?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Etkin IB puanı: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Etkin işaret: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" damgalandı`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} damgalandı`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Notlandırma sistemi: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Damga hazır: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `İşaretler kaydedilemedi: ${t(m[1].trim(), 'tr')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} puan)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Otomatik seçildi • ${m[1]} kullanım`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" Panoya sabitlendi`;

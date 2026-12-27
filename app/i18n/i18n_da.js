@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Danish (Dansk) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Danish (Dansk) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Start og seneste filer",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Konverter OFD til PDF og gem",
   "About PDF-OFD Pro": "Om PDF-OFD Pro",
   "Runtime Environment": "Kørselsmiljø",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 sprog · PDF og OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 sprog · PDF og OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Åbn en PDF, OFD, e-Fapiao XML eller opret en tom PDF for at begynde.",
   "Page scrubber": "Sideskyder",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Åbn eller opret en PDF for at omarrangere, rotere, duplikere, slette eller udtrække sider.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Udtrukket tekst fra aktuel side:",
   "OCR text will appear here…": "OCR-tekst vises her…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100 % lokalt · 108 sprog · Ingen skyuploads",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100 % lokalt · 108 sprog · Ingen skyuploads",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Al PDF-visning, sideorganisering, underskrivning, rettelse med rød pen, OFD-afkodning, e-Fapiao-bogføring, oplæsning og OCR på enheden kører 100 % lokalt på din enhed. Ingen dokumenter, underskrifter eller fakturaer forlader nogensinde din enhed.",
   "Install": "Installer",
   "Install on Chromebook": "Installer på Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Gem i Fapiao-bogføring",
   "Language pack unavailable offline": "Sprogpakke er ikke tilgængelig offline",
   "Interface Languages": "Grænsefladesprog",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Åbn eller opret en PDF først",
+  "Open or create a document first": "Åbn eller opret et dokument først",
+  "No grading marks to save": "Ingen bedømmelsesmarkeringer at gemme",
+  "Saved Red-Pen marks into PDF": "Rødpen-markeringer gemt i PDF",
+  "Enter custom stamp text": "Indtast tilpasset stempeltekst",
+  "No marks to undo on this page": "Ingen markeringer at fortryde på denne side",
+  "No marks to clear on this page": "Ingen markeringer at rydde på denne side",
+  "Clear all Red-Pen marks on this page?": "Ryd alle rødpen-markeringer på denne side?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Ikke-gemte markeringer blev ryddet efter sideændring",
+  "Unable to modify PDF": "Kunne ikke ændre PDF",
+  "Please wait for the current operation to finish": "Vent venligst på, at den aktuelle handling er færdig",
+  "You have unsaved changes. Discard them and open a new document?": "Du har ugemte ændringer. Kassér dem og åbn et nyt dokument?",
+  "Converted OFD to editable PDF": "OFD konverteret til redigerbar PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Ryd alle fakturaer fra Fapiao-bogen?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktivt IB-point: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktiv markering: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Stemplede "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Stemplede ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Karaktersystem: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stempel klar: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Kunne ikke gemme markeringer: ${t(m[1].trim(), 'da')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} point)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatisk udvalgt • brugt ${m[1]} ${Number(m[1]) === 1 ? 'gang' : 'gange'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Fastgjorde "${m[1]}" til oversigten`;

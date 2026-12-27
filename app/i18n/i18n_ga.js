@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Irish (Gaeilge) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Irish (Gaeilge) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Roghchlár",
   "Outline": "Imlíne",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Tiontaigh OFD go PDF agus Sábháil",
   "About PDF-OFD Pro": "Faoi PDF-OFD Pro",
   "Runtime Environment": "Timpeallacht Rith",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Teanga · PDF agus OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Teanga · PDF agus OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Oscail PDF, OFD, e-Fapiao XML nó cruthaigh PDF bán chun tosú.",
   "Page scrubber": "Sleamhnán leathanaigh",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Oscail nó cruthaigh PDF chun leathanaigh a athordú, a rothlú, a dhúbláil, a scriosadh nó a asbhaint.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Téacs asbhainte ón leathanach reatha:",
   "OCR text will appear here…": "Beidh téacs OCR le feiceáil anseo…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Soghluaiste",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Áitiúil · 108 Teanga · Gan uaslódáil néil",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Áitiúil · 108 Teanga · Gan uaslódáil néil",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ritheann gach amharc PDF, eagrú leathanach, síniú, grádú peann dearg, díchódú OFD, cuntasóireacht e-Fapiao, Léamh Os Ard agus OCR ar ghléas 100% go háitiúil ar do ghléas. Ní fhágann aon doiciméad, síniú ná sonrasc do ghléas riamh.",
   "Install": "Suiteáil",
   "Install on Chromebook": "Suiteáil ar Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Sábháil i Mórleabhar Fapiao",
   "Language pack unavailable offline": "Níl an pacáiste teanga ar fáil as líne",
   "Interface Languages": "Teangacha Comhéadain",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Oscail nó cruthaigh PDF ar dtús",
+  "Open or create a document first": "Oscail nó cruthaigh cáipéis ar dtús",
+  "No grading marks to save": "Gan marcanna grádaithe le sábháil",
+  "Saved Red-Pen marks into PDF": "Marcanna pinn dheirg sábháilte sa PDF",
+  "Enter custom stamp text": "Iontráil téacs stampa saincheaptha",
+  "No marks to undo on this page": "Gan marcanna le cealú ar an leathanach seo",
+  "No marks to clear on this page": "Gan marcanna le glanadh ar an leathanach seo",
+  "Clear all Red-Pen marks on this page?": "Glan gach marc pinn dheirg ar an leathanach seo?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Glanadh marcanna gan sábháil tar éis leathanaigh a athrú",
+  "Unable to modify PDF": "Ní féidir an PDF a athrú",
+  "Please wait for the current operation to finish": "Fan go gcríochnóidh an oibríocht reatha",
+  "You have unsaved changes. Discard them and open a new document?": "Tá athruithe gan sábháil agat. Caith uait iad agus oscail cáipéis nua?",
+  "Converted OFD to editable PDF": "OFD tiontaithe go PDF in-eagarthóireachta",
+  "Clear all invoices from the Fapiao Ledger?": "Glan gach sonrasc ón leabhar Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -761,6 +776,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Marc IB gníomhach: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marc gníomhach: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Stampaíodh „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Stampaíodh „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Córas grádaithe: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stampa réidh: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Theip ar shábháil marcanna: ${t(m[1].trim(), 'ga')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${gaCount(m[1], 'mharc', 'mharc', 'marc', 'marc')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Uathroghnaithe • ${m[1]} ${gaCount(m[1], 'úsáid', 'úsáid', 'n-úsáid', 'úsáid')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Pionnáladh „${m[1]}“ ar an Deais`;

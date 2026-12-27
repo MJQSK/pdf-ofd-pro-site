@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Urdu (اردو) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Urdu (اردو) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "مینو",
   "Home & Recent Files": "ہوم اور حالیہ فائلیں",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD کو PDF میں بدلیں اور محفوظ کریں",
   "About PDF-OFD Pro": "PDF-OFD Pro کے بارے میں",
   "Runtime Environment": "رن ٹائم ماحول",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 زبانیں · PDF اور OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 زبانیں · PDF اور OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "شروع کرنے کے لیے PDF، OFD، e-Fapiao XML کھولیں یا خالی PDF بنائیں۔",
   "Page scrubber": "صفحہ سلائیڈر",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "صفحات کی ترتیب بدلنے، گھمانے، نقل بنانے، حذف کرنے یا نکالنے کے لیے PDF کھولیں یا بنائیں۔",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "موجودہ صفحے سے نکالا گیا متن:",
   "OCR text will appear here…": "OCR متن یہاں ظاہر ہوگا…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro موبائل",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% مقامی · 108 زبانیں · کوئی کلاؤڈ اپ لوڈ نہیں",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% مقامی · 108 زبانیں · کوئی کلاؤڈ اپ لوڈ نہیں",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "تمام PDF دیکھنا، صفحہ ترتیب، دستخط، لال قلم سے جانچ، OFD ڈیکوڈنگ، e-Fapiao کھاتہ حساب، بلند آواز میں پڑھنا اور ڈیوائس پر OCR 100% آپ کی ڈیوائس پر مقامی طور پر چلتے ہیں۔ کوئی دستاویز، دستخط یا انوائس کبھی آپ کی ڈیوائس سے باہر نہیں جاتی۔",
   "Install": "انسٹال کریں",
   "Install on Chromebook": "Chromebook پر انسٹال کریں",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao کھاتے میں محفوظ کریں",
   "Language pack unavailable offline": "آف لائن زبان کا پیک دستیاب نہیں",
   "Interface Languages": "انٹرفیس زبانیں",
+  "OFD": "OFD",
+  "Open or create a PDF first": "پہلے کوئی PDF کھولیں یا بنائیں",
+  "Open or create a document first": "پہلے کوئی دستاویز کھولیں یا بنائیں",
+  "No grading marks to save": "محفوظ کرنے کے لیے کوئی گریڈنگ نشان نہیں ہے",
+  "Saved Red-Pen marks into PDF": "سرخ قلم کے نشانات PDF میں محفوظ ہو گئے",
+  "Enter custom stamp text": "حسب منشا مہر کا متن درج کریں",
+  "No marks to undo on this page": "اس صفحے پر کالعدم کرنے کے لیے کوئی نشان نہیں ہے",
+  "No marks to clear on this page": "اس صفحے پر صاف کرنے کے لیے کوئی نشان نہیں ہے",
+  "Clear all Red-Pen marks on this page?": "کیا اس صفحے کے تمام سرخ قلم کے نشانات صاف کریں؟",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "صفحات کی تبدیلی کے بعد غیر محفوظ نشانات صاف کر دیے گئے",
+  "Unable to modify PDF": "PDF میں ترمیم ممکن نہیں",
+  "Please wait for the current operation to finish": "براہ کرم موجودہ عمل مکمل ہونے تک انتظار کریں",
+  "You have unsaved changes. Discard them and open a new document?": "غیر محفوظ تبدیلیاں موجود ہیں۔ انہیں ترک کر کے نئی دستاویز کھولیں؟",
+  "Converted OFD to editable PDF": "OFD کو قابل ترمیم PDF میں تبدیل کر دیا گیا",
+  "Clear all invoices from the Fapiao Ledger?": "کیا Fapiao لیجر سے تمام رسیدیں صاف کریں؟",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `فعال IB نشان: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `فعال نشان: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" کی مہر لگا دی گئی`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} کی مہر لگا دی گئی`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `گریڈنگ نظام: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `مہر تیار ہے: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `نشانات محفوظ کرنے میں ناکامی: ${t(m[1].trim(), 'ur')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'نشان' : 'نشانات'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `خودکار انتخاب • ${m[1]} مرتبہ استعمال`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ڈیش بورڈ پر پن کر دیا گیا`;

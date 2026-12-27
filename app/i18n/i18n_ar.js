@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Arabic (العربية) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Arabic (العربية) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "القائمة",
   "Home & Recent Files": "الرئيسية والملفات الأخيرة",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "تحويل OFD إلى PDF وحفظه",
   "About PDF-OFD Pro": "حول PDF-OFD Pro",
   "Runtime Environment": "بيئة التشغيل",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 لغة · PDF و OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 لغة · PDF و OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "افتح ملف PDF أو OFD أو XML فاتورة إلكترونية أو أنشئ PDF فارغاً للبدء.",
   "Page scrubber": "شريط تمرير الصفحات",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "افتح أو أنشئ ملف PDF لإعادة ترتيب الصفحات أو تدويرها أو تكرارها أو حذفها أو استخراجها.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "النص المستخرج من الصفحة الحالية:",
   "OCR text will appear here…": "سيظهر نص OCR هنا…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro للهاتف",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · محلي 100% · 108 لغة · دون رفع للسحابة",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · محلي 100% · 108 لغة · دون رفع للسحابة",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "تعمل جميع ميزات عرض PDF وتنظيم الصفحات والتوقيع والتصحيح بالقلم الأحمر وفك تشفير OFD ومحاسبة سجل e-Fapiao والقراءة بصوت عالٍ والتعرف الضوئي على النص محلياً 100% على جهازك. لا تغادر أي مستندات أو توقيعات أو فواتير جهازك أبداً.",
   "Install": "تثبيت",
   "Install on Chromebook": "التثبيت على Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "حفظ في سجل Fapiao",
   "Language pack unavailable offline": "حزمة اللغة غير متوفرة دون اتصال",
   "Interface Languages": "لغات الواجهة",
+  "OFD": "OFD",
+  "Open or create a PDF first": "افتح أو أنشئ ملف PDF أولاً",
+  "Open or create a document first": "افتح أو أنشئ مستنداً أولاً",
+  "No grading marks to save": "لا توجد علامات تصحيح للحفظ",
+  "Saved Red-Pen marks into PDF": "تم حفظ علامات القلم الأحمر في ملف PDF",
+  "Enter custom stamp text": "أدخل نص الختم المخصص",
+  "No marks to undo on this page": "لا توجد علامات للتراجع عنها في هذه الصفحة",
+  "No marks to clear on this page": "لا توجد علامات لمسحها في هذه الصفحة",
+  "Clear all Red-Pen marks on this page?": "هل تريد مسح جميع علامات القلم الأحمر في هذه الصفحة؟",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "تم مسح العلامات غير المحفوظة بعد إعادة ترتيب أو حذف الصفحات",
+  "Unable to modify PDF": "تعذّر تعديل ملف PDF",
+  "Please wait for the current operation to finish": "يرجى الانتظار حتى تنتهي العملية الحالية",
+  "You have unsaved changes. Discard them and open a new document?": "لديك تغييرات غير محفوظة. هل تريد تجاهلها وفتح مستند جديد؟",
+  "Converted OFD to editable PDF": "تم تحويل OFD إلى ملف PDF قابل للتعديل",
+  "Clear all invoices from the Fapiao Ledger?": "هل تريد مسح جميع الفواتير من سجل Fapiao؟",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `مصطلح IB النشط: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `العلامة النشطة: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `تم الختم بـ «${m[1]}»`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `تم الختم بـ ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `نظام التقييم: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `الختم جاهز: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `فشل حفظ العلامات: ${t(m[1].trim(), 'ar')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} علامات)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `تنظيم تلقائي • ${m[1]} استخدام`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `تم تثبيت «${m[1]}» في اللوحة`;

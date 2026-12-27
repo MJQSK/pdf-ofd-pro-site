@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Guarani (Avañe'ẽ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Guarani (Avañe'ẽ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Poravorã",
   "Outline": "Hembeyke",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Emoambue OFD PDF-pe ha Eñongatu",
   "About PDF-OFD Pro": "PDF-OFD Pro Rehegua",
   "Runtime Environment": "Mba'apo Renda",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Ñe'ẽ · PDF ha OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Ñe'ẽ · PDF ha OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Eipe'a PDF, OFD, e-Fapiao XML, térã ejapo PDF nandíva eñepyrũ hag̃ua.",
   "Page scrubber": "Kuatiarogue myengoviaha",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Eipe'a térã ejapo PDF emysakã, embojere, emboheta, embogue térã eguenohẽ hag̃ua kuatiarogue.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Moñe'ẽrã oñeguenohẽva ko kuatiaroguégui:",
   "OCR text will appear here…": "Moñe'ẽrã OCR ojehecháta ko'ápe…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Móvil",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Local · 108 Ñe'ẽ · Ndojeguerahái Araípe",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Local · 108 Ñe'ẽ · Ndojeguerahái Araípe",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Opaite PDF jehecha, kuatiarogue ñemyatyrõ, teraguapy, haiha pytãme jehepyme'ẽ, OFD jepe'a, e-Fapiao papa, Ñemoñe'ẽ Hatã ha OCR mba'e'okápe omba'apo 100% nde mba'e'okápe. Mba'eveichagua kuatia, teraguapy térã faktúra ndosẽi nde mba'e'okágui.",
   "Install": "Emohenda",
   "Install on Chromebook": "Emohenda Chromebook-pe",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Eñongatu Kuatiahaipyre Fapiao-pe",
   "Language pack unavailable offline": "Ñe'ẽ aty ndaipóri internet'ỹre",
   "Interface Languages": "Ñe'ẽnguéra Jehechaha",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Eipe'a térã ejapo raẽ peteĩ PDF",
+  "Open or create a document first": "Eipe'a térã ejapo raẽ peteĩ kuatia",
+  "No grading marks to save": "Ndaipóri mba'e ñemomarangatu ñeñongatu hag̃ua",
+  "Saved Red-Pen marks into PDF": "Haiha pytã mba'e oñeñongatu PDF-pe",
+  "Enter custom stamp text": "Emoinge sello moñe'ẽrã nemba'éva",
+  "No marks to undo on this page": "Ndaipóri mba'e oñembojere hag̃ua ko kuatiaroguépe",
+  "No marks to clear on this page": "Ndaipóri mba'e oñembogue hag̃ua ko kuatiaroguépe",
+  "Clear all Red-Pen marks on this page?": "Emboguépa opa haiha pytã mba'e ko kuatiaroguépe?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Oñembogue mba'e noñeñongatúiva kuatiarogue oñemoambue rire",
+  "Unable to modify PDF": "Ndaikatúi oñemoambue PDF",
+  "Please wait for the current operation to finish": "Eha'arõ opa peve tembiapo ko'ag̃agua",
+  "You have unsaved changes. Discard them and open a new document?": "Eguereko ñemoambue noñeñongatúiva. Emombo ha eipe'a kuatia pyahu?",
+  "Converted OFD to editable PDF": "OFD oñemoambue PDF ikatúva oñemyatyrõ",
+  "Clear all invoices from the Fapiao Ledger?": "Emboguépa opa faktúra Fapiao kuatiápe?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `IB techaukaha omba'apóva: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Techaukaha omba'apóva: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Oñesella "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Oñesella ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Ñemomarangatu reko: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Sello oĩma: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Ndaikatúi oñeñongatu: ${t(m[1].trim(), 'gn')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} púnto)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Oñemohenda ijehegui • ${m[1]} jeporu`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" oñemboja Mésape`;

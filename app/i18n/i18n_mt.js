@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Maltese (Malti) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Maltese (Malti) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Outline": "Kontorn",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Ikkonverti OFD għal PDF u Issejvja",
   "About PDF-OFD Pro": "Dwar PDF-OFD Pro",
   "Runtime Environment": "Ambjent ta' Eżekuzzjoni",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 Lingwi · PDF u OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 Lingwi · PDF u OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Iftaħ PDF, OFD, e-Fapiao XML jew oħloq PDF vojt biex tibda.",
   "Page scrubber": "Slider tal-paġna",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Iftaħ jew oħloq PDF biex tirranġa, iddawwar, tidduplika, tħassar jew toħroġ paġni.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Test estratt mill-paġna kurrenti:",
   "OCR text will appear here…": "It-test OCR jidher hawn…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobbli",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Lokali · 108 Lingwi · Ebda Tlugħ fil-Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Lokali · 108 Lingwi · Ebda Tlugħ fil-Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Il-wiri kollu tal-PDF, l-organizzazzjoni tal-paġni, l-iffirmar, il-korrezzjoni bil-pinna ħamra, id-dekodifikazzjoni OFD, il-kontabilità e-Fapiao, il-Qari b'Leħen Għoli u l-OCR fuq l-apparat jaħdmu 100% lokalment fuq l-apparat tiegħek. Ebda dokument, firma jew fattura ma tħalli l-apparat tiegħek.",
   "Install": "Installa",
   "Install on Chromebook": "Installa fuq Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Issejvja fir-Reġistru Fapiao",
   "Language pack unavailable offline": "Pakkett tal-lingwa mhux disponibbli offline",
   "Interface Languages": "Lingwi tal-Interface",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Iftaħ jew oħloq PDF l-ewwel",
+  "Open or create a document first": "Iftaħ jew oħloq dokument l-ewwel",
+  "No grading marks to save": "Ebda marka tal-valutazzjoni x'tissejvja",
+  "Saved Red-Pen marks into PDF": "Marki tal-pinna ħamra ssejvjati fil-PDF",
+  "Enter custom stamp text": "Daħħal test tat-timbru personalizzat",
+  "No marks to undo on this page": "Ebda marka x'tneħħi fuq din il-paġna",
+  "No marks to clear on this page": "Ebda marka x'tnaddaf fuq din il-paġna",
+  "Clear all Red-Pen marks on this page?": "Tnaddaf il-marki kollha tal-pinna ħamra fuq din il-paġna?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Marki mhux issejvjati tneħħew wara tibdil fil-paġni",
+  "Unable to modify PDF": "Ma setax jiġi modifikat il-PDF",
+  "Please wait for the current operation to finish": "Jekk jogħġbok stenna sakemm tintemm l-operazzjoni kurrenti",
+  "You have unsaved changes. Discard them and open a new document?": "Għandek bidliet mhux issejvjati. Tarmihom u tiftaħ dokument ġdid?",
+  "Converted OFD to editable PDF": "OFD konvertit għal PDF editjabbli",
+  "Clear all invoices from the Fapiao Ledger?": "Tnaddaf il-fatturi kollha mir-reġistru Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -760,6 +775,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Marka IB attiva: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Marka attiva: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Ittimbrat "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Ittimbrat ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Kurrikulu tal-valutazzjoni: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Timbru lest: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Is-salvataġġ tal-marki falla: ${t(m[1].trim(), 'mt')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${mtCount(m[1], 'marka', 'marki', 'marka')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Għażla awtomatika • ${m[1]} ${mtCount(m[1], 'użu', 'użi', 'użu')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" twaħħal mad-Dashboard`;

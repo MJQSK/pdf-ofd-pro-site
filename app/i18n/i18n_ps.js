@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Pashto (پښتو) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Pashto (پښتو) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "مېنو",
   "Outline": "لنډیز",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD په PDF بدلول او خوندي کول",
   "About PDF-OFD Pro": "د PDF-OFD Pro په اړه",
   "Runtime Environment": "د چلولو چاپیریال",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ژبې · PDF او OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ژبې · PDF او OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "د پیل لپاره PDF، OFD، e-Fapiao XML خلاص کړئ یا خالي PDF جوړ کړئ.",
   "Page scrubber": "د مخ سلایډر",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "د مخونو ترتیب، څرخولو، نقل کولو، حذف یا ایستلو لپاره PDF خلاص یا جوړ کړئ.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "له اوسني مخ څخه ایستل شوی متن:",
   "OCR text will appear here…": "د OCR متن به دلته ښکاره شي…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro موبایل",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% محلي · 108 ژبې · کلاوډ ته نه پورته کېږي",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% محلي · 108 ژبې · کلاوډ ته نه پورته کېږي",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "د PDF ټول کتل، د مخونو تنظیم، لاسلیک، په سور قلم نمرې ورکول، د OFD پرانیستل، د e-Fapiao حساب، په لوړ غږ لوستل او په وسیله کې OCR په 100% محلي توګه ستاسو په وسیله کې چلیږي. هېڅ سند، لاسلیک یا رسید ستاسو له وسیلې نه وځي.",
   "Install": "نصبول",
   "Install on Chromebook": "په Chromebook کې نصبول",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "د Fapiao کتابچې کې خوندي کول",
   "Language pack unavailable offline": "د ژبې بسته آفلاین شتون نلري",
   "Interface Languages": "د انٹرفیس ژبې",
+  "OFD": "OFD",
+  "Open or create a PDF first": "لومړی یو PDF پرانیزئ یا جوړ کړئ",
+  "Open or create a document first": "لومړی یو سند پرانیزئ یا جوړ کړئ",
+  "No grading marks to save": "د خوندي کولو لپاره د نمرې نښې نشته",
+  "Saved Red-Pen marks into PDF": "د سره قلم نښې په PDF کې خوندي شوې",
+  "Enter custom stamp text": "د خپل مهر متن دننه کړئ",
+  "No marks to undo on this page": "په دې پاڼه کې د بیرته کولو نښې نشته",
+  "No marks to clear on this page": "په دې پاڼه کې د پاکولو نښې نشته",
+  "Clear all Red-Pen marks on this page?": "ایا په دې پاڼه کې د سره قلم ټولې نښې پاکې شي؟",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "د پاڼو له بدلون وروسته ناخوندي شوې نښې پاکې شوې",
+  "Unable to modify PDF": "PDF نشي بدلیدلی",
+  "Please wait for the current operation to finish": "مهرباني وکړئ د اوسنۍ چارې تر بشپړیدو پورې صبر وکړئ",
+  "You have unsaved changes. Discard them and open a new document?": "ناخوندي شوي بدلونونه شته. رد یې کړئ او نوی سند پرانیزئ؟",
+  "Converted OFD to editable PDF": "OFD د سمون وړ PDF ته واړول شو",
+  "Clear all invoices from the Fapiao Ledger?": "ایا د Fapiao له دفتره ټول رسیدونه پاک شي؟",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `فعاله IB نښه: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `فعاله نښه: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `د "${m[1]}" مهر ولګول شو`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `د ${m[1]} مهر ولګول شو`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `د نمرې سیسټم: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `مهر چمتو دی: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `د نښو خوندي کول ناکام شول: ${t(m[1].trim(), 'ps')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'نښه' : 'نښې'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `اتومات ټاکل شوی • ${m[1]} ځله کارول شوی`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" په ډشبورډ کې پین شو`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Greek (Ελληνικά) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Greek (Ελληνικά) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Μενού",
   "Home & Recent Files": "Αρχική και πρόσφατα αρχεία",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Μετατροπή OFD σε PDF & Αποθήκευση",
   "About PDF-OFD Pro": "Σχετικά με το PDF-OFD Pro",
   "Runtime Environment": "Περιβάλλον εκτέλεσης",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 γλώσσες · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 γλώσσες · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Ανοίξτε ένα PDF, OFD, e-Fapiao XML ή δημιουργήστε ένα κενό PDF για να ξεκινήσετε.",
   "Page scrubber": "Ρυθμιστικό σελίδας",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Ανοίξτε ή δημιουργήστε ένα PDF για αναδιάταξη, περιστροφή, αντιγραφή, διαγραφή ή εξαγωγή σελίδων.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Κείμενο που εξήχθη από την τρέχουσα σελίδα:",
   "OCR text will appear here…": "Το κείμενο OCR θα εμφανιστεί εδώ…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Κινητό",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% τοπικά · 108 γλώσσες · Μηδέν μεταφορτώσεις στο cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% τοπικά · 108 γλώσσες · Μηδέν μεταφορτώσεις στο cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Όλη η προβολή PDF, οργάνωση σελίδων, υπογραφή, βαθμολόγηση με κόκκινο στυλό, αποκωδικοποίηση OFD, λογιστική e-Fapiao, εκφώνηση και OCR στη συσκευή εκτελούνται 100% τοπικά στη συσκευή σας. Κανένα έγγραφο, υπογραφή ή τιμολόγιο δεν φεύγει από τη συσκευή σας.",
   "Install": "Εγκατάσταση",
   "Install on Chromebook": "Εγκατάσταση σε Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Αποθήκευση στο Καθολικό Fapiao",
   "Language pack unavailable offline": "Το πακέτο γλώσσας δεν είναι διαθέσιμο εκτός σύνδεσης",
   "Interface Languages": "Γλώσσες διεπαφής",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Ανοίξτε ή δημιουργήστε πρώτα ένα PDF",
+  "Open or create a document first": "Ανοίξτε ή δημιουργήστε πρώτα ένα έγγραφο",
+  "No grading marks to save": "Δεν υπάρχουν σημειώσεις βαθμολόγησης για αποθήκευση",
+  "Saved Red-Pen marks into PDF": "Οι σημειώσεις με κόκκινο στυλό αποθηκεύτηκαν στο PDF",
+  "Enter custom stamp text": "Εισαγάγετε κείμενο προσαρμοσμένης σφραγίδας",
+  "No marks to undo on this page": "Δεν υπάρχουν σημειώσεις για αναίρεση σε αυτήν τη σελίδα",
+  "No marks to clear on this page": "Δεν υπάρχουν σημειώσεις για εκκαθάριση σε αυτήν τη σελίδα",
+  "Clear all Red-Pen marks on this page?": "Εκκαθάριση όλων των σημειώσεων με κόκκινο στυλό σε αυτήν τη σελίδα;",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Οι μη αποθηκευμένες σημειώσεις εκκαθαρίστηκαν μετά την αλλαγή σελίδων",
+  "Unable to modify PDF": "Αδυναμία τροποποίησης του PDF",
+  "Please wait for the current operation to finish": "Περιμένετε να ολοκληρωθεί η τρέχουσα λειτουργία",
+  "You have unsaved changes. Discard them and open a new document?": "Έχετε μη αποθηκευμένες αλλαγές. Να απορριφθούν και να ανοίξει νέο έγγραφο;",
+  "Converted OFD to editable PDF": "Το OFD μετατράπηκε σε επεξεργάσιμο PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Εκκαθάριση όλων των τιμολογίων από το μητρώο Fapiao;",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Ενεργή σήμανση IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Ενεργή σήμανση: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Εφαρμόστηκε η σφραγίδα «${m[1]}»`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Εφαρμόστηκε η σφραγίδα ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Σύστημα βαθμολόγησης: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Σφραγίδα έτοιμη: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Αποτυχία αποθήκευσης σημειώσεων: ${t(m[1].trim(), 'el')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'βαθμός' : 'βαθμοί'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Αυτόματη επιλογή • ${m[1]} ${Number(m[1]) === 1 ? 'χρήση' : 'χρήσεις'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Το «${m[1]}» καρφιτσώθηκε στον πίνακα`;

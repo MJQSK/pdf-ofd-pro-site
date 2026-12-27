@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Sesotho (Sesotho) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Sesotho (Sesotho) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Outline": "Moeli",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Fetolela OFD ho PDF ebe u Boloka",
   "About PDF-OFD Pro": "Ka PDF-OFD Pro",
   "Runtime Environment": "Tikoloho ea Ts'ebetso",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Lipuo tse 108 · PDF le OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Lipuo tse 108 · PDF le OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Bula PDF, OFD, e-Fapiao XML, kapa theha PDF e se nang letho ho qala.",
   "Page scrubber": "Selaete sa leqephe",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Bula kapa theha PDF ho hlophisa bocha, ho potoloha, ho kopitsa, ho hlakola, kapa ho ntša maqephe.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Mongolo o ntšitsoeng leqepheng la hona joale:",
   "OCR text will appear here…": "Mongolo oa OCR o tla hlaha mona…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ea Mohala",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Sesebelisoa · Lipuo tse 108 · Ha ho Keno ea Leru",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Sesebelisoa · Lipuo tse 108 · Ha ho Keno ea Leru",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Ho sheba PDF kaofela, tlhophiso ea maqephe, ho saena, ho tšoaea ka pene e khubelu, ho hlalosa OFD, buka ea e-Fapiao, Ho Bala ka Lentsoe, le OCR sesebelisoeng li sebetsa 100% sesebelisoeng sa hau. Ha ho tokomane, mosaeno, kapa invoice e tsoang sesebelisoeng sa hau.",
   "Install": "Kenya",
   "Install on Chromebook": "Kenya ho Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Boloka Bukeng ea Fapiao",
   "Language pack unavailable offline": "Sephutheloana sa puo ha se fumanehe ntle le inthanete",
   "Interface Languages": "Lipuo tsa Sebopeho",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Bula kapa u thehe PDF pele",
+  "Open or create a document first": "Bula kapa u thehe tokomane pele",
+  "No grading marks to save": "Ha ho matshwao a ho tshwaya a ka bolokwang",
+  "Saved Red-Pen marks into PDF": "Matshwao a pene e kgubedu a bolokilwe ho PDF",
+  "Enter custom stamp text": "Kenya mongolo wa setempe sa hau",
+  "No marks to undo on this page": "Ha ho matshwao a ka hlakolwang leqepheng lena",
+  "No marks to clear on this page": "Ha ho matshwao a ka tloswang leqepheng lena",
+  "Clear all Red-Pen marks on this page?": "Tlosa matshwao ohle a pene e kgubedu leqepheng lena?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Matshwao a sa bolokwang a tlositswe ka mora ho fetola maqephe",
+  "Unable to modify PDF": "Ha ho kgonehe ho fetola PDF",
+  "Please wait for the current operation to finish": "Ka kopo ema ho fihlela tshebetso ya hajwale e fela",
+  "You have unsaved changes. Discard them and open a new document?": "U na le diphetoho tse sa bolokwang. Di lahle mme u bule tokomane e ntjha?",
+  "Converted OFD to editable PDF": "OFD e fetoletswe ho PDF e ka hlophiswang",
+  "Clear all invoices from the Fapiao Ledger?": "Tlosa di-invoice tsohle bukeng ya Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Letshwao la IB le sebetsang: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Letshwao le sebetsang: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Ho behiloe setempe "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Ho behiloe setempe ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Tsamaiso ya matshwao: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Setempe se lokile: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Ho boloka matshwao ho hlolehile: ${t(m[1].trim(), 'st')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(limaraka tse ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `E khethiloe ka boiketsetso • tshebeliso e ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" e qhomaetsoe ho Dashboto`;

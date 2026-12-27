@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Vietnamese (Tiếng Việt) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Vietnamese (Tiếng Việt) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menu",
   "Home & Recent Files": "Trang chủ & Tệp gần đây",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Chuyển OFD sang PDF & Lưu",
   "About PDF-OFD Pro": "Giới thiệu PDF-OFD Pro",
   "Runtime Environment": "Môi trường chạy",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 ngôn ngữ · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 ngôn ngữ · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Mở tệp PDF, OFD, e-Fapiao XML hoặc tạo PDF trống để bắt đầu.",
   "Page scrubber": "Thanh trượt trang",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Mở hoặc tạo PDF để sắp xếp lại, xoay, nhân bản, xóa hoặc trích xuất trang.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Văn bản trích xuất từ trang hiện tại:",
   "OCR text will appear here…": "Văn bản OCR sẽ hiển thị tại đây…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Di động",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% cục bộ · 108 ngôn ngữ · Không tải lên đám mây",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% cục bộ · 108 ngôn ngữ · Không tải lên đám mây",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Mọi tính năng xem PDF, sắp xếp trang, ký tên, chấm bài bút đỏ, giải mã OFD, sổ hóa đơn e-Fapiao, đọc to và OCR trên thiết bị đều chạy 100% cục bộ. Không có dữ liệu tài liệu, chữ ký hay hóa đơn nào rời khỏi thiết bị của bạn.",
   "Install": "Cài đặt",
   "Install on Chromebook": "Cài đặt trên Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Lưu vào Sổ Fapiao",
   "Language pack unavailable offline": "Gói ngôn ngữ không khả dụng ngoại tuyến",
   "Interface Languages": "Ngôn ngữ giao diện",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Hãy mở hoặc tạo tệp PDF trước",
+  "Open or create a document first": "Hãy mở hoặc tạo tài liệu trước",
+  "No grading marks to save": "Không có dấu chấm điểm nào để lưu",
+  "Saved Red-Pen marks into PDF": "Đã lưu dấu bút đỏ vào tệp PDF",
+  "Enter custom stamp text": "Nhập nội dung con dấu tùy chỉnh",
+  "No marks to undo on this page": "Không có dấu nào để hoàn tác trên trang này",
+  "No marks to clear on this page": "Không có dấu nào để xóa trên trang này",
+  "Clear all Red-Pen marks on this page?": "Xóa tất cả dấu bút đỏ trên trang này?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Các dấu chưa lưu đã bị xóa sau khi sắp xếp lại/xóa trang",
+  "Unable to modify PDF": "Không thể chỉnh sửa tệp PDF",
+  "Please wait for the current operation to finish": "Vui lòng đợi thao tác hiện tại hoàn tất",
+  "You have unsaved changes. Discard them and open a new document?": "Bạn có thay đổi chưa lưu. Hủy bỏ chúng và mở tài liệu mới?",
+  "Converted OFD to editable PDF": "Đã chuyển đổi OFD sang PDF có thể chỉnh sửa",
+  "Clear all invoices from the Fapiao Ledger?": "Xóa tất cả hóa đơn khỏi sổ Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Động từ lệnh IB: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Dấu đang chọn: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Đã đóng dấu "${m[1]}"`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Đã đóng dấu ${m[1]}`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Hệ thống chấm điểm: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Con dấu sẵn sàng: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Lưu dấu chấm điểm thất bại: ${t(m[1].trim(), 'vi')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} dấu)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Tự động chọn lọc • ${m[1]} lần dùng`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Đã ghim "${m[1]}" lên Bảng điều khiển`;

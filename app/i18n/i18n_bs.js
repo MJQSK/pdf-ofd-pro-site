@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Bosnian (Bosanski) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Bosnian (Bosanski) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Meni",
   "Outline": "Obrub",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Pretvori OFD u PDF i sačuvaj",
   "About PDF-OFD Pro": "O PDF-OFD Pro",
   "Runtime Environment": "Okruženje izvršavanja",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 jezika · PDF i OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 jezika · PDF i OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Otvorite PDF, OFD, e-Fapiao XML ili kreirajte prazan PDF za početak.",
   "Page scrubber": "Klizač stranica",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Otvorite ili kreirajte PDF za promjenu redoslijeda, rotiranje, dupliciranje, brisanje ili izdvajanje stranica.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Tekst izdvojen s trenutne stranice:",
   "OCR text will appear here…": "OCR tekst će se pojaviti ovdje…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobilni",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% lokalno · 108 jezika · Bez slanja u oblak",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% lokalno · 108 jezika · Bez slanja u oblak",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Sav pregled PDF-a, organizacija stranica, potpisivanje, ocjenjivanje crvenom olovkom, dekodiranje OFD-a, knjigovodstvo e-Fapiao, čitanje naglas i OCR na uređaju rade 100% lokalno na vašem uređaju. Nijedan dokument, potpis niti račun nikada ne napušta vaš uređaj.",
   "Install": "Instaliraj",
   "Install on Chromebook": "Instaliraj na Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Sačuvaj u knjigu Fapiao",
   "Language pack unavailable offline": "Jezički paket nije dostupan van mreže",
   "Interface Languages": "Jezici interfejsa",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Prvo otvorite ili kreirajte PDF",
+  "Open or create a document first": "Prvo otvorite ili kreirajte dokument",
+  "No grading marks to save": "Nema oznaka ocjenjivanja za spremanje",
+  "Saved Red-Pen marks into PDF": "Oznake crvenom olovkom spremljene u PDF",
+  "Enter custom stamp text": "Unesite prilagođeni tekst pečata",
+  "No marks to undo on this page": "Nema oznaka za poništavanje na ovoj stranici",
+  "No marks to clear on this page": "Nema oznaka za brisanje na ovoj stranici",
+  "Clear all Red-Pen marks on this page?": "Obrisati sve oznake crvenom olovkom na ovoj stranici?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Nespremljene oznake su obrisane nakon promjene stranica",
+  "Unable to modify PDF": "Nije moguće izmijeniti PDF",
+  "Please wait for the current operation to finish": "Molimo pričekajte da se trenutna operacija završi",
+  "You have unsaved changes. Discard them and open a new document?": "Imate nespremljene promjene. Odbaciti ih i otvoriti novi dokument?",
+  "Converted OFD to editable PDF": "OFD konvertovan u PDF za uređivanje",
+  "Clear all invoices from the Fapiao Ledger?": "Obrisati sve fakture iz Fapiao evidencije?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -762,6 +777,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Aktivna IB oznaka: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Aktivna oznaka: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Otisnuto „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Otisnuto „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Sistem ocjenjivanja: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Pečat spreman: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Spremanje oznaka nije uspjelo: ${t(m[1].trim(), 'bs')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${bsCount(m[1], 'oznaka', 'oznake', 'oznaka')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Automatski odabrano • ${m[1]} ${bsCount(m[1], 'korištenje', 'korištenja', 'korištenja')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ prikvačeno na kontrolnu tablu`;

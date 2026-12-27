@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Tamil (தமிழ்) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Tamil (தமிழ்) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "பட்டி",
   "Home & Recent Files": "முகப்பு மற்றும் சமீபத்திய கோப்புகள்",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ஐ PDF ஆக மாற்றி சேமி",
   "About PDF-OFD Pro": "PDF-OFD Pro பற்றி",
   "Runtime Environment": "இயக்கச் சூழல்",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 மொழிகள் · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 மொழிகள் · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "தொடங்க PDF, OFD, e-Fapiao XML ஐத் திறக்கவும் அல்லது வெற்று PDF உருவாக்கவும்.",
   "Page scrubber": "பக்க நகர்த்தி",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "பக்கங்களை மறுவரிசைப்படுத்த, சுழற்ற, நகலெடுக்க, நீக்க அல்லது பிரித்தெடுக்க PDF ஐத் திறக்கவும் அல்லது உருவாக்கவும்.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "தற்போதைய பக்கத்திலிருந்து பிரித்தெடுக்கப்பட்ட உரை:",
   "OCR text will appear here…": "OCR உரை இங்கே தோன்றும்…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro மொபைல்",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% உள்ளூர் · 108 மொழிகள் · கிளவுட் பதிவேற்றம் இல்லை",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% உள்ளூர் · 108 மொழிகள் · கிளவுட் பதிவேற்றம் இல்லை",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "அனைத்து PDF பார்வை, பக்க ஒழுங்கமைப்பு, கையொப்பமிடல், சிவப்பு பேனா மதிப்பீடு, OFD குறிவிலக்கம், e-Fapiao பேரேடு கணக்கீடு, உரக்கப் படித்தல் மற்றும் சாதன OCR ஆகியவை உங்கள் சாதனத்தில் 100% உள்ளூரில் இயங்கும். எந்த ஆவணமும், கையொப்பமும் அல்லது ரசீதும் உங்கள் சாதனத்தை விட்டு வெளியேறாது.",
   "Install": "நிறுவு",
   "Install on Chromebook": "Chromebook-இல் நிறுவு",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao பேரேட்டில் சேமி",
   "Language pack unavailable offline": "ஆஃப்லைனில் மொழித் தொகுப்பு கிடைக்கவில்லை",
   "Interface Languages": "இடைமுக மொழிகள்",
+  "OFD": "OFD",
+  "Open or create a PDF first": "முதலில் ஒரு PDF-ஐத் திறக்கவும் அல்லது உருவாக்கவும்",
+  "Open or create a document first": "முதலில் ஒரு ஆவணத்தைத் திறக்கவும் அல்லது உருவாக்கவும்",
+  "No grading marks to save": "சேமிக்க மதிப்பீட்டு குறிகள் எதுவும் இல்லை",
+  "Saved Red-Pen marks into PDF": "சிவப்பு பேனா குறிகள் PDF-இல் சேமிக்கப்பட்டன",
+  "Enter custom stamp text": "தனிப்பயன் முத்திரை உரையை உள்ளிடவும்",
+  "No marks to undo on this page": "இந்தப் பக்கத்தில் செயல்தவிர்க்க குறிகள் இல்லை",
+  "No marks to clear on this page": "இந்தப் பக்கத்தில் அழிக்க குறிகள் இல்லை",
+  "Clear all Red-Pen marks on this page?": "இந்தப் பக்கத்தில் உள்ள அனைத்து சிவப்பு பேனா குறிகளையும் அழிக்கவா?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "பக்க மாற்றத்திற்குப் பிறகு சேமிக்கப்படாத குறிகள் அழிக்கப்பட்டன",
+  "Unable to modify PDF": "PDF-ஐ மாற்ற முடியவில்லை",
+  "Please wait for the current operation to finish": "தற்போதைய செயல்பாடு முடியும் வரை காத்திருக்கவும்",
+  "You have unsaved changes. Discard them and open a new document?": "சேமிக்கப்படாத மாற்றங்கள் உள்ளன. அவற்றை நிராகரித்து புதிய ஆவணத்தைத் திறக்கவா?",
+  "Converted OFD to editable PDF": "OFD திருத்தக்கூடிய PDF ஆக மாற்றப்பட்டது",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao பதிவேட்டில் உள்ள அனைத்து விலைப்பட்டியல்களையும் அழிக்கவா?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `செயலில் உள்ள IB குறி: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `செயலில் உள்ள குறி: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" முத்திரையிடப்பட்டது`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} முத்திரையிடப்பட்டது`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `மதிப்பீட்டு முறை: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `முத்திரை தயார்: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `குறிகளைச் சேமிக்க முடியவில்லை: ${t(m[1].trim(), 'ta')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${Number(m[1]) === 1 ? 'குறி' : 'குறிகள்'})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `தானாகத் தேர்ந்தெடுத்தது • ${m[1]} ${Number(m[1]) === 1 ? 'பயன்பாடு' : 'பயன்பாடுகள்'}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" பலகத்தில் பொருத்தப்பட்டது`;

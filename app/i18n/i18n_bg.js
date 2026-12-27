@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Bulgarian (Български) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Bulgarian (Български) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Меню",
   "Outline": "Съдържание",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Конвертирай OFD в PDF и запази",
   "About PDF-OFD Pro": "Относно PDF-OFD Pro",
   "Runtime Environment": "Среда за изпълнение",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · 108 езика · PDF и OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · 108 езика · PDF и OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Отворете PDF, OFD, e-Fapiao XML или създайте празен PDF, за да започнете.",
   "Page scrubber": "Плъзгач за страници",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Отворете или създайте PDF, за да пренаредите, завъртите, дублирате, изтриете или извлечете страници.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Извлечен текст от текущата страница:",
   "OCR text will appear here…": "OCR текстът ще се появи тук…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Мобилен",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% локално · 108 езика · Без качване в облака",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% локално · 108 езика · Без качване в облака",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Всички функции за преглед на PDF, организиране на страници, подписване, оценяване с червена химикалка, декодиране на OFD, счетоводство на e-Fapiao, четене на глас и OCR на устройството работят 100% локално. Нито един документ, подпис или фактура не напуска устройството ви.",
   "Install": "Инсталирай",
   "Install on Chromebook": "Инсталирай на Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Запази в регистър Fapiao",
   "Language pack unavailable offline": "Езиковият пакет не е достъпен офлайн",
   "Interface Languages": "Езици на интерфейса",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Първо отворете или създайте PDF",
+  "Open or create a document first": "Първо отворете или създайте документ",
+  "No grading marks to save": "Няма отметки за оценяване за запазване",
+  "Saved Red-Pen marks into PDF": "Отметките с червена химикалка са запазени в PDF",
+  "Enter custom stamp text": "Въведете текст за персонализиран печат",
+  "No marks to undo on this page": "Няма отметки за отмяна на тази страница",
+  "No marks to clear on this page": "Няма отметки за изчистване на тази страница",
+  "Clear all Red-Pen marks on this page?": "Изчистване на всички червени отметки на тази страница?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Незапазените отметки бяха изчистени след промяна на страниците",
+  "Unable to modify PDF": "Неуспешна промяна на PDF",
+  "Please wait for the current operation to finish": "Изчакайте текущата операция да приключи",
+  "You have unsaved changes. Discard them and open a new document?": "Имате незапазени промени. Да ги отхвърлите и да отворите нов документ?",
+  "Converted OFD to editable PDF": "OFD е конвертиран в редактируем PDF",
+  "Clear all invoices from the Fapiao Ledger?": "Изчистване на всички фактури от регистъра Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -755,6 +770,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Активен IB знак: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Активен знак: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Поставен печат „${m[1]}“`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Поставен печат „${m[1]}“`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Система за оценяване: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Печатът е готов: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Неуспешно запазване на отметките: ${t(m[1].trim(), 'bg')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} ${bgCount(m[1], 'знак', 'знака')})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Автоматичен подбор • ${m[1]} ${bgCount(m[1], 'използване', 'използвания')}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `„${m[1]}“ е закачен на таблото`;

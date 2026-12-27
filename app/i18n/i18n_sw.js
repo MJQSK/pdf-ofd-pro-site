@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Swahili (Kiswahili) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Swahili (Kiswahili) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Menyu",
   "Home & Recent Files": "Nyumbani na Faili za Hivi Karibuni",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Badilisha OFD kuwa PDF na Hifadhi",
   "About PDF-OFD Pro": "Kuhusu PDF-OFD Pro",
   "Runtime Environment": "Mazingira ya Uendeshaji",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Lugha 108 · PDF na OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Lugha 108 · PDF na OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Fungua PDF, OFD, e-Fapiao XML, au unda PDF tupu ili kuanza.",
   "Page scrubber": "Kitelezi cha ukurasa",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Fungua au unda PDF ili kupanga upya, kuzungusha, kunakili, kufuta, au kutoa kurasa.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Maandishi yaliyotolewa kwenye ukurasa wa sasa:",
   "OCR text will appear here…": "Maandishi ya OCR yataonekana hapa…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro ya Simu",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Kifaa Chako · Lugha 108 · Hakuna Kupakia Wingu",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Kifaa Chako · Lugha 108 · Hakuna Kupakia Wingu",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "Utazamaji wote wa PDF, upangaji wa kurasa, utiaji saini, usahihishaji wa kalamu nyekundu, usimbaji wa OFD, uhasibu wa leja ya e-Fapiao, Kusoma kwa Sauti, na OCR ya kifaa hufanya kazi 100% ndani ya kifaa chako. Hakuna hati, saini, au ankara zinazotoka nje ya kifaa chako.",
   "Install": "Sakinisha",
   "Install on Chromebook": "Sakinisha kwenye Chromebook",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Hifadhi kwenye Leja ya Fapiao",
   "Language pack unavailable offline": "Kifurushi cha lugha hakipatikani nje ya mtandao",
   "Interface Languages": "Lugha za Kiolesura",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Fungua au unda PDF kwanza",
+  "Open or create a document first": "Fungua au unda hati kwanza",
+  "No grading marks to save": "Hakuna alama za usahihishaji za kuhifadhi",
+  "Saved Red-Pen marks into PDF": "Alama za kalamu nyekundu zimehifadhiwa kwenye PDF",
+  "Enter custom stamp text": "Ingiza maandishi ya muhuri maalum",
+  "No marks to undo on this page": "Hakuna alama za kutendua kwenye ukurasa huu",
+  "No marks to clear on this page": "Hakuna alama za kufuta kwenye ukurasa huu",
+  "Clear all Red-Pen marks on this page?": "Futa alama zote za kalamu nyekundu kwenye ukurasa huu?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Alama ambazo hazikuhifadhiwa zimefutwa baada ya kubadilisha kurasa",
+  "Unable to modify PDF": "Imeshindwa kurekebisha PDF",
+  "Please wait for the current operation to finish": "Tafadhali subiri operesheni ya sasa ikamilike",
+  "You have unsaved changes. Discard them and open a new document?": "Una mabadiliko ambayo hayajahifadhiwa. Yafute na ufungue hati mpya?",
+  "Converted OFD to editable PDF": "OFD imebadilishwa kuwa PDF inayoweza kuhaririwa",
+  "Clear all invoices from the Fapiao Ledger?": "Futa ankara zote kutoka kwenye daftari la Fapiao?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `Alama ya IB inayotumika: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Alama inayotumika: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Muhuri "${m[1]}" umepigwa`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Muhuri ${m[1]} umepigwa`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Mfumo wa alama: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Muhuri uko tayari: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Imeshindwa kuhifadhi alama: ${t(m[1].trim(), 'sw')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(alama ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Imepangwa kiotomatiki • matumizi ${m[1]}`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" imebandikwa kwenye Dashibodi`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Assamese (অসমীয়া) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Assamese (অসমীয়া) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "মেনু",
   "Outline": "ৰূপৰেখা",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD-ক PDF-লৈ ৰূপান্তৰ কৰি সঞ্চয় কৰক",
   "About PDF-OFD Pro": "PDF-OFD Pro-ৰ বিষয়ে",
   "Runtime Environment": "ৰানটাইম পৰিৱেশ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · ১০৮টা ভাষা · PDF আৰু OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · ১০৮টা ভাষা · PDF আৰু OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "আৰম্ভ কৰিবলৈ PDF, OFD, e-Fapiao XML খোলক বা খালী PDF সৃষ্টি কৰক।",
   "Page scrubber": "পৃষ্ঠা স্লাইডাৰ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "পৃষ্ঠাবোৰ পুনৰ সজাবলৈ, ঘূৰাবলৈ, নকল কৰিবলৈ, মচিবলৈ বা উলিয়াবলৈ PDF খোলক বা সৃষ্টি কৰক।",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "বৰ্তমান পৃষ্ঠাৰ পৰা উলিওৱা পাঠ:",
   "OCR text will appear here…": "OCR পাঠ ইয়াত দেখা যাব…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro মোবাইল",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · ১০০% স্থানীয় · ১০৮টা ভাষা · কোনো ক্লাউড আপলোড নহয়",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · ১০০% স্থানীয় · ১০৮টা ভাষা · কোনো ক্লাউড আপলোড নহয়",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "সকলো PDF দৰ্শন, পৃষ্ঠা ব্যৱস্থাপনা, স্বাক্ষৰ, ৰঙা কলম মূল্যায়ন, OFD ডিকোডিং, e-Fapiao হিচাপ বহী, উচ্চস্বৰে পঢ়া আৰু ডিভাইচ OCR আপোনাৰ ডিভাইচত ১০০% স্থানীয়ভাৱে চলে। কোনো দস্তাবেজ, স্বাক্ষৰ বা চালান আপোনাৰ ডিভাইচৰ বাহিৰলৈ নাযায়।",
   "Install": "ইনষ্টল কৰক",
   "Install on Chromebook": "Chromebook-ত ইনষ্টল কৰক",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao হিচাপ বহীত সঞ্চয় কৰক",
   "Language pack unavailable offline": "অফলাইনত ভাষা পেকেজ উপলব্ধ নহয়",
   "Interface Languages": "ইণ্টাৰফেচ ভাষাসমূহ",
+  "OFD": "OFD",
+  "Open or create a PDF first": "প্ৰথমে এটা PDF খোলক বা সৃষ্টি কৰক",
+  "Open or create a document first": "প্ৰথমে এটা নথি খোলক বা সৃষ্টি কৰক",
+  "No grading marks to save": "সংৰক্ষণ কৰিবলৈ কোনো মূল্যায়ন চিহ্ন নাই",
+  "Saved Red-Pen marks into PDF": "ৰঙা কলমৰ চিহ্ন PDF-ত সংৰক্ষণ কৰা হ'ল",
+  "Enter custom stamp text": "কাষ্টম ষ্টাম্পৰ পাঠ্য দিয়ক",
+  "No marks to undo on this page": "এই পৃষ্ঠাত বাতিল কৰিবলৈ কোনো চিহ্ন নাই",
+  "No marks to clear on this page": "এই পৃষ্ঠাত মচিবলৈ কোনো চিহ্ন নাই",
+  "Clear all Red-Pen marks on this page?": "এই পৃষ্ঠাৰ সকলো ৰঙা কলমৰ চিহ্ন মচিবনে?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "পৃষ্ঠা সলনি কৰাৰ পাছত অসংৰক্ষিত চিহ্ন মচা গ'ল",
+  "Unable to modify PDF": "PDF সলনি কৰিব পৰা নগ'ল",
+  "Please wait for the current operation to finish": "অনুগ্ৰহ কৰি বৰ্তমান কাৰ্য্য সম্পূৰ্ণ হোৱালৈ অপেক্ষা কৰক",
+  "You have unsaved changes. Discard them and open a new document?": "অসংৰক্ষিত পৰিৱৰ্তন আছে। সেইবোৰ বাদ দি নতুন নথি খুলিবনে?",
+  "Converted OFD to editable PDF": "OFD সম্পাদনযোগ্য PDF-লৈ ৰূপান্তৰিত হ'ল",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao খাতাৰ পৰা সকলো চালান মচিবনে?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `সক্ৰিয় IB চিহ্ন: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `সক্ৰিয় চিহ্ন: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" ষ্টাম্প লগোৱা হ'ল`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} ষ্টাম্প লগোৱা হ'ল`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `মূল্যায়ন পাঠ্যক্ৰম: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `ষ্টাম্প সাজু: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `চিহ্ন সংৰক্ষণ বিফল: ${t(m[1].trim(), 'as')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} নম্বৰ)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `স্বয়ং-সজ্জিত • ${m[1]} বাৰ ব্যৱহৃত`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ডেছব'ৰ্ডত পিন কৰা হ'ল`;

@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Burmese (မြန်မာဘာသာ) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Burmese (မြန်မာဘာသာ) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "မီနူး",
   "Home & Recent Files": "ပင်မစာမျက်နှာနှင့် လတ်တလောဖိုင်များ",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "OFD ကို PDF ပြောင်းပြီးသိမ်းရန်",
   "About PDF-OFD Pro": "PDF-OFD Pro အကြောင်း",
   "Runtime Environment": "လုပ်ဆောင်မှုပတ်ဝန်းကျင်",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · ဘာသာစကား 108 မျိုး · PDF & OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · ဘာသာစကား 108 မျိုး · PDF & OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "စတင်ရန် PDF, OFD, e-Fapiao XML ဖွင့်ပါ သို့မဟုတ် PDF အလွတ်ဖန်တီးပါ။",
   "Page scrubber": "စာမျက်နှာရွှေ့တံ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "စာမျက်နှာများကို စီရန်၊ လှည့်ရန်၊ ပွားရန်၊ ဖျက်ရန် သို့မဟုတ် ထုတ်ယူရန် PDF ဖွင့်ပါ သို့မဟုတ် ဖန်တီးပါ။",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "လက်ရှိစာမျက်နှာမှ ထုတ်ယူထားသောစာသား:",
   "OCR text will appear here…": "OCR စာသား ဤနေရာတွင်ပေါ်လာမည်…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro မိုဘိုင်း",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · စက်တွင်း 100% · ဘာသာစကား 108 မျိုး · Cloud တင်ခြင်းမရှိ",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · စက်တွင်း 100% · ဘာသာစကား 108 မျိုး · Cloud တင်ခြင်းမရှိ",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF ကြည့်ရှုခြင်း၊ စာမျက်နှာစီခြင်း၊ လက်မှတ်ထိုးခြင်း၊ မင်နီအမှတ်ပေးခြင်း၊ OFD ဖွင့်ဖတ်ခြင်း၊ e-Fapiao စာရင်းကိုင်ခြင်း၊ အသံထွက်ဖတ်ခြင်းနှင့် စက်တွင်း OCR အားလုံးသည် သင့်စက်ပေါ်တွင် 100% စက်တွင်းအလုပ်လုပ်ပါသည်။ စာရွက်စာတမ်း၊ လက်မှတ် သို့မဟုတ် ပြေစာများ သင့်စက်မှထွက်ခွာခြင်းမရှိပါ။",
   "Install": "ထည့်သွင်းရန်",
   "Install on Chromebook": "Chromebook တွင်ထည့်သွင်းရန်",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Fapiao စာရင်းတွင်သိမ်းရန်",
   "Language pack unavailable offline": "အော့ဖ်လိုင်းတွင် ဘာသာစကားပက်ကေ့ချ် မရနိုင်ပါ",
   "Interface Languages": "အင်တာဖေ့စ်ဘာသာစကားများ",
+  "OFD": "OFD",
+  "Open or create a PDF first": "PDF ဖိုင်ကို ဦးစွာဖွင့်ပါ သို့မဟုတ် ဖန်တီးပါ",
+  "Open or create a document first": "စာရွက်စာတမ်းကို ဦးစွာဖွင့်ပါ သို့မဟုတ် ဖန်တီးပါ",
+  "No grading marks to save": "သိမ်းဆည်းရန် အမှတ်ပေးအမှတ်အသား မရှိပါ",
+  "Saved Red-Pen marks into PDF": "ဘောပင်အနီအမှတ်အသားများကို PDF ထဲသို့ သိမ်းဆည်းပြီးပါပြီ",
+  "Enter custom stamp text": "စိတ်ကြိုက်တံဆိပ်တုံးစာသား ထည့်သွင်းပါ",
+  "No marks to undo on this page": "ဤစာမျက်နှာတွင် နောက်ပြန်ဆုတ်ရန် အမှတ်အသား မရှိပါ",
+  "No marks to clear on this page": "ဤစာမျက်နှာတွင် ရှင်းလင်းရန် အမှတ်အသား မရှိပါ",
+  "Clear all Red-Pen marks on this page?": "ဤစာမျက်နှာရှိ ဘောပင်အနီအမှတ်အသားအားလုံးကို ရှင်းလင်းမလား?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "စာမျက်နှာပြောင်းလဲပြီးနောက် မသိမ်းရသေးသော အမှတ်အသားများကို ရှင်းလင်းပြီးပါပြီ",
+  "Unable to modify PDF": "PDF ကို ပြင်ဆင်၍ မရပါ",
+  "Please wait for the current operation to finish": "လက်ရှိလုပ်ဆောင်ချက် ပြီးဆုံးသည်အထိ ခဏစောင့်ပါ",
+  "You have unsaved changes. Discard them and open a new document?": "မသိမ်းဆည်းရသေးသော ပြောင်းလဲမှုများ ရှိပါသည်။ စွန့်ပယ်ပြီး စာရွက်စာတမ်းအသစ် ဖွင့်မလား?",
+  "Converted OFD to editable PDF": "OFD ကို ပြင်ဆင်နိုင်သော PDF အဖြစ် ပြောင်းလဲပြီးပါပြီ",
+  "Clear all invoices from the Fapiao Ledger?": "Fapiao စာရင်းထဲမှ ပြေစာအားလုံးကို ရှင်းလင်းမလား?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `လက်ရှိ IB အမှတ်: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `လက်ရှိ အမှတ်အသား: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `"${m[1]}" တံဆိပ်တုံး နှိပ်ပြီးပါပြီ`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `${m[1]} တံဆိပ်တုံး နှိပ်ပြီးပါပြီ`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `အမှတ်ပေးစနစ်: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `တံဆိပ်တုံး အဆင်သင့်ဖြစ်ပါပြီ: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `အမှတ်အသားများ သိမ်းဆည်းမရပါ: ${t(m[1].trim(), 'my')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(${m[1]} မှတ်)`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `အလိုအလျောက် စုစည်းထားမှု • ${m[1]} ကြိမ် သုံးပြီး`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `"${m[1]}" ကို ဒက်ရှ်ဘုတ်တွင် ပင်ထိုးပြီးပါပြီ`;

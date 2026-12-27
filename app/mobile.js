@@ -2,7 +2,7 @@
  * Standard Shareable build: zero external CDNs, zero eval, zero cloud uploads.
  */
 
-import { initI18n, getLang } from './i18n/i18n.js';
+import { initI18n, getLang, translateString } from './i18n/i18n.js';
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import {
   esc,
@@ -1246,7 +1246,7 @@ function stopTtsIfActive() {
 
 function confirmDiscardDirtyIfNeeded() {
   if (state.docKind !== 'none' && (state.dirty || hasUnsavedGradeMarks())) {
-    return window.confirm('You have unsaved changes. Discard them and open a new document?');
+    return window.confirm(translateString('You have unsaved changes. Discard them and open a new document?'));
   }
   return true;
 }
@@ -3238,25 +3238,28 @@ function initSigCreatorModal() {
 
 function parseStampPoints(label) {
   const s = String(label || '').trim().replace(/\u2212/g, '-');
+  if (!s) return 0;
   if (/^total\b/i.test(s)) return 0;
+  if (s === '✓' || s === '✔') return 1;
   // Handle mixed half-numbers like "+1½", "-1½", "1½"
-  const mixedHalf = s.match(/([+-]?)\s*(\d+)\s*½/);
+  const mixedHalf = s.match(/(?:^|[\s(\[:])([+-]?)\s*(\d+)\s*½(?:$|[\s)\]])/);
   if (mixedHalf) {
     const sign = mixedHalf[1] === '-' ? -1 : 1;
     return sign * (parseInt(mixedHalf[2], 10) + 0.5);
   }
   // Handle standalone "½", "+½", "-½"
-  const halfOnly = s.match(/([+-]?)\s*½/);
+  const halfOnly = s.match(/(?:^|[\s(\[:])([+-]?)\s*½(?:$|[\s)\]])/);
   if (halfOnly) {
     return halfOnly[1] === '-' ? -0.5 : 0.5;
   }
-  const signed = s.match(/([+-]\s*\d+(?:\.\d+)?)/);
+  const signed = s.match(/(?:^|[\s(\[:])([+-]\s*\d+(?:\.\d+)?)/);
   if (signed) return parseFloat(signed[1].replace(/\s+/g, ''));
   // Fraction stamps like "1/2", "Q1: 2/4", "3.5/5"
   const frac = s.match(/(?:^|[\s:(\[])(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?:$|[\s)\]])/);
   if (frac) return parseFloat(frac[1]);
-  // A-Level UK/Cambridge STEM mark-scheme codes (M1, dM1, A1, B1 = +1 mark; M0, A0 = 0)
-  if (/^(?:d?M1|A1|B1)$/i.test(s)) return 1;
+  // A-Level UK/Cambridge STEM mark-scheme codes
+  if (/^(?:d?M1|A1|B1|FT|SC)$/i.test(s)) return 1;
+  if (/^(?:d?M2|A2|B2)$/i.test(s)) return 2;
   if (/^(?:d?M0|A0|B0)$/i.test(s)) return 0;
   // Standalone numeric stamp like "3" or "2.5"
   const plain = s.match(/^(\d+(?:\.\d+)?)$/);
@@ -3491,7 +3494,7 @@ async function renderGradeStage() {
 function addGradeStamp(text, xNorm, yNorm, { isTotal = false } = {}) {
   if (state.docKind !== 'pdf') {
     showToast('Open or create a PDF first');
-    return;
+    return false;
   }
   if (!state.gradeMarks[state.currentPage]) state.gradeMarks[state.currentPage] = [];
   state.gradeMarks[state.currentPage].push({
@@ -3506,6 +3509,7 @@ function addGradeStamp(text, xNorm, yNorm, { isTotal = false } = {}) {
   state.dirty = true;
   updateTopBar();
   redrawGradeOverlay();
+  return true;
 }
 
 async function saveGradeMarksToPdf({ silent = false } = {}) {
@@ -3578,25 +3582,44 @@ function renderMobileGradeStamps() {
   if (!wrap) return;
   const curr = MOBILE_CURRICULUM_STAMPS[state.gradeCurriculum] ? state.gradeCurriculum : 'ib';
   const list = MOBILE_CURRICULUM_STAMPS[curr];
+  if (!list.includes(state.activeStamp)) {
+    state.activeStamp = list[0] || '+1';
+  }
   wrap.innerHTML = '';
   for (const lbl of list) {
     const btn = document.createElement('button');
-    btn.className = 'stamp-chip' + (state.activeStamp === lbl ? ' active' : '');
+    const isActive = state.activeStamp === lbl;
+    btn.type = 'button';
+    btn.className = 'stamp-chip' + (isActive ? ' active' : '');
     btn.dataset.stamp = lbl;
+    btn.dir = 'ltr';
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     btn.setAttribute('data-no-i18n', 'true');
     btn.textContent = lbl;
     btn.addEventListener('click', () => {
       state.activeStamp = lbl;
       state.gradeTool = 'stamp';
-      wrap.querySelectorAll('[data-stamp]').forEach((b) => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('[data-grade-tool]').forEach((b) => b.classList.toggle('active', b.dataset.gradeTool === 'stamp'));
+      wrap.querySelectorAll('[data-stamp]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-grade-tool]').forEach((b) => {
+        const on = b.dataset.gradeTool === 'stamp';
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       syncGradeOverlayInteractionMode();
     });
     wrap.appendChild(btn);
   }
   document.querySelectorAll('[data-grade-curr]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.gradeCurr === curr);
+    const on = b.dataset.gradeCurr === curr;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  const bar = $('gradeStampsBar');
+  if (bar) bar.scrollLeft = 0;
 }
 
 function initGradeInteractions() {
@@ -3616,17 +3639,27 @@ function initGradeInteractions() {
     });
   });
 
+  const syncToolBtns = () => {
+    document.querySelectorAll('[data-grade-tool]').forEach((b) => {
+      const on = b.dataset.gradeTool === state.gradeTool;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+  syncToolBtns();
   document.querySelectorAll('[data-grade-tool]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.gradeTool = btn.dataset.gradeTool;
-      document.querySelectorAll('[data-grade-tool]').forEach((b) => b.classList.toggle('active', b === btn));
+      syncToolBtns();
       syncGradeOverlayInteractionMode();
     });
   });
 
   const syncStyleBtns = () => {
     document.querySelectorAll('[data-grade-style]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.gradeStyle === state.gradeStyle);
+      const on = b.dataset.gradeStyle === state.gradeStyle;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   };
   syncStyleBtns();
@@ -3647,8 +3680,11 @@ function initGradeInteractions() {
     }
     state.activeStamp = val;
     state.gradeTool = 'stamp';
-    document.querySelectorAll('[data-stamp]').forEach((b) => b.classList.remove('active'));
-    document.querySelectorAll('[data-grade-tool]').forEach((b) => b.classList.toggle('active', b.dataset.gradeTool === 'stamp'));
+    document.querySelectorAll('[data-stamp]').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    syncToolBtns();
     syncGradeOverlayInteractionMode();
     showToast(`Stamp ready: ${val}`);
   });
@@ -3656,8 +3692,9 @@ function initGradeInteractions() {
   $('btnStampTotal').addEventListener('click', () => {
     const { docTotal } = computeGradeTotals();
     const label = `TOTAL: ${formatGradeNumber(docTotal)}`;
-    addGradeStamp(label, 0.80, 0.08, { isTotal: true });
-    showToast(`Stamped ${label}`);
+    if (addGradeStamp(label, 0.80, 0.08, { isTotal: true })) {
+      showToast(`Stamped ${label}`);
+    }
   });
 
   $('btnGradeUndo').addEventListener('click', () => {
@@ -3676,7 +3713,7 @@ function initGradeInteractions() {
       showToast('No marks to clear on this page');
       return;
     }
-    if (!window.confirm('Clear all Red-Pen marks on this page?')) return;
+    if (!window.confirm(translateString('Clear all Red-Pen marks on this page?'))) return;
     state.gradeMarks[state.currentPage] = [];
     redrawGradeOverlay();
   });
@@ -4486,7 +4523,7 @@ function wireEvents() {
       showToast('Ledger is already empty');
       return;
     }
-    if (!window.confirm('Clear all invoices from the Fapiao Ledger?')) return;
+    if (!window.confirm(translateString('Clear all invoices from the Fapiao Ledger?'))) return;
     const ok = clearFapiaoLedger();
     renderLedgerList();
     showToast(ok ? 'Cleared Fapiao Ledger' : 'Storage error: could not clear ledger');

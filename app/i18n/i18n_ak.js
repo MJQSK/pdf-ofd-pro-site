@@ -1,4 +1,4 @@
-/* PDF-OFD Pro, Complete Akan / Twi (Twi) Localization Pack (734 keys) */
+/* PDF-OFD Pro, Complete Akan / Twi (Twi) Localization Pack (749 keys) */
 export const DICT = {
   "Menu": "Mɛnu",
   "Outline": "Ano Nsensanee",
@@ -704,7 +704,7 @@ export const DICT = {
   "Convert OFD to PDF & Save": "Dane OFD kɔ PDF na Kora",
   "About PDF-OFD Pro": "Fa PDF-OFD Pro Ho",
   "Runtime Environment": "Adwuma Beaɛ",
-  "v1.5.2 · 108 Languages · PDF & OFD": "v1.5.2 · Kasa 108 · PDF ne OFD",
+  "v1.5.3 · 108 Languages · PDF & OFD": "v1.5.3 · Kasa 108 · PDF ne OFD",
   "Open a PDF, OFD, e-Fapiao XML, or create a blank PDF to begin.": "Bue PDF, OFD, e-Fapiao XML, anaa yɛ PDF a hwee nni mu de hyɛ ase.",
   "Page scrubber": "Kratafa tweadeɛ",
   "Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.": "Bue anaa yɛ PDF na hyehyɛ, dane, yɛ bi, popa, anaa yi nkratafa.",
@@ -714,7 +714,7 @@ export const DICT = {
   "Extracted text from current page:": "Nsɛm a wɔyii fii kratafa yi so:",
   "OCR text will appear here…": "OCR nsɛm bɛda adi wɔ ha…",
   "PDF-OFD Pro Mobile": "PDF-OFD Pro Mobile",
-  "v1.5.2 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.2 · 100% Wɔ Afidie So · Kasa 108 · Hwee Nkɔ Cloud",
+  "v1.5.3 · 100% Local · 108 Languages · Zero Cloud Uploads": "v1.5.3 · 100% Wɔ Afidie So · Kasa 108 · Hwee Nkɔ Cloud",
   "All PDF viewing, page organization, signing, Red-Pen grading, OFD decoding, e-Fapiao ledger accounting, Read Aloud, and on-device OCR run 100% locally on your device. No document bytes, signatures, or invoices ever leave your device.": "PDF nhwehwɛmu, nkratafa nhyehyɛe, nsano, kyerɛwdua kɔkɔɔ ahyɛnsode, OFD nkyerɛase, e-Fapiao akontaabu, Kenkan Denden, ne OCR nyinaa yɛ adwuma 100% wɔ wo afidie so. Krataa, nsano, anaa ka krataa biara mfiri wo afidie so.",
   "Install": "Hyɛ mu",
   "Install on Chromebook": "Hyɛ mu wɔ Chromebook so",
@@ -734,6 +734,21 @@ export const DICT = {
   "Save to Fapiao Ledger": "Kora wɔ Fapiao Akontaabu mu",
   "Language pack unavailable offline": "Kasa nhyehyɛe nni hɔ wɔ offline",
   "Interface Languages": "Afidie Kasa",
+  "OFD": "OFD",
+  "Open or create a PDF first": "Bue anaa yɛ PDF ansa",
+  "Open or create a document first": "Bue anaa yɛ krataa ansa",
+  "No grading marks to save": "Nkrataa abodin agyiraehyɛde biara nni hɔ a wɔbɛsie",
+  "Saved Red-Pen marks into PDF": "Wɔasie kɔkɔɔ pɛn agyiraehyɛde wɔ PDF mu",
+  "Enter custom stamp text": "Kyerɛw wo ankasa stamp nsɛm",
+  "No marks to undo on this page": "Agyiraehyɛde biara nni kratafa yi so a wɔbɛsan akyi",
+  "No marks to clear on this page": "Agyiraehyɛde biara nni kratafa yi so a wɔbɛpopa",
+  "Clear all Red-Pen marks on this page?": "Popa kɔkɔɔ pɛn agyiraehyɛde nyinaa wɔ kratafa yi so?",
+  "Unsaved Red-Pen marks cleared after page reorder/delete": "Wɔapopa agyiraehyɛde a wɔansie wɔ kratafa nsakrae akyi",
+  "Unable to modify PDF": "Entumi nsesa PDF",
+  "Please wait for the current operation to finish": "Yɛsrɛ twɛn kosi sɛ adwuma yi bɛwie",
+  "You have unsaved changes. Discard them and open a new document?": "Wowɔ nsakrae a wɔansie. Tow gu na bue krataa foforo?",
+  "Converted OFD to editable PDF": "Wɔadane OFD ayɛ no PDF a wotumi sesa",
+  "Clear all invoices from the Fapiao Ledger?": "Popa akontaabuo nkrataa nyinaa fi Fapiao nwoma mu?",
 };
 
 export function translatePattern(lookupKey, t) {
@@ -754,6 +769,10 @@ export function translatePattern(lookupKey, t) {
   if ((m = lookupKey.match(/^Active IB mark: (.+)$/))) return `IB ahyɛnsode a ɛreyɛ adwuma: ${m[1]}`;
   if ((m = lookupKey.match(/^Active mark: (.+)$/))) return `Ahyɛnsode a ɛreyɛ adwuma: ${m[1]}`;
   if ((m = lookupKey.match(/^Stamped "(.+)"$/))) return `Wɔde stampu "${m[1]}" ato so`;
+  if ((m = lookupKey.match(/^Stamped (.+)$/))) return `Wɔde stampu ${m[1]} ato so`;
+  if ((m = lookupKey.match(/^Grading curriculum: (.+)$/))) return `Abodin nhyehyɛe: ${m[1]}`;
+  if ((m = lookupKey.match(/^Stamp ready: (.+)$/))) return `Stamp ayɛ krado: ${m[1]}`;
+  if ((m = lookupKey.match(/^Failed to save marks: (.+)$/))) return `Antumi ansie agyiraehyɛde: ${t(m[1].trim(), 'ak')}`;
   if ((m = lookupKey.match(/^\((\d+) marks?\)$/))) return `(maka ${m[1]})`;
   if ((m = lookupKey.match(/^Auto-curated • (\d+) uses$/))) return `Wɔapaw ɔtomatik • mpɛn ${m[1]} a wɔde adi dwuma`;
   if ((m = lookupKey.match(/^Pinned "(.+)" to Dashboard$/))) return `Wɔde "${m[1]}" abɔ Dasbɔd so`;
