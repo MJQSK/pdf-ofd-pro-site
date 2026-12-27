@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "你有未儲存嘅更改。確定放棄並開啟新文件？",
   "Converted OFD to editable PDF": "已將 OFD 轉換成可編輯 PDF",
   "Clear all invoices from the Fapiao Ledger?": "確定清空發票台帳入面全部發票？",
+  "Page:": "頁：",
+  "Doc:": "文件：",
+  "Save Marks to PDF": "將批改儲存入 PDF",
+  "Custom…": "自訂…",
+  "Custom stamp text": "自訂圖章文字",
+  "Red-Pen Grading Studio": "紅筆批改工作室",
 };
 
 export function translatePattern(lookupKey, t) {

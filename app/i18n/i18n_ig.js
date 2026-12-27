@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Ị nwere mgbanwe echekwaghị. Tụfuo ha ma mepee akwụkwọ ọhụrụ?",
   "Converted OFD to editable PDF": "Agbanwere OFD ka ọ bụrụ PDF enwere ike idezi",
   "Clear all invoices from the Fapiao Ledger?": "Hichapụ akwụkwọ ọnụahịa niile na akwụkwọ Fapiao?",
+  "Page:": "Peeji:",
+  "Doc:": "Akwụkwọ:",
+  "Save Marks to PDF": "Chekwaa akara na PDF",
+  "Custom…": "Ahaziri…",
+  "Custom stamp text": "Ederede stampụ nke gị",
+  "Red-Pen Grading Studio": "Ụlọ Nyocha Akara Mkpịsị Uhie",
 };
 
 export function translatePattern(lookupKey, t) {

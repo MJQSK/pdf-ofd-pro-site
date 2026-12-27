@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Adunay mga kausaban nga wala ma-save. Ilabay kini ug ablihan ang bag-ong dokumento?",
   "Converted OFD to editable PDF": "Gibalhin ang OFD ngadto sa ma-edit nga PDF",
   "Clear all invoices from the Fapiao Ledger?": "Papason ang tanang resibo sa Fapiao Ledger?",
+  "Page:": "Panid:",
+  "Doc:": "Dok.:",
+  "Save Marks to PDF": "I-save ang mga marka sa PDF",
+  "Custom…": "Gipahiangay…",
+  "Custom stamp text": "Custom nga teksto sa selyo",
+  "Red-Pen Grading Studio": "Pulang Bolpen nga Studio sa Paggrado",
 };
 
 export function translatePattern(lookupKey, t) {

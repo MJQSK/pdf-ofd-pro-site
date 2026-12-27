@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "आपके पास असहेजे परिवर्तन हैं। उन्हें त्यागें और नया दस्तावेज़ खोलें?",
   "Converted OFD to editable PDF": "OFD को संपादन योग्य PDF में बदला गया",
   "Clear all invoices from the Fapiao Ledger?": "क्या Fapiao बही से सभी चालान हटाएं?",
+  "Page:": "पृष्ठ:",
+  "Doc:": "दस्तावेज़:",
+  "Save Marks to PDF": "निशान PDF में सहेजें",
+  "Custom…": "कस्टम…",
+  "Custom stamp text": "कस्टम स्टैम्प टेक्स्ट",
+  "Red-Pen Grading Studio": "लाल-पेन मूल्यांकन स्टूडियो",
 };
 
 export function translatePattern(lookupKey, t) {

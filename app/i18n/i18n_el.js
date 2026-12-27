@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Έχετε μη αποθηκευμένες αλλαγές. Να απορριφθούν και να ανοίξει νέο έγγραφο;",
   "Converted OFD to editable PDF": "Το OFD μετατράπηκε σε επεξεργάσιμο PDF",
   "Clear all invoices from the Fapiao Ledger?": "Εκκαθάριση όλων των τιμολογίων από το μητρώο Fapiao;",
+  "Page:": "Σελίδα:",
+  "Doc:": "Έγγρ.:",
+  "Save Marks to PDF": "Αποθήκευση σημειώσεων σε PDF",
+  "Custom…": "Προσαρμοσμένο…",
+  "Custom stamp text": "Κείμενο προσαρμοσμένης σφραγίδας",
+  "Red-Pen Grading Studio": "Στούντιο βαθμολόγησης με κόκκινο στυλό",
 };
 
 export function translatePattern(lookupKey, t) {

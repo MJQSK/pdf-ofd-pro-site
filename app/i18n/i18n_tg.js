@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Тағйироти захиранашуда мавҷуданд. Онҳоро рад карда ҳуҷҷати нав кушоед?",
   "Converted OFD to editable PDF": "OFD ба PDF-и таҳриршаванда табдил дода шуд",
   "Clear all invoices from the Fapiao Ledger?": "Ҳамаи ҳисобномаҳо аз дафтари Fapiao пок шаванд?",
+  "Page:": "Саҳифа:",
+  "Doc:": "Ҳуҷҷат:",
+  "Save Marks to PDF": "Захираи аломатҳо дар PDF",
+  "Custom…": "Фармоишӣ…",
+  "Custom stamp text": "Матни мӯҳри фармоишӣ",
+  "Red-Pen Grading Studio": "Студияи баҳогузорӣ бо қалами сурх",
 };
 
 export function translatePattern(lookupKey, t) {

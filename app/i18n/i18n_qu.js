@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Mana waqaychasqa t'ikraykuna kan. Saqispa musuq qillqata kichaychu?",
   "Converted OFD to editable PDF": "OFD qillqay atina PDF-man t'ikrasqa",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao qillqamanta llapa facturakunata pichaychu?",
+  "Page:": "Raphi:",
+  "Doc:": "Qillqa:",
+  "Save Marks to PDF": "Markakunata PDF-pi waqaychay",
+  "Custom…": "Kikin…",
+  "Custom stamp text": "Kikillayki sellop qillqan",
+  "Red-Pen Grading Studio": "Puka Qillqanawan Chaninchana Wasi",
 };
 
 export function translatePattern(lookupKey, t) {

@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Aveți modificări nesalvate. Le renunțați și deschideți un document nou?",
   "Converted OFD to editable PDF": "OFD convertit în PDF editabil",
   "Clear all invoices from the Fapiao Ledger?": "Ștergeți toate facturile din registrul Fapiao?",
+  "Page:": "Pagină:",
+  "Doc:": "Doc.:",
+  "Save Marks to PDF": "Salvează marcajele în PDF",
+  "Custom…": "Personalizat…",
+  "Custom stamp text": "Text ștampilă personalizată",
+  "Red-Pen Grading Studio": "Studio de corectare cu pix roșu",
 };
 
 function roCount(n, sg, pl) {

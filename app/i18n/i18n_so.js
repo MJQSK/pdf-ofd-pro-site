@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Waxaa jira isbeddello aan la kaydin. Ma tuurtaa oo ma furtaa dukumeenti cusub?",
   "Converted OFD to editable PDF": "OFD waxaa loo beddelay PDF la tafatiri karo",
   "Clear all invoices from the Fapiao Ledger?": "Ma la nadiifiyaa dhammaan qaansheegyada diiwaanka Fapiao?",
+  "Page:": "Bog:",
+  "Doc:": "Duk.:",
+  "Save Marks to PDF": "Ku kaydi calaamadaha PDF",
+  "Custom…": "Gaar ah…",
+  "Custom stamp text": "Qoraalka shaabadda gaarka ah",
+  "Red-Pen Grading Studio": "Istuudiyaha Qiimaynta Qalinka Cas",
 };
 
 export function translatePattern(lookupKey, t) {

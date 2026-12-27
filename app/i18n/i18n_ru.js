@@ -807,6 +807,12 @@ export const RU_DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Есть несохранённые изменения. Отбросить их и открыть новый документ?",
   "Converted OFD to editable PDF": "OFD конвертирован в редактируемый PDF",
   "Clear all invoices from the Fapiao Ledger?": "Очистить все счета из реестра Fapiao?",
+  "Page:": "Стр.:",
+  "Doc:": "Док.:",
+  "Save Marks to PDF": "Сохранить пометки в PDF",
+  "Custom…": "Свой…",
+  "Custom stamp text": "Текст своего штампа",
+  "Red-Pen Grading Studio": "Студия проверки красной ручкой",
 };
 
 export function translatePatternRu(lookupKey, translateStringFn) {

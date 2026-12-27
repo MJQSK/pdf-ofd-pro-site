@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Una mabadiliko ambayo hayajahifadhiwa. Yafute na ufungue hati mpya?",
   "Converted OFD to editable PDF": "OFD imebadilishwa kuwa PDF inayoweza kuhaririwa",
   "Clear all invoices from the Fapiao Ledger?": "Futa ankara zote kutoka kwenye daftari la Fapiao?",
+  "Page:": "Ukurasa:",
+  "Doc:": "Hati:",
+  "Save Marks to PDF": "Hifadhi Alama kwenye PDF",
+  "Custom…": "Maalum…",
+  "Custom stamp text": "Maandishi ya muhuri maalum",
+  "Red-Pen Grading Studio": "Studio ya Uwekaji Alama ya Kalamu Nyekundu",
 };
 
 export function translatePattern(lookupKey, t) {

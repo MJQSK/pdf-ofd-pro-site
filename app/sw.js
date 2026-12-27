@@ -1,6 +1,6 @@
 /* PDF-OFD Pro v1.5.3 - 100% Offline Chromebook (ChromeOS) Service Worker */
 /* Auto-generated manifest placeholders are filled by pdf_studio/build_chromebook.py */
-const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.3-826e5d13af';
+const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.3-e2445c96cf';
 const CORE_PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
@@ -26,111 +26,7 @@ const ALL_ASSETS = [
   "./chromebook.css",
   "./chromebook.js",
   "./i18n/i18n.js",
-  "./i18n/i18n_af.js",
-  "./i18n/i18n_ak.js",
-  "./i18n/i18n_am.js",
-  "./i18n/i18n_ar.js",
-  "./i18n/i18n_as.js",
-  "./i18n/i18n_az.js",
-  "./i18n/i18n_bg.js",
-  "./i18n/i18n_bho.js",
-  "./i18n/i18n_bn.js",
-  "./i18n/i18n_bs.js",
-  "./i18n/i18n_ca.js",
-  "./i18n/i18n_ceb.js",
-  "./i18n/i18n_cs.js",
-  "./i18n/i18n_da.js",
-  "./i18n/i18n_de.js",
-  "./i18n/i18n_el.js",
-  "./i18n/i18n_es.js",
-  "./i18n/i18n_et.js",
-  "./i18n/i18n_eu.js",
-  "./i18n/i18n_fa.js",
-  "./i18n/i18n_fi.js",
-  "./i18n/i18n_fr.js",
-  "./i18n/i18n_ga.js",
-  "./i18n/i18n_gl.js",
-  "./i18n/i18n_gn.js",
-  "./i18n/i18n_gu.js",
-  "./i18n/i18n_ha.js",
-  "./i18n/i18n_he.js",
-  "./i18n/i18n_hi.js",
-  "./i18n/i18n_hmn.js",
-  "./i18n/i18n_hr.js",
-  "./i18n/i18n_ht.js",
-  "./i18n/i18n_hu.js",
-  "./i18n/i18n_hy.js",
-  "./i18n/i18n_id.js",
-  "./i18n/i18n_ig.js",
-  "./i18n/i18n_ilo.js",
-  "./i18n/i18n_is.js",
-  "./i18n/i18n_it.js",
-  "./i18n/i18n_ja.js",
-  "./i18n/i18n_jv.js",
-  "./i18n/i18n_ka.js",
-  "./i18n/i18n_kk.js",
-  "./i18n/i18n_km.js",
-  "./i18n/i18n_kn.js",
-  "./i18n/i18n_ko.js",
-  "./i18n/i18n_ku.js",
-  "./i18n/i18n_ky.js",
-  "./i18n/i18n_lg.js",
-  "./i18n/i18n_ln.js",
-  "./i18n/i18n_lo.js",
-  "./i18n/i18n_lt.js",
-  "./i18n/i18n_lv.js",
-  "./i18n/i18n_mai.js",
-  "./i18n/i18n_mg.js",
-  "./i18n/i18n_mi.js",
-  "./i18n/i18n_mk.js",
-  "./i18n/i18n_ml.js",
-  "./i18n/i18n_mn.js",
-  "./i18n/i18n_mr.js",
-  "./i18n/i18n_ms.js",
-  "./i18n/i18n_mt.js",
-  "./i18n/i18n_my.js",
-  "./i18n/i18n_ne.js",
-  "./i18n/i18n_nl.js",
-  "./i18n/i18n_no.js",
-  "./i18n/i18n_ny.js",
-  "./i18n/i18n_om.js",
-  "./i18n/i18n_or.js",
-  "./i18n/i18n_pa.js",
-  "./i18n/i18n_pl.js",
-  "./i18n/i18n_ps.js",
-  "./i18n/i18n_pt.js",
-  "./i18n/i18n_qu.js",
-  "./i18n/i18n_ro.js",
   "./i18n/i18n_ru.js",
-  "./i18n/i18n_rw.js",
-  "./i18n/i18n_sd.js",
-  "./i18n/i18n_si.js",
-  "./i18n/i18n_sk.js",
-  "./i18n/i18n_sl.js",
-  "./i18n/i18n_sn.js",
-  "./i18n/i18n_so.js",
-  "./i18n/i18n_sq.js",
-  "./i18n/i18n_sr.js",
-  "./i18n/i18n_st.js",
-  "./i18n/i18n_su.js",
-  "./i18n/i18n_sv.js",
-  "./i18n/i18n_sw.js",
-  "./i18n/i18n_ta.js",
-  "./i18n/i18n_te.js",
-  "./i18n/i18n_tg.js",
-  "./i18n/i18n_th.js",
-  "./i18n/i18n_ti.js",
-  "./i18n/i18n_tk.js",
-  "./i18n/i18n_tl.js",
-  "./i18n/i18n_tr.js",
-  "./i18n/i18n_ur.js",
-  "./i18n/i18n_uz.js",
-  "./i18n/i18n_vi.js",
-  "./i18n/i18n_wo.js",
-  "./i18n/i18n_xh.js",
-  "./i18n/i18n_yo.js",
-  "./i18n/i18n_yue.js",
-  "./i18n/i18n_zu.js",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
   "./icons/icon-192.png",
@@ -471,12 +367,17 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (!req || req.method !== 'GET') return;
+  if (!req) return;
 
-  const url = new URL(req.url);
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (_) {
+    return;
+  }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Strict zero-network privacy guard: block any cross-origin outbound fetch
+  // Strict zero-network privacy guard: block any cross-origin outbound fetch (all HTTP methods)
   if (url.origin !== self.location.origin) {
     event.respondWith(
       new Response('Offline Only: external network requests are disabled in PDF-OFD Pro.', {
@@ -487,6 +388,8 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  if (req.method !== 'GET') return;
 
   // Navigation requests -> serve cached index.html offline-first from this cache only
   if (req.mode === 'navigate') {

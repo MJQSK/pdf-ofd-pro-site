@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Хадгалаагүй өөрчлөлт байна. Түүнийг орхиж шинэ баримт нээх үү?",
   "Converted OFD to editable PDF": "OFD-г засварлах боломжтой PDF болгон хөрвүүллээ",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao бүртгэлээс бүх нэхэмжлэхийг цэвэрлэх үү?",
+  "Page:": "Хуудас:",
+  "Doc:": "Баримт:",
+  "Save Marks to PDF": "Тэмдэглэгээг PDF-д хадгалах",
+  "Custom…": "Өөрийн…",
+  "Custom stamp text": "Тусгай тамганы бичвэр",
+  "Red-Pen Grading Studio": "Улаан үзгийн дүгнэлтийн студи",
 };
 
 export function translatePattern(lookupKey, t) {

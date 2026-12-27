@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "సేవ్ చేయని మార్పులు ఉన్నాయి. వాటిని విస్మరించి కొత్త డాక్యుమెంట్ తెరవాలా?",
   "Converted OFD to editable PDF": "OFD సవరించదగిన PDFగా మార్చబడింది",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao లెడ్జర్ నుండి అన్ని ఇన్‌వాయిస్‌లను క్లియర్ చేయాలా?",
+  "Page:": "పేజీ:",
+  "Doc:": "డాక్యుమెంట్:",
+  "Save Marks to PDF": "గుర్తులను PDFలో సేవ్ చేయండి",
+  "Custom…": "అనుకూల…",
+  "Custom stamp text": "కస్టమ్ స్టాంప్ వచనం",
+  "Red-Pen Grading Studio": "రెడ్-పెన్ గ్రేడింగ్ స్టూడియో",
 };
 
 export function translatePattern(lookupKey, t) {

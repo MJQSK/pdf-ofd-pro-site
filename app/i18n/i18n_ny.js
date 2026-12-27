@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Muli ndi zosintha zosasungidwa. Muzitaye ndikutsegula chikalata chatsopano?",
   "Converted OFD to editable PDF": "OFD yasinthidwa kukhala PDF yosinthika",
   "Clear all invoices from the Fapiao Ledger?": "Fufutani ma invoice onse mubuku la Fapiao?",
+  "Page:": "Tsamba:",
+  "Doc:": "Chikalata:",
+  "Save Marks to PDF": "Sungani zizindikiro mu PDF",
+  "Custom…": "Mwakufuna kwanu…",
+  "Custom stamp text": "Mawu achidindo anu",
+  "Red-Pen Grading Studio": "Situdiyo Yochonga ya Cholembera Chofiira",
 };
 
 export function translatePattern(lookupKey, t) {

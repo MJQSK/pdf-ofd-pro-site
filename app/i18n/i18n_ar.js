@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "لديك تغييرات غير محفوظة. هل تريد تجاهلها وفتح مستند جديد؟",
   "Converted OFD to editable PDF": "تم تحويل OFD إلى ملف PDF قابل للتعديل",
   "Clear all invoices from the Fapiao Ledger?": "هل تريد مسح جميع الفواتير من سجل Fapiao؟",
+  "Page:": "الصفحة:",
+  "Doc:": "المستند:",
+  "Save Marks to PDF": "حفظ العلامات في PDF",
+  "Custom…": "مخصص…",
+  "Custom stamp text": "نص الختم المخصص",
+  "Red-Pen Grading Studio": "استوديو التصحيح بالقلم الأحمر",
 };
 
 export function translatePattern(lookupKey, t) {

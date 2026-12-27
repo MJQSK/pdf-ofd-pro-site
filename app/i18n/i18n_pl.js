@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Masz niezapisane zmiany. Odrzucić je i otworzyć nowy dokument?",
   "Converted OFD to editable PDF": "Przekonwertowano OFD na edytowalny PDF",
   "Clear all invoices from the Fapiao Ledger?": "Wyczyścić wszystkie faktury z rejestru Fapiao?",
+  "Page:": "Strona:",
+  "Doc:": "Dok.:",
+  "Save Marks to PDF": "Zapisz oznaczenia w PDF",
+  "Custom…": "Własny…",
+  "Custom stamp text": "Własny tekst pieczątki",
+  "Red-Pen Grading Studio": "Studio oceniania czerwonym długopisem",
 };
 
 function plPlural(n, one, few, many) {

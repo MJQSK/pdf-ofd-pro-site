@@ -256,9 +256,9 @@
         <div class="search-bar" id="viewerSearchBar" hidden>
           <input type="search" id="viewerSearchInput" placeholder="Find text in PDF…" aria-label="Find text in PDF" />
           <span class="muted" id="viewerSearchCount" dir="ltr" data-no-i18n="true">0/0</span>
-          <button class="btn btn-sm" id="btnSearchPrev" title="Previous">‹</button>
-          <button class="btn btn-sm" id="btnSearchNext" title="Next">›</button>
-          <button class="btn btn-sm" id="btnSearchClose" title="Close">✕</button>
+          <button class="btn btn-sm" id="btnSearchPrev" title="Previous" aria-label="Previous">‹</button>
+          <button class="btn btn-sm" id="btnSearchNext" title="Next" aria-label="Next">›</button>
+          <button class="btn btn-sm" id="btnSearchClose" title="Close" aria-label="Close">✕</button>
         </div>
 
         <div class="read-aloud-bar" id="readAloudBar" hidden>
@@ -314,6 +314,7 @@
             <h3>Organize Pages</h3>
             <p class="muted">Open or create a PDF to reorder, rotate, duplicate, delete, or extract pages.</p>
             <button class="btn btn-primary" id="btnPagesCreateBlank" style="margin-top:10px;">Create Blank PDF</button>
+            <button type="button" class="btn btn-ok" id="btnPagesConvertOfd" hidden style="margin-top:8px;">Convert OFD to PDF</button>
           </div>
           <div class="pages-grid" id="pagesGrid"></div>
         </div>
@@ -341,8 +342,8 @@
                 <span class="muted" data-no-i18n="true">(<span id="sigPageNum" data-no-i18n="true">1</span>)</span>
               </span>
               <div class="row-wrap">
-                <button class="btn btn-sm" id="btnSigPrevPg">‹</button>
-                <button class="btn btn-sm" id="btnSigNextPg">›</button>
+                <button class="btn btn-sm" id="btnSigPrevPg" title="Previous Page" aria-label="Previous page">‹</button>
+                <button class="btn btn-sm" id="btnSigNextPg" title="Next Page" aria-label="Next page">›</button>
               </div>
             </div>
             <div style="display:flex;overflow:auto;padding:6px 0;">
@@ -352,6 +353,9 @@
                   <img id="sigOverlayImg" alt="Signature placement" />
                 </div>
               </div>
+            </div>
+            <div style="text-align:center;">
+              <button type="button" class="btn btn-ok" id="btnSignConvertOfd" hidden style="margin-top:8px;">Convert OFD to PDF</button>
             </div>
             <div class="row-wrap" style="margin-top:10px;justify-content:space-between;">
               <label class="muted" style="display:flex;align-items:center;gap:8px;flex:1 1 160px;">
@@ -411,9 +415,9 @@
           </div>
           <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;flex-shrink:0;">
             <button type="button" class="btn btn-sm btn-danger" id="btnStampTotal">Stamp Total</button>
-            <button type="button" class="btn btn-sm" id="btnGradePrevPg">‹</button>
+            <button type="button" class="btn btn-sm" id="btnGradePrevPg" title="Previous Page" aria-label="Previous page">‹</button>
             <span class="muted" id="gradePageLabel" dir="ltr" data-no-i18n="true">1 / 1</span>
-            <button type="button" class="btn btn-sm" id="btnGradeNextPg">›</button>
+            <button type="button" class="btn btn-sm" id="btnGradeNextPg" title="Next Page" aria-label="Next page">›</button>
           </div>
         </div>
 
@@ -422,6 +426,7 @@
             <h3>Red-Pen Grading Studio</h3>
             <p class="muted">Open or create a PDF to stamp scores, draw red-pen feedback, and tally marks.</p>
             <button class="btn btn-primary" id="btnGradeCreateBlank" style="margin-top:10px;">Create Blank PDF</button>
+            <button type="button" class="btn btn-ok" id="btnGradeConvertOfd" hidden style="margin-top:8px;">Convert OFD to PDF</button>
           </div>
           <div class="grade-stage-wrap" id="gradeStageWrap" hidden>
             <canvas id="gradeBaseCanvas"></canvas>

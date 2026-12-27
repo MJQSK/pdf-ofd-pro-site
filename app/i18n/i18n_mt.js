@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Għandek bidliet mhux issejvjati. Tarmihom u tiftaħ dokument ġdid?",
   "Converted OFD to editable PDF": "OFD konvertit għal PDF editjabbli",
   "Clear all invoices from the Fapiao Ledger?": "Tnaddaf il-fatturi kollha mir-reġistru Fapiao?",
+  "Page:": "Paġna:",
+  "Doc:": "Dok.:",
+  "Save Marks to PDF": "Issejvja l-marki fil-PDF",
+  "Custom…": "Personalizzat…",
+  "Custom stamp text": "Test tat-timbru personalizzat",
+  "Red-Pen Grading Studio": "Studjo tal-Korrezzjoni bil-Pinna Ħamra",
 };
 
 export function translatePattern(lookupKey, t) {

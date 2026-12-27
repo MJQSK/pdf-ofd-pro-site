@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Jijjiiramoonni hin kuufamne jiru. Isaan dhiistee sanada haaraa banuu?",
   "Converted OFD to editable PDF": "OFD gara PDF gulaalamutti jijjiirameera",
   "Clear all invoices from the Fapiao Ledger?": "Nagahee hunda galmee Fapiao keessaa haquu?",
+  "Page:": "Fuula:",
+  "Doc:": "Galmee:",
+  "Save Marks to PDF": "Mallattoolee PDF keessatti kuusi",
+  "Custom…": "Dhuunfaa…",
+  "Custom stamp text": "Barreeffama chaappaa dhuunfaa",
+  "Red-Pen Grading Studio": "Istuudiyoo Qabxii Qalama Diimaa",
 };
 
 export function translatePattern(lookupKey, t) {

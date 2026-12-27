@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Koj muaj kev hloov tsis tau khaws. Tso tseg thiab qhib daim ntawv tshiab?",
   "Converted OFD to editable PDF": "Hloov OFD mus ua PDF kho tau lawm",
   "Clear all invoices from the Fapiao Ledger?": "Tshem tag nrho cov ntawv them nqi hauv Fapiao Ledger?",
+  "Page:": "Nplooj:",
+  "Doc:": "Ntaub ntawv:",
+  "Save Marks to PDF": "Khaws cov cim rau PDF",
+  "Custom…": "Tus kheej…",
+  "Custom stamp text": "Cov ntawv cim tshwj xeeb",
+  "Red-Pen Grading Studio": "Chaw Muab Qhab Nias Cwj Mem Liab",
 };
 
 export function translatePattern(lookupKey, t) {

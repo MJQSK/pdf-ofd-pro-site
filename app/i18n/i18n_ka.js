@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "გაქვთ შეუნახავი ცვლილებები. გაუქმდეს და გაიხსნას ახალი დოკუმენტი?",
   "Converted OFD to editable PDF": "OFD გარდაიქმნა რედაქტირებად PDF-ად",
   "Clear all invoices from the Fapiao Ledger?": "წაიშალოს ყველა ინვოისი Fapiao რეესტრიდან?",
+  "Page:": "გვერდი:",
+  "Doc:": "დოკ.:",
+  "Save Marks to PDF": "ნიშნების შენახვა PDF-ში",
+  "Custom…": "მორგებული…",
+  "Custom stamp text": "მორგებული შტამპის ტექსტი",
+  "Red-Pen Grading Studio": "წითელი კალმით შეფასების სტუდია",
 };
 
 export function translatePattern(lookupKey, t) {

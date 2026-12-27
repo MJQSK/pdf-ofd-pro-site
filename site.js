@@ -920,6 +920,11 @@
 
     var copyStatusLive = document.getElementById('copyStatusLive');
     document.querySelectorAll('.sha-btn[data-sha]').forEach(function (btn) {
+      var initSha = (btn.getAttribute('data-sha') || '').trim();
+      var previewSpan = btn.querySelector('span[dir="ltr"]');
+      if (initSha.length >= 15 && previewSpan) {
+        previewSpan.textContent = 'SHA-256: ' + initSha.slice(0, 8) + '\u2026' + initSha.slice(-7);
+      }
       btn.addEventListener('click', function () {
         var sha = btn.getAttribute('data-sha') || '';
         var lbl = btn.querySelector('span:last-child');

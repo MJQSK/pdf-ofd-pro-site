@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Ir nesaglabātas izmaiņas. Atmests tās un atvērt jaunu dokumentu?",
   "Converted OFD to editable PDF": "OFD konvertēts par rediģējamu PDF",
   "Clear all invoices from the Fapiao Ledger?": "Notīrīt visus rēķinus no Fapiao reģistra?",
+  "Page:": "Lapa:",
+  "Doc:": "Dok.:",
+  "Save Marks to PDF": "Saglabāt atzīmes PDF",
+  "Custom…": "Pielāgots…",
+  "Custom stamp text": "Pielāgotā zīmoga teksts",
+  "Red-Pen Grading Studio": "Vērtēšanas studija ar sarkano pildspalvu",
 };
 
 export function translatePattern(lookupKey, t) {

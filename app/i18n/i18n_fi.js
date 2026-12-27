@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Sinulla on tallentamattomia muutoksia. Hylätäänkö ne ja avataan uusi asiakirja?",
   "Converted OFD to editable PDF": "OFD muunnettu muokattavaksi PDF:ksi",
   "Clear all invoices from the Fapiao Ledger?": "Tyhjennetäänkö kaikki laskut Fapiao-kirjanpidosta?",
+  "Page:": "Sivu:",
+  "Doc:": "Asiak.:",
+  "Save Marks to PDF": "Tallenna merkinnät PDF:ään",
+  "Custom…": "Mukautettu…",
+  "Custom stamp text": "Mukautettu leimateksti",
+  "Red-Pen Grading Studio": "Punakynäarviointistudio",
 };
 
 export function translatePattern(lookupKey, t) {

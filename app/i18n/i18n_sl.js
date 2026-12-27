@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Imate neshranjene spremembe. Jih zavržete in odprete nov dokument?",
   "Converted OFD to editable PDF": "OFD pretvorjen v PDF za urejanje",
   "Clear all invoices from the Fapiao Ledger?": "Izbrisati vse račune iz evidence Fapiao?",
+  "Page:": "Stran:",
+  "Doc:": "Dok.:",
+  "Save Marks to PDF": "Shrani oznake v PDF",
+  "Custom…": "Po meri…",
+  "Custom stamp text": "Besedilo žiga po meri",
+  "Red-Pen Grading Studio": "Studio za ocenjevanje z rdečim pisalom",
 };
 
 export function translatePattern(lookupKey, t) {

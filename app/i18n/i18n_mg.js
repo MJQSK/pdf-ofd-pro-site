@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Misy fanovana tsy voatahiry. Arianao ve izany ary hanokatra antontan-taratasy vaovao?",
   "Converted OFD to editable PDF": "Navadika ho PDF azo ovaina ny OFD",
   "Clear all invoices from the Fapiao Ledger?": "Hamafa ny faktiora rehetra ao amin'ny boky Fapiao?",
+  "Page:": "Pejy:",
+  "Doc:": "Taratasy:",
+  "Save Marks to PDF": "Tehirizo ao amin'ny PDF ny marika",
+  "Custom…": "Namboarina…",
+  "Custom stamp text": "Soratra hajia manokana",
+  "Red-Pen Grading Studio": "Studio Fanamarihana Penina Mena",
 };
 
 export function translatePattern(lookupKey, t) {

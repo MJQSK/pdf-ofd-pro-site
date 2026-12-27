@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Gorde gabeko aldaketak daude. Baztertu eta dokumentu berria ireki?",
   "Converted OFD to editable PDF": "OFD editagarria den PDF bihurtuta",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao erregistroko faktura guztiak garbitu?",
+  "Page:": "Orria:",
+  "Doc:": "Dok.:",
+  "Save Marks to PDF": "Gorde markak PDFan",
+  "Custom…": "Pertsonalizatua…",
+  "Custom stamp text": "Zigilu pertsonalizatuaren testua",
+  "Red-Pen Grading Studio": "Boligrafo gorriko zuzenketa-estudioa",
 };
 
 export function translatePattern(lookupKey, t) {

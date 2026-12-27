@@ -497,6 +497,7 @@ window.__pdfOfdOnSaveResult = function __pdfOfdOnSaveResult(ok, msg, mode) {
   if (ok === true) {
     if (shouldClearDirty && opMode !== 'share') {
       state.dirty = false;
+      state.nonGradeDirty = false;
       updateTopBar();
     }
     const label = detail || fallbackName;
@@ -1042,6 +1043,7 @@ const state = {
   docKind: 'none', // 'none' | 'pdf' | 'ofd'
   filename: '',
   dirty: false,
+  nonGradeDirty: false,
 
   // PDF state
   pdfBytes: null,     // Uint8Array
@@ -1392,16 +1394,17 @@ async function loadPdfBytes(bytes, filename, { resetUndo = true, dirty = false, 
   state.filename = filename || 'Document.pdf';
   state.pageCount = pdfDoc.numPages;
   state.currentPage = Math.max(1, Math.min(state.currentPage || 1, state.pageCount));
-  state.dirty = dirty;
+  if (resetUndo) {
+    state.undoStack = [];
+    state.gradeMarks = {};
+  }
+  state.nonGradeDirty = Boolean(dirty);
+  state.dirty = Boolean(dirty) || (!resetUndo && hasUnsavedGradeMarks());
   state.selectedPages.clear();
   state.searchMatches = [];
   state.searchIdx = -1;
   state.lastSearchQuery = '';
   clearViewerSearchHighlights();
-  if (resetUndo) {
-    state.undoStack = [];
-    state.gradeMarks = {};
-  }
 
   updateTopBar();
   recordRecentFile(state.filename, 'pdf', state.pageCount, copy.byteLength);
@@ -1529,6 +1532,7 @@ async function openFileBuffer(name, mime, uint8Array, preferredTab = null) {
       state.pageCount = ofdDoc.pageCount;
       state.currentPage = 1;
       state.dirty = false;
+      state.nonGradeDirty = false;
       state.undoStack = [];
       state.gradeMarks = {};
       state.searchMatches = [];
@@ -3242,27 +3246,35 @@ function parseStampPoints(label) {
   if (/^total\b/i.test(s)) return 0;
   if (s === '✓' || s === '✔') return 1;
   // Handle mixed half-numbers like "+1½", "-1½", "1½"
-  const mixedHalf = s.match(/(?:^|[\s(\[:])([+-]?)\s*(\d+)\s*½(?:$|[\s)\]])/);
+  const mixedHalf = s.match(/(?:^|[\s(\[:])([+-]?)\s*(\d+)\s*½(?:$|[\s)\]:,;])/);
   if (mixedHalf) {
     const sign = mixedHalf[1] === '-' ? -1 : 1;
     return sign * (parseInt(mixedHalf[2], 10) + 0.5);
   }
   // Handle standalone "½", "+½", "-½"
-  const halfOnly = s.match(/(?:^|[\s(\[:])([+-]?)\s*½(?:$|[\s)\]])/);
+  const halfOnly = s.match(/(?:^|[\s(\[:])([+-]?)\s*½(?:$|[\s)\]:,;])/);
   if (halfOnly) {
     return halfOnly[1] === '-' ? -0.5 : 0.5;
   }
-  const signed = s.match(/(?:^|[\s(\[:])([+-]\s*\d+(?:\.\d+)?)/);
+  // Signed fractions like "-1/2", "−1/2", "+1/2", "-1/4" (must run before generic signed-number match)
+  const signedFrac = s.match(/(?:^|[\s(\[:])([+-])\s*(\d+(?:\.\d+)?|\.\d+)\s*\/\s*(\d+(?:\.\d+)?|\.\d+)(?:$|[\s)\]:,;])/);
+  if (signedFrac) {
+    const num = parseFloat(signedFrac[2]);
+    const den = parseFloat(signedFrac[3]);
+    return den > 0 ? (signedFrac[1] === '-' ? -1 : 1) * (num / den) : 0;
+  }
+  // Signed numbers including leading-dot decimals like "+.5", "-.5", "EVALUATE +4", "-2"
+  const signed = s.match(/(?:^|[\s(\[:])([+-]\s*(?:\d+(?:\.\d+)?|\.\d+))/);
   if (signed) return parseFloat(signed[1].replace(/\s+/g, ''));
-  // Fraction stamps like "1/2", "Q1: 2/4", "3.5/5"
-  const frac = s.match(/(?:^|[\s:(\[])(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?:$|[\s)\]])/);
+  // Fraction stamps like "1/2", "Q1: 2/4", "3.5/5", "ROW B: E&C 4/4: Good"
+  const frac = s.match(/(?:^|[\s:(\[])(\d+(?:\.\d+)?|\.\d+)\s*\/\s*(\d+(?:\.\d+)?)(?:$|[\s)\]:,;])/);
   if (frac) return parseFloat(frac[1]);
   // A-Level UK/Cambridge STEM mark-scheme codes
   if (/^(?:d?M1|A1|B1|FT|SC)$/i.test(s)) return 1;
   if (/^(?:d?M2|A2|B2)$/i.test(s)) return 2;
   if (/^(?:d?M0|A0|B0)$/i.test(s)) return 0;
-  // Standalone numeric stamp like "3" or "2.5"
-  const plain = s.match(/^(\d+(?:\.\d+)?)$/);
+  // Standalone numeric stamp like "3", "2.5", or ".5"
+  const plain = s.match(/^(\d+(?:\.\d+)?|\.\d+)$/);
   if (plain) return parseFloat(plain[1]);
   return 0;
 }
@@ -3627,6 +3639,12 @@ function initGradeInteractions() {
     const savedCurr = localStorage.getItem('pdf_ofd_grade_curriculum');
     if (savedCurr && MOBILE_CURRICULUM_STAMPS[savedCurr]) state.gradeCurriculum = savedCurr;
   } catch (_) {}
+  try {
+    const savedStyle = localStorage.getItem('pdf_ofd_grade_stamp_style');
+    if (savedStyle === 'badge' || savedStyle === 'outline' || savedStyle === 'plain') {
+      state.gradeStyle = savedStyle;
+    }
+  } catch (_) {}
 
   document.querySelectorAll('[data-grade-curr]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -3665,7 +3683,10 @@ function initGradeInteractions() {
   syncStyleBtns();
   document.querySelectorAll('[data-grade-style]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.gradeStyle = btn.dataset.gradeStyle;
+      const nextStyle = btn.dataset.gradeStyle;
+      if (nextStyle !== 'badge' && nextStyle !== 'outline' && nextStyle !== 'plain') return;
+      state.gradeStyle = nextStyle;
+      try { localStorage.setItem('pdf_ofd_grade_stamp_style', nextStyle); } catch (_) {}
       syncStyleBtns();
     });
   });
@@ -3689,6 +3710,13 @@ function initGradeInteractions() {
     showToast(`Stamp ready: ${val}`);
   });
 
+  $('customStampInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      $('btnUseCustomStamp').click();
+    }
+  });
+
   $('btnStampTotal').addEventListener('click', () => {
     const { docTotal } = computeGradeTotals();
     const label = `TOTAL: ${formatGradeNumber(docTotal)}`;
@@ -3701,6 +3729,10 @@ function initGradeInteractions() {
     const arr = state.gradeMarks[state.currentPage];
     if (arr && arr.length) {
       arr.pop();
+      if (!hasUnsavedGradeMarks() && !state.nonGradeDirty) {
+        state.dirty = false;
+        updateTopBar();
+      }
       redrawGradeOverlay();
     } else {
       showToast('No marks to undo on this page');
@@ -3715,6 +3747,10 @@ function initGradeInteractions() {
     }
     if (!window.confirm(translateString('Clear all Red-Pen marks on this page?'))) return;
     state.gradeMarks[state.currentPage] = [];
+    if (!hasUnsavedGradeMarks() && !state.nonGradeDirty) {
+      state.dirty = false;
+      updateTopBar();
+    }
     redrawGradeOverlay();
   });
 
@@ -4052,6 +4088,7 @@ function wireEvents() {
       if (mode === 'native' || mode === 'browser' || mode === 'share') closeModal('saveModal');
       if (mode === 'browser') {
         state.dirty = false;
+        state.nonGradeDirty = false;
         updateTopBar();
         showToast(`Saved ${outName}`);
       }
@@ -4097,6 +4134,7 @@ function wireEvents() {
       if (mode === 'native' || mode === 'browser' || mode === 'share') closeModal('saveModal');
       if (mode === 'browser') {
         state.dirty = false;
+        state.nonGradeDirty = false;
         updateTopBar();
         showToast(`Saved ${outName}`);
       }

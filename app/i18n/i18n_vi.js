@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Bạn có thay đổi chưa lưu. Hủy bỏ chúng và mở tài liệu mới?",
   "Converted OFD to editable PDF": "Đã chuyển đổi OFD sang PDF có thể chỉnh sửa",
   "Clear all invoices from the Fapiao Ledger?": "Xóa tất cả hóa đơn khỏi sổ Fapiao?",
+  "Page:": "Trang:",
+  "Doc:": "Tài liệu:",
+  "Save Marks to PDF": "Lưu dấu chấm vào PDF",
+  "Custom…": "Tùy chỉnh…",
+  "Custom stamp text": "Nội dung con dấu tùy chỉnh",
+  "Red-Pen Grading Studio": "Phòng chấm bài bút đỏ",
 };
 
 export function translatePattern(lookupKey, t) {

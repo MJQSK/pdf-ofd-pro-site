@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Имате несачуване измене. Одбацити их и отворити нови документ?",
   "Converted OFD to editable PDF": "OFD је конвертован у PDF за уређивање",
   "Clear all invoices from the Fapiao Ledger?": "Обрисати све фактуре из Fapiao евиденције?",
+  "Page:": "Страница:",
+  "Doc:": "Док.:",
+  "Save Marks to PDF": "Сачувај ознаке у PDF",
+  "Custom…": "Прилагођено…",
+  "Custom stamp text": "Прилагођени текст печата",
+  "Red-Pen Grading Studio": "Студио за оцењивање црвеном оловком",
 };
 
 function srPlural(n, one, few, many) {

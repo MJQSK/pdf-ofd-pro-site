@@ -240,12 +240,10 @@ const KEY_ALIASES = {
   'Quick Actions': 'All Tools',
   'Open File': 'Open File…',
   'Save PDF Copy': 'Download PDF Copy',
-  'Save Marks to PDF': 'Save Graded Copy…',
   'Apply Signature': 'Apply',
   'Create Signature': 'Add Signature to Vault',
   'Save to Vault': 'Save Signature',
   'View Page': 'View',
-  'Red-Pen Grading Studio': 'Grading & Red-Pen Stamps',
   'Organize Pages': 'Organize pages',
   'No Document Open': 'Open a PDF or OFD first',
   'Fit': 'Fit Width',
@@ -260,10 +258,8 @@ const KEY_ALIASES = {
   'Placement Preview': 'Place Signature',
   'Invoice #': 'Invoice No.',
   'Issue Date': 'Date',
-  'Page:': 'This Page',
-  'Doc:': 'Document Total',
-  'Custom…': 'Custom',
-  'Custom stamp text': 'Custom Label',
+  'Previous page': 'Previous Page',
+  'Next page': 'Next Page',
   'Type your name…': 'Name or Initials',
 };
 function normalizeSearchText(str) {
@@ -1117,6 +1113,12 @@ const DICT = {
   'You have unsaved changes. Discard them and open a new document?': ['您有未保存的更改。要放弃更改并打开新文档吗？', '您有未儲存的變更。要捨棄變更並開啟新文件嗎？'],
   'Converted OFD to editable PDF': ['已将 OFD 转换为可编辑 PDF', '已將 OFD 轉換為可編輯 PDF'],
   'Clear all invoices from the Fapiao Ledger?': ['确定清空发票台账中的所有发票吗？', '確定清空發票台帳中的所有發票嗎？'],
+  'Page:': ['本页：', '本頁：'],
+  'Doc:': ['文档：', '文件：'],
+  'Save Marks to PDF': ['将批改保存到 PDF', '將批改儲存至 PDF'],
+  'Custom…': ['自定义…', '自訂…'],
+  'Custom stamp text': ['自定义印章文字', '自訂印章文字'],
+  'Red-Pen Grading Studio': ['红笔批改工作室', '紅筆批改工作室'],
 };
 
 // Dynamic regex patterns for parameterized messages & headings
@@ -1437,7 +1439,10 @@ export function initI18n() {
     if (typeof window !== 'undefined' && window.location && window.location.search) {
       const qLang = new URLSearchParams(window.location.search).get('lang');
       const matchedQuery = matchSupportedLang(qLang);
-      if (matchedQuery) saved = matchedQuery;
+      if (matchedQuery) {
+        saved = matchedQuery;
+        try { localStorage.setItem(LANG_STORAGE_KEY, matchedQuery); } catch (_) {}
+      }
     }
   } catch (_) {}
 

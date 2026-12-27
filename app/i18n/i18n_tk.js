@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Ýatda saklanmadyk üýtgeşmeler bar. Olary ýatyryp täze resminama açmalymy?",
   "Converted OFD to editable PDF": "OFD redaktirlenýän PDF-e öwrüldi",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao žurnalyndaky ähli hasaplary arassalamalymy?",
+  "Page:": "Sahypa:",
+  "Doc:": "Resm.:",
+  "Save Marks to PDF": "Bellikleri PDF-e ýatda sakla",
+  "Custom…": "Ýörite…",
+  "Custom stamp text": "Ýörite möhür teksti",
+  "Red-Pen Grading Studio": "Gyzyl galam bahalandyrma studiýasy",
 };
 
 export function translatePattern(lookupKey, t) {

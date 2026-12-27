@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "Tá athruithe gan sábháil agat. Caith uait iad agus oscail cáipéis nua?",
   "Converted OFD to editable PDF": "OFD tiontaithe go PDF in-eagarthóireachta",
   "Clear all invoices from the Fapiao Ledger?": "Glan gach sonrasc ón leabhar Fapiao?",
+  "Page:": "Leathanach:",
+  "Doc:": "Doic.:",
+  "Save Marks to PDF": "Sábháil marcanna i PDF",
+  "Custom…": "Saincheaptha…",
+  "Custom stamp text": "Téacs stampa saincheaptha",
+  "Red-Pen Grading Studio": "Stiúideo Grádaithe Pinn Dheirg",
 };
 
 export function translatePattern(lookupKey, t) {

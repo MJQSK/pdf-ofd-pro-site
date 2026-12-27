@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "မသိမ်းဆည်းရသေးသော ပြောင်းလဲမှုများ ရှိပါသည်။ စွန့်ပယ်ပြီး စာရွက်စာတမ်းအသစ် ဖွင့်မလား?",
   "Converted OFD to editable PDF": "OFD ကို ပြင်ဆင်နိုင်သော PDF အဖြစ် ပြောင်းလဲပြီးပါပြီ",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao စာရင်းထဲမှ ပြေစာအားလုံးကို ရှင်းလင်းမလား?",
+  "Page:": "စာမျက်နှာ:",
+  "Doc:": "စာရွက်:",
+  "Save Marks to PDF": "အမှတ်အသားများကို PDF သို့ သိမ်းပါ",
+  "Custom…": "ကိုယ်ပိုင်…",
+  "Custom stamp text": "စိတ်ကြိုက်တံဆိပ်တုံးစာသား",
+  "Red-Pen Grading Studio": "ဘောပင်အနီ အမှတ်ခြစ် စတူဒီယို",
 };
 
 export function translatePattern(lookupKey, t) {

@@ -1062,7 +1062,8 @@ body.light .stamp-chip {
   background: rgba(220, 38, 38, 0.10);
 }
 
-.stamp-chip.active {
+.stamp-chip.active,
+body.light .stamp-chip.active {
   background: #dc2626;
   color: #ffffff;
 }

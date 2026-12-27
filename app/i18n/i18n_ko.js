@@ -749,6 +749,12 @@ export const DICT = {
   "You have unsaved changes. Discard them and open a new document?": "저장되지 않은 변경 내용이 있습니다. 버리고 새 문서를 열까요?",
   "Converted OFD to editable PDF": "OFD를 편집 가능한 PDF로 변환했습니다",
   "Clear all invoices from the Fapiao Ledger?": "Fapiao 원장의 모든 영수증을 지우시겠습니까?",
+  "Page:": "페이지:",
+  "Doc:": "문서:",
+  "Save Marks to PDF": "채점 표시 PDF에 저장",
+  "Custom…": "사용자 지정…",
+  "Custom stamp text": "사용자 지정 스탬프 텍스트",
+  "Red-Pen Grading Studio": "빨간펜 채점 스튜디오",
 };
 
 export function translatePattern(lookupKey, t) {

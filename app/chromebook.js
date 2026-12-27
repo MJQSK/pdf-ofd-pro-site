@@ -126,7 +126,7 @@
         version: APP_VERSION,
         standalone: isStandalone(),
         offlineReady: swOfflineReady,
-        allLanguagesCached: swAllCached,
+        warmCacheComplete: swAllCached,
         fileSystemAccess: typeof window.showSaveFilePicker === 'function',
         launchQueue: 'launchQueue' in window,
       });
@@ -410,7 +410,7 @@
       if (total > 0 && cached >= total) {
         swOfflineReady = true;
         swAllCached = true;
-        updateOfflineBadge('100% Offline Ready · All 108 Languages Cached');
+        updateOfflineBadge('100% Offline Ready · Core, Fonts & CJK Cached');
       }
     });
 
@@ -450,7 +450,7 @@
         if (sw && typeof sw.postMessage === 'function') {
           // Immediately prioritize caching the active or detected language pack
           postCacheLang(getActiveLang(), sw);
-          // Gently warm-cache remaining language packs / CJK cmaps in idle background
+          // Gently warm-cache core assets, standard fonts & CJK CMaps in idle background (extra language packs cache on demand via CACHE_LANG)
           setTimeout(() => {
             try { sw.postMessage({ type: 'WARM_CACHE_ALL' }); } catch (_) {}
           }, 2500);
