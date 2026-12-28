@@ -75,6 +75,53 @@ body.light .chromeos-install-btn:hover {
   }
 }
 
+/* Update-ready top-bar pill (Dark & Light + narrow split-screen compact mode) */
+.chromeos-update-btn {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.18);
+  color: #ecfdf5;
+}
+.chromeos-update-btn:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.30);
+  border-color: rgba(52, 211, 153, 0.80);
+}
+.chromeos-update-btn:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+body.light .chromeos-update-btn {
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(5, 150, 105, 0.45);
+}
+body.light .chromeos-update-btn:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(4, 120, 87, 0.68);
+}
+.chromeos-update-btn--floating {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 2500;
+}
+.chromeos-update-label-short {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .chromeos-update-btn {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .chromeos-update-label-full {
+    display: none;
+  }
+  .chromeos-update-label-short {
+    display: inline;
+  }
+}
+
 /* High-contrast error toast styling (Dark & Light) */
 .toast.toast-error {
   background: #7f1d1d;

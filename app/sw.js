@@ -1,6 +1,6 @@
 /* PDF-OFD Pro v1.5.3 - 100% Offline Chromebook (ChromeOS) Service Worker */
 /* Auto-generated manifest placeholders are filled by pdf_studio/build_chromebook.py */
-const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.3-1fab0a9bea';
+const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.3-52e4905fca';
 const CORE_PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
@@ -231,6 +231,15 @@ const ALL_ASSETS = [
 
 let warmPromise = null;
 
+function cleanResponse(resp) {
+  if (!resp || !resp.redirected) return resp;
+  return new Response(resp.body, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers: resp.headers,
+  });
+}
+
 function deduplicateAssetList(list) {
   const seen = new Set();
   const out = [];
@@ -258,7 +267,7 @@ self.addEventListener('install', (event) => {
               failed.push(assetUrl);
               return;
             }
-            await cache.put(assetUrl, resp);
+            await cache.put(assetUrl, cleanResponse(resp));
           } catch (_) {
             failed.push(assetUrl);
           }
@@ -320,7 +329,7 @@ function warmCacheAll() {
             }
             const resp = await fetch(assetUrl, { cache: 'reload' });
             if (resp && resp.ok) {
-              await cache.put(assetUrl, resp);
+              await cache.put(assetUrl, cleanResponse(resp));
               cached += 1;
             }
           } catch (_) {}
@@ -349,7 +358,7 @@ async function cacheLangPack(lang) {
     if (hit) return;
     const resp = await fetch(assetUrl, { cache: 'reload' });
     if (resp && resp.ok) {
-      await cache.put(assetUrl, resp);
+      await cache.put(assetUrl, cleanResponse(resp));
     }
   } catch (_) {}
 }
@@ -411,13 +420,14 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match('./index.html', { ignoreSearch: true }).then((cached) => {
-          if (cached) return cached;
-          return fetchFresh(req)
+          if (cached) return cleanResponse(cached);
+          return fetch('./index.html', { cache: 'reload', credentials: 'same-origin' })
             .then((resp) => {
-              if (resp && resp.ok) {
-                cache.put('./index.html', resp.clone()).catch(() => {});
+              const clean = cleanResponse(resp);
+              if (clean && clean.ok) {
+                cache.put('./index.html', clean.clone()).catch(() => {});
               }
-              return resp;
+              return clean;
             })
             .catch(() => new Response('Offline', { status: 503, statusText: 'Offline' }));
         })

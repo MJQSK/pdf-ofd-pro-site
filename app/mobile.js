@@ -510,6 +510,9 @@ window.__pdfOfdOcrResult = window.__pdfOfdOnOcrResult;
 
 // 4. Native -> JS: Save / Share completion callback
 window.__pdfOfdOnSaveResult = function __pdfOfdOnSaveResult(ok, msg, mode) {
+  if (!saveInProgress && !pendingSaveFilename) {
+    return;
+  }
   lastCompletedSaveSeq = saveOpSeq;
   clearSaveInProgress();
   const detail = msg != null ? String(msg).trim() : '';

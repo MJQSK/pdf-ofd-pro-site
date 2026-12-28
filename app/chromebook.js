@@ -335,27 +335,56 @@
   let pendingUpdateWorker = null;
   let reloadingForUpdate = false;
   let controllerReloadDone = false;
+  let swUpdateFallbackTimer = null;
+  let supportedLangSetCache = null;
+
+  function getSupportedLangSet() {
+    if (supportedLangSetCache && supportedLangSetCache.size > 0) {
+      return supportedLangSetCache;
+    }
+    const list = document.getElementById('langList');
+    if (!list) return null;
+    const nodes = list.querySelectorAll('[data-lang]');
+    if (!nodes || !nodes.length) return null;
+    const set = new Set();
+    for (const el of nodes) {
+      const code = (el.getAttribute('data-lang') || '').trim();
+      if (code) set.add(code);
+    }
+    if (set.size > 0) {
+      supportedLangSetCache = set;
+      return set;
+    }
+    return null;
+  }
 
   function normalizeLangCode(raw) {
     const c = String(raw || '').trim();
     if (!c) return '';
-    if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
-    if (/^(zh|cmn)[-_](cn|sg|hans)/i.test(c) || /^zh[-_]cmn[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
-    if (/^(zh|cmn)[-_](tw|hk|mo|hant)/i.test(c) || /^zh[-_]cmn[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
-    if (c === 'zh' || c === 'cmn') return 'zh-Hans';
-    const base = c.toLowerCase().split(/[-_]/)[0];
-    if (base === 'zh' || base === 'cmn') return 'zh-Hans';
-    if (base === 'fil') return 'tl';
-    if (base === 'in') return 'id';
-    if (base === 'jw') return 'jv';
-    if (base === 'mo') return 'ro';
-    if (base === 'nb' || base === 'nn') return 'no';
-    if (base === 'iw') return 'he';
-    if (base === 'sh') return 'sr';
-    if (base === 'tw') return 'ak';
-    if (base === 'prs' || base === 'pes') return 'fa';
-    if (base === 'ckb' || base === 'kmr') return 'ku';
-    return base;
+    const supported = getSupportedLangSet();
+    const checkSupported = (code) => {
+      if (!code) return '';
+      if (!supported) return LANG_CODE_RE.test(code) ? code : '';
+      return supported.has(code) ? code : '';
+    };
+    if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return checkSupported('yue');
+    if (/^(zh|cmn)[-_](cn|sg|hans)/i.test(c) || /^zh[-_]cmn[-_](cn|sg|hans)/i.test(c)) return checkSupported('zh-Hans');
+    if (/^(zh|cmn)[-_](tw|hk|mo|hant)/i.test(c) || /^zh[-_]cmn[-_](tw|hk|mo|hant)/i.test(c)) return checkSupported('zh-Hant');
+    if (c === 'zh' || c === 'cmn') return checkSupported('zh-Hans');
+    if (supported && supported.has(c)) return c;
+    let base = c.toLowerCase().split(/[-_]/)[0];
+    if (base === 'zh' || base === 'cmn') return checkSupported('zh-Hans');
+    if (base === 'fil') base = 'tl';
+    else if (base === 'in') base = 'id';
+    else if (base === 'jw') base = 'jv';
+    else if (base === 'mo') base = 'ro';
+    else if (base === 'nb' || base === 'nn') base = 'no';
+    else if (base === 'iw') base = 'he';
+    else if (base === 'sh') base = 'sr';
+    else if (base === 'tw') base = 'ak';
+    else if (base === 'prs' || base === 'pes') base = 'fa';
+    else if (base === 'ckb' || base === 'kmr') base = 'ku';
+    return checkSupported(base);
   }
 
   function getActiveLang() {
@@ -431,12 +460,43 @@
     }
   }
 
-  function triggerSwUpdateReload(worker) {
-    const target = worker || pendingUpdateWorker || (activeSwReg && activeSwReg.waiting);
-    if (!target) return;
+  function setUpdatePillLabel(pill) {
+    pill.textContent = '';
+    const full = document.createElement('span');
+    full.className = 'chromeos-update-label-full';
+    full.textContent = 'Update ready - Reload';
+    const compact = document.createElement('span');
+    compact.className = 'chromeos-update-label-short';
+    compact.setAttribute('aria-hidden', 'true');
+    compact.textContent = 'Update';
+    pill.appendChild(full);
+    pill.appendChild(compact);
+  }
+
+  function triggerSwUpdateReload(worker, fromUserClick) {
+    let target = worker || pendingUpdateWorker || (activeSwReg && activeSwReg.waiting);
+    if (target && target.state === 'redundant') {
+      target = (activeSwReg && activeSwReg.waiting && activeSwReg.waiting.state !== 'redundant')
+        ? activeSwReg.waiting
+        : null;
+      if (!target) {
+        if (!controllerReloadDone) {
+          controllerReloadDone = true;
+          window.location.reload();
+        }
+        return;
+      }
+    }
+    if (!target) {
+      if (fromUserClick && !controllerReloadDone) {
+        controllerReloadDone = true;
+        window.location.reload();
+      }
+      return;
+    }
     pendingUpdateWorker = target;
     reloadingForUpdate = true;
-    try { sessionStorage.setItem(SW_RELOADED_KEY, APP_VERSION); } catch (_) {}
+    try { sessionStorage.setItem(SW_RELOADED_KEY, String(Date.now())); } catch (_) {}
     if (target.state === 'activated') {
       if (!controllerReloadDone) {
         controllerReloadDone = true;
@@ -444,7 +504,26 @@
       }
       return;
     }
-    try { target.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+    if (fromUserClick) {
+      if (swUpdateFallbackTimer) {
+        clearTimeout(swUpdateFallbackTimer);
+      }
+      swUpdateFallbackTimer = setTimeout(() => {
+        swUpdateFallbackTimer = null;
+        if (!controllerReloadDone) {
+          controllerReloadDone = true;
+          window.location.reload();
+        }
+      }, 3000);
+    }
+    try {
+      target.postMessage({ type: 'SKIP_WAITING' });
+    } catch (_) {
+      if (fromUserClick && !controllerReloadDone) {
+        controllerReloadDone = true;
+        window.location.reload();
+      }
+    }
   }
 
   function showUpdateReadyPill(worker) {
@@ -454,32 +533,27 @@
       pill = document.createElement('button');
       pill.id = 'chromeosUpdatePill';
       pill.type = 'button';
-      pill.className = 'chromeos-install-btn';
+      pill.className = 'chromeos-install-btn chromeos-update-btn';
       pill.setAttribute('data-no-i18n', 'true');
       pill.setAttribute('aria-label', 'Update ready - Reload');
       pill.title = 'Apply app update and reload';
-      pill.textContent = 'Update ready - Reload';
-      pill.style.borderColor = 'rgba(16, 185, 129, 0.55)';
-      pill.style.background = 'rgba(16, 185, 129, 0.18)';
+      setUpdatePillLabel(pill);
       pill.addEventListener('click', () => {
         pill.disabled = true;
         pill.textContent = 'Updating...';
-        triggerSwUpdateReload(pendingUpdateWorker);
+        triggerSwUpdateReload(pendingUpdateWorker, true);
       });
       const topActions = document.querySelector('.top-actions');
       if (topActions) {
         topActions.insertBefore(pill, topActions.firstChild);
       } else if (document.body) {
-        pill.style.position = 'fixed';
-        pill.style.right = '16px';
-        pill.style.bottom = '76px';
-        pill.style.zIndex = '2500';
+        pill.classList.add('chromeos-update-btn--floating');
         document.body.appendChild(pill);
       }
     }
     pill.hidden = false;
     pill.disabled = false;
-    pill.textContent = 'Update ready - Reload';
+    setUpdatePillLabel(pill);
   }
 
   function handleWaitingWorker(worker) {
@@ -487,10 +561,12 @@
     pendingUpdateWorker = worker;
     let alreadyReloaded = false;
     try {
-      alreadyReloaded = Boolean(sessionStorage.getItem(SW_RELOADED_KEY));
+      const raw = sessionStorage.getItem(SW_RELOADED_KEY);
+      const ts = Number(raw);
+      alreadyReloaded = Boolean(raw && Number.isFinite(ts) && ts > 0 && Date.now() - ts < 60000);
     } catch (_) {}
     if (!isDocumentOpen() && !alreadyReloaded) {
-      triggerSwUpdateReload(worker);
+      triggerSwUpdateReload(worker, false);
       return;
     }
     showUpdateReadyPill(worker);
@@ -529,6 +605,10 @@
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (reloadingForUpdate) {
+        if (swUpdateFallbackTimer) {
+          clearTimeout(swUpdateFallbackTimer);
+          swUpdateFallbackTimer = null;
+        }
         if (!controllerReloadDone) {
           controllerReloadDone = true;
           window.location.reload();

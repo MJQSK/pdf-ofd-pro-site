@@ -422,7 +422,7 @@
     var p = new Promise(function (resolve) {
       var settled = false;
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=153c';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=153d';
       s.async = true;
       var finish = function (pack) {
         if (settled) return;
