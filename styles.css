@@ -731,6 +731,98 @@ html[dir="rtl"] body {
 }
 .notice-box strong { color: #e2e8f0; }
 
+/* WeChat In-App Browser Download Guidance Banner */
+.wechat-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(180, 83, 9, 0.16));
+  border: 1.5px solid rgba(251, 191, 36, 0.62);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: #fef3c7;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.wechat-banner[hidden] { display: none; }
+.wechat-banner-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #fbbf24;
+  display: inline-flex;
+}
+.wechat-banner-text {
+  margin: 0;
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+.wechat-banner-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin-block: -3px;
+  margin-inline: 0 -4px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.wechat-banner-close:hover {
+  background: rgba(251, 191, 36, 0.28);
+  border-color: rgba(251, 191, 36, 0.72);
+  color: #ffffff;
+}
+@media (prefers-color-scheme: light) {
+  .wechat-banner {
+    background: #fffbeb;
+    border-color: #d97706;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    color: #78350f;
+  }
+  .wechat-banner-icon { color: #b45309; }
+  .wechat-banner-close {
+    border-color: rgba(180, 83, 9, 0.32);
+    background: rgba(217, 119, 6, 0.12);
+    color: #78350f;
+  }
+  .wechat-banner-close:hover {
+    background: rgba(217, 119, 6, 0.24);
+    border-color: #b45309;
+    color: #451a03;
+  }
+}
+:root[data-theme="light"] .wechat-banner,
+.theme-light .wechat-banner {
+  background: #fffbeb;
+  border-color: #d97706;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  color: #78350f;
+}
+:root[data-theme="light"] .wechat-banner-icon,
+.theme-light .wechat-banner-icon { color: #b45309; }
+:root[data-theme="light"] .wechat-banner-close,
+.theme-light .wechat-banner-close {
+  border-color: rgba(180, 83, 9, 0.32);
+  background: rgba(217, 119, 6, 0.12);
+  color: #78350f;
+}
+:root[data-theme="light"] .wechat-banner-close:hover,
+.theme-light .wechat-banner-close:hover {
+  background: rgba(217, 119, 6, 0.24);
+  border-color: #b45309;
+  color: #451a03;
+}
+
 /* Feature Grid */
 .feat-grid {
   display: grid;
@@ -1028,6 +1120,7 @@ html[dir="rtl"] body {
   .lang-pill { min-height: 40px; display: inline-flex; align-items: center; }
   .sha-btn { min-height: 44px; padding: 8px 10px; }
   .win-tab { min-height: 40px; }
+  .wechat-banner-close { width: 36px; height: 36px; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }

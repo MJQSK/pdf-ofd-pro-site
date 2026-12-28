@@ -4,6 +4,8 @@
   var hasAppliedInitialLang = false;
   var allLangPillsExpanded = false;
   var macArch = null;
+  var isWechatBrowser = /MicroMessenger/i.test(navigator.userAgent || '');
+  var wechatBannerDismissed = false;
   var RTL_LANGS = { ar: true, fa: true, ps: true, ur: true, sd: true, he: true };
   var FEATURED_PILLS = {
     en: true, 'zh-Hans': true, 'zh-Hant': true, yue: true, es: true,
@@ -420,7 +422,7 @@
     var p = new Promise(function (resolve) {
       var settled = false;
       var s = document.createElement('script');
-      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=153';
+      s.src = 'langs/' + encodeURIComponent(code) + '.js?v=153c';
       s.async = true;
       var finish = function (pack) {
         if (settled) return;
@@ -497,12 +499,79 @@
     syncLangPills(code);
   }
 
+  function getWechatBannerCopy(activeLang) {
+    var code = String(activeLang || lang || 'en').toLowerCase();
+    if (code === 'zh-hans' || code === 'zh-cn' || code === 'zh' || /^zh[-_](hans|cn|sg)\b/.test(code)) {
+      return {
+        text: '检测到微信内置浏览器：微信会拦截安装包下载，请点击右上角「⋯」选择「在浏览器中打开」下载。',
+        dismiss: '关闭提示'
+      };
+    }
+    if (code === 'zh-hant' || code === 'yue' || /^(zh[-_](hant|tw|hk|mo)|yue)\b/.test(code)) {
+      return {
+        text: '偵測到微信內建瀏覽器：微信會攔截安裝檔下載，請點擊右上角「⋯」選擇「在瀏覽器中開啟」下載。',
+        dismiss: '關閉提示'
+      };
+    }
+    return {
+      text: 'WeChat in-app browser detected: WeChat blocks direct .dmg, .zip, and .apk downloads. Tap \u201c\u22ef\u201d in the top-right corner and choose \u201cOpen in Browser\u201d to download.',
+      dismiss: 'Dismiss notice'
+    };
+  }
+
+  function updateWechatBanner(activeLang) {
+    if (!isWechatBrowser || wechatBannerDismissed) return;
+    var dlSection = document.getElementById('downloads');
+    if (!dlSection) return;
+    var dlGrid = dlSection.querySelector('.dl-grid');
+    if (!dlGrid || !dlGrid.parentNode) return;
+
+    var banner = document.getElementById('wechatBrowserBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'wechatBrowserBanner';
+      banner.className = 'wechat-banner';
+      banner.setAttribute('role', 'alert');
+
+      var iconWrap = document.createElement('span');
+      iconWrap.className = 'wechat-banner-icon';
+      iconWrap.setAttribute('aria-hidden', 'true');
+      iconWrap.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+
+      var msg = document.createElement('p');
+      msg.className = 'wechat-banner-text';
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'wechat-banner-close';
+      closeBtn.textContent = '\u00d7';
+      closeBtn.addEventListener('click', function () {
+        wechatBannerDismissed = true;
+        if (banner.parentNode) banner.parentNode.removeChild(banner);
+      });
+
+      banner.appendChild(iconWrap);
+      banner.appendChild(msg);
+      banner.appendChild(closeBtn);
+      dlGrid.parentNode.insertBefore(banner, dlGrid);
+    }
+
+    var copy = getWechatBannerCopy(activeLang);
+    var textEl = banner.querySelector('.wechat-banner-text');
+    var btnEl = banner.querySelector('.wechat-banner-close');
+    if (textEl) textEl.textContent = copy.text;
+    if (btnEl) btnEl.setAttribute('aria-label', copy.dismiss);
+  }
+
   function applyLang(nextLang, persist) {
     captureOriginals();
     var target = normalizeLang(nextLang);
     var mySeq = ++langLoadSeq;
     var btn = document.getElementById('btnLangMenu');
     if (btn && target !== 'en') btn.setAttribute('aria-busy', 'true');
+    if (!hasAppliedInitialLang) {
+      document.documentElement.lang = target;
+    }
 
     loadLangPack(target).then(function (pack) {
       if (mySeq !== langLoadSeq) return;
@@ -542,6 +611,7 @@
       renderPreview(activePreview);
       highlightVisitorOS();
       syncAppLinks(lang);
+      updateWechatBanner(lang);
 
       if (persist !== false && !loadFailed) {
         try { localStorage.setItem('pdf_ofd_site_lang', lang); } catch (_) {}
@@ -933,7 +1003,7 @@
           var pack = getPack(lang);
           var strings = (pack && pack.strings) || {};
           if (copyStatusLive) {
-            var liveMsg = strings.copied_sha_live || strings.copied_sha || 'SHA-256 copied';
+            var liveMsg = strings.copied_sha || 'SHA-256 copied';
             copyStatusLive.textContent = '';
             setTimeout(function () { copyStatusLive.textContent = liveMsg; }, 20);
           }
@@ -964,18 +1034,19 @@
     try {
       saved = localStorage.getItem('pdf_ofd_site_lang');
     } catch (_) {}
+    var initialLang = 'en';
     if (urlLang) {
-      var normUrl = normalizeLang(urlLang);
-      if (normUrl !== 'en') applyLang(normUrl, false);
-      else hasAppliedInitialLang = true;
+      initialLang = normalizeLang(urlLang);
     } else if (saved) {
-      var normSaved = normalizeLang(saved);
-      if (normSaved !== 'en') applyLang(normSaved, false);
-      else hasAppliedInitialLang = true;
+      initialLang = normalizeLang(saved);
     } else {
-      var normNav = detectBrowserLang();
-      if (normNav !== 'en') applyLang(normNav, false);
-      else hasAppliedInitialLang = true;
+      initialLang = detectBrowserLang();
+    }
+    updateWechatBanner(initialLang);
+    if (initialLang !== 'en') {
+      applyLang(initialLang, false);
+    } else {
+      hasAppliedInitialLang = true;
     }
   }
 

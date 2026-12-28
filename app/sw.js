@@ -1,6 +1,6 @@
 /* PDF-OFD Pro v1.5.3 - 100% Offline Chromebook (ChromeOS) Service Worker */
 /* Auto-generated manifest placeholders are filled by pdf_studio/build_chromebook.py */
-const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.3-e2445c96cf';
+const CACHE_NAME = 'pdfofd-pro-chromebook-v1.5.3-1fab0a9bea';
 const CORE_PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
@@ -253,7 +253,7 @@ self.addEventListener('install', (event) => {
       await Promise.all(
         coreUrls.map(async (assetUrl) => {
           try {
-            const resp = await fetch(assetUrl, { cache: 'no-cache' });
+            const resp = await fetch(assetUrl, { cache: 'reload' });
             if (!resp || !resp.ok) {
               failed.push(assetUrl);
               return;
@@ -267,7 +267,6 @@ self.addEventListener('install', (event) => {
       if (failed.length) {
         throw new Error(`Core precache failed for: ${failed.join(', ')}`);
       }
-      await self.skipWaiting();
     })()
   );
 });
@@ -319,7 +318,7 @@ function warmCacheAll() {
               cached += 1;
               return;
             }
-            const resp = await fetch(assetUrl, { cache: 'no-cache' });
+            const resp = await fetch(assetUrl, { cache: 'reload' });
             if (resp && resp.ok) {
               await cache.put(assetUrl, resp);
               cached += 1;
@@ -348,16 +347,32 @@ async function cacheLangPack(lang) {
     const cache = await caches.open(CACHE_NAME);
     const hit = await cache.match(assetUrl, { ignoreSearch: true });
     if (hit) return;
-    const resp = await fetch(assetUrl, { cache: 'no-cache' });
+    const resp = await fetch(assetUrl, { cache: 'reload' });
     if (resp && resp.ok) {
       await cache.put(assetUrl, resp);
     }
   } catch (_) {}
 }
 
+function fetchFresh(req) {
+  try {
+    return fetch(new Request(req, { cache: 'reload' }));
+  } catch (_) {
+    try {
+      return fetch(new Request(req.url, { cache: 'reload', credentials: req.credentials }));
+    } catch (__) {
+      return fetch(req);
+    }
+  }
+}
+
 self.addEventListener('message', (event) => {
   const data = event && event.data;
   if (!data || typeof data.type !== 'string') return;
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
   if (data.type === 'WARM_CACHE_ALL') {
     event.waitUntil(warmCacheAll());
   } else if (data.type === 'CACHE_LANG') {
@@ -397,7 +412,7 @@ self.addEventListener('fetch', (event) => {
       caches.open(CACHE_NAME).then((cache) =>
         cache.match('./index.html', { ignoreSearch: true }).then((cached) => {
           if (cached) return cached;
-          return fetch(req)
+          return fetchFresh(req)
             .then((resp) => {
               if (resp && resp.ok) {
                 cache.put('./index.html', resp.clone()).catch(() => {});
@@ -416,7 +431,7 @@ self.addEventListener('fetch', (event) => {
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(req, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
-        return fetch(req)
+        return fetchFresh(req)
           .then((resp) => {
             if (resp && resp.ok && resp.type === 'basic') {
               cache.put(req, resp.clone()).catch(() => {});

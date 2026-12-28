@@ -280,6 +280,9 @@ let activePickReqId = null;
 let pendingSaveFilename = '';
 let pendingSaveClearsDirty = false;
 let saveInProgress = false;
+let saveInProgressTimer = null;
+let saveOpSeq = 0;
+let lastCompletedSaveSeq = 0;
 let transferSeq = 0;
 let ocrReqSeq = 0;
 let ocrBusy = false;
@@ -305,6 +308,26 @@ function setSaveButtonsDisabled(disabled) {
     const el = $(id);
     if (el) el.disabled = Boolean(disabled);
   }
+}
+
+function clearSaveInProgress() {
+  if (saveInProgressTimer) {
+    clearTimeout(saveInProgressTimer);
+    saveInProgressTimer = null;
+  }
+  saveInProgress = false;
+  setSaveButtonsDisabled(false);
+}
+
+function armSaveInProgressFallback(timeoutMs = 45000) {
+  if (saveInProgressTimer) {
+    clearTimeout(saveInProgressTimer);
+  }
+  saveInProgressTimer = setTimeout(() => {
+    saveInProgressTimer = null;
+    saveInProgress = false;
+    setSaveButtonsDisabled(false);
+  }, timeoutMs);
 }
 
 function hasUnsavedGradeMarks() {
@@ -487,6 +510,8 @@ window.__pdfOfdOcrResult = window.__pdfOfdOnOcrResult;
 
 // 4. Native -> JS: Save / Share completion callback
 window.__pdfOfdOnSaveResult = function __pdfOfdOnSaveResult(ok, msg, mode) {
+  lastCompletedSaveSeq = saveOpSeq;
+  clearSaveInProgress();
   const detail = msg != null ? String(msg).trim() : '';
   const opMode = String(mode || '').trim().toLowerCase();
   const fallbackName = pendingSaveFilename;
@@ -784,6 +809,8 @@ const NativeBridge = {
       ? new TextEncoder().encode(bytesOrStr)
       : (bytesOrStr instanceof Uint8Array ? bytesOrStr : new Uint8Array(bytesOrStr));
     if (b) {
+      const mySaveSeq = ++saveOpSeq;
+      let awaitingNativeCallback = false;
       saveInProgress = true;
       setSaveButtonsDisabled(true);
       try {
@@ -805,6 +832,10 @@ const NativeBridge = {
           }
         }
         if (await sendNativeChunkedOrBase64(b, 'save', filename, mime, bytes)) {
+          if (lastCompletedSaveSeq !== mySaveSeq) {
+            awaitingNativeCallback = true;
+            armSaveInProgressFallback(45000);
+          }
           return 'native';
         }
         pendingSaveFilename = '';
@@ -815,8 +846,9 @@ const NativeBridge = {
         showToast(`Save failed: ${err && err.message ? err.message : err}`, 'error');
         return 'error';
       } finally {
-        saveInProgress = false;
-        setSaveButtonsDisabled(false);
+        if (!awaitingNativeCallback) {
+          clearSaveInProgress();
+        }
       }
     }
     triggerBrowserDownload(filename, mime, bytes);
@@ -833,6 +865,8 @@ const NativeBridge = {
       ? new TextEncoder().encode(bytesOrStr)
       : (bytesOrStr instanceof Uint8Array ? bytesOrStr : new Uint8Array(bytesOrStr));
     if (b) {
+      const mySaveSeq = ++saveOpSeq;
+      let awaitingNativeCallback = false;
       saveInProgress = true;
       setSaveButtonsDisabled(true);
       try {
@@ -854,6 +888,10 @@ const NativeBridge = {
           }
         }
         if (await sendNativeChunkedOrBase64(b, 'share', filename, mime, bytes)) {
+          if (lastCompletedSaveSeq !== mySaveSeq) {
+            awaitingNativeCallback = true;
+            armSaveInProgressFallback(45000);
+          }
           return 'native';
         }
         pendingSaveFilename = '';
@@ -862,8 +900,9 @@ const NativeBridge = {
         showToast(`Share failed: ${err && err.message ? err.message : err}`, 'error');
         return 'error';
       } finally {
-        saveInProgress = false;
-        setSaveButtonsDisabled(false);
+        if (!awaitingNativeCallback) {
+          clearSaveInProgress();
+        }
       }
     }
     const bareMime = stripMimeParams(mime);

@@ -328,18 +328,27 @@
 
   const CORE_CACHED_LANGS = new Set(['en', 'zh-Hans', 'zh-Hant', 'ru']);
   const LANG_CODE_RE = /^[A-Za-z0-9_-]{2,12}$/;
+  const SW_RELOADED_KEY = 'pdfofd_sw_reloaded_v';
   let activeSwReg = null;
+  let lastWarmedSw = null;
+  let warmTimer = null;
+  let pendingUpdateWorker = null;
+  let reloadingForUpdate = false;
+  let controllerReloadDone = false;
 
   function normalizeLangCode(raw) {
     const c = String(raw || '').trim();
     if (!c) return '';
     if (c === 'yue' || /^yue[-_]/i.test(c) || /^zh[-_]yue/i.test(c)) return 'yue';
-    if (c === 'zh' || /^zh[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
-    if (/^zh[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+    if (/^(zh|cmn)[-_](cn|sg|hans)/i.test(c) || /^zh[-_]cmn[-_](cn|sg|hans)/i.test(c)) return 'zh-Hans';
+    if (/^(zh|cmn)[-_](tw|hk|mo|hant)/i.test(c) || /^zh[-_]cmn[-_](tw|hk|mo|hant)/i.test(c)) return 'zh-Hant';
+    if (c === 'zh' || c === 'cmn') return 'zh-Hans';
     const base = c.toLowerCase().split(/[-_]/)[0];
-    if (base === 'zh') return 'zh-Hans';
+    if (base === 'zh' || base === 'cmn') return 'zh-Hans';
     if (base === 'fil') return 'tl';
     if (base === 'in') return 'id';
+    if (base === 'jw') return 'jv';
+    if (base === 'mo') return 'ro';
     if (base === 'nb' || base === 'nn') return 'no';
     if (base === 'iw') return 'he';
     if (base === 'sh') return 'sr';
@@ -363,9 +372,18 @@
       if (normSaved) return normSaved;
     } catch (_) {}
     try {
+      const siteLang = localStorage.getItem('pdf_ofd_site_lang');
+      const normSite = normalizeLangCode(siteLang);
+      if (normSite) return normSite;
+    } catch (_) {}
+    try {
       const navList = Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages
+        ? [...navigator.languages]
         : (navigator.language ? [navigator.language] : []);
+      if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+        const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+        if (intlLocale) navList.push(intlLocale);
+      }
       for (const tag of navList) {
         const normNav = normalizeLangCode(tag);
         if (normNav) return normNav;
@@ -381,6 +399,101 @@
     if (sw && typeof sw.postMessage === 'function') {
       try { sw.postMessage({ type: 'CACHE_LANG', lang: code }); } catch (_) {}
     }
+  }
+
+  function warmActiveServiceWorker(sw, delayMs) {
+    if (!sw || typeof sw.postMessage !== 'function') return;
+    if (lastWarmedSw === sw) return;
+    lastWarmedSw = sw;
+    swAllCached = false;
+    // Immediately prioritize caching the active or detected language pack
+    postCacheLang(getActiveLang(), sw);
+    if (warmTimer) {
+      clearTimeout(warmTimer);
+      warmTimer = null;
+    }
+    const wait = typeof delayMs === 'number' ? delayMs : 400;
+    warmTimer = setTimeout(() => {
+      warmTimer = null;
+      try { sw.postMessage({ type: 'WARM_CACHE_ALL' }); } catch (_) {}
+    }, wait);
+  }
+
+  function isDocumentOpen() {
+    try {
+      return Boolean(
+        window.__PDF_OFD_MOBILE__ &&
+        typeof window.__PDF_OFD_MOBILE__.getState === 'function' &&
+        window.__PDF_OFD_MOBILE__.getState().docKind !== 'none'
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function triggerSwUpdateReload(worker) {
+    const target = worker || pendingUpdateWorker || (activeSwReg && activeSwReg.waiting);
+    if (!target) return;
+    pendingUpdateWorker = target;
+    reloadingForUpdate = true;
+    try { sessionStorage.setItem(SW_RELOADED_KEY, APP_VERSION); } catch (_) {}
+    if (target.state === 'activated') {
+      if (!controllerReloadDone) {
+        controllerReloadDone = true;
+        window.location.reload();
+      }
+      return;
+    }
+    try { target.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+  }
+
+  function showUpdateReadyPill(worker) {
+    pendingUpdateWorker = worker;
+    let pill = document.getElementById('chromeosUpdatePill');
+    if (!pill) {
+      pill = document.createElement('button');
+      pill.id = 'chromeosUpdatePill';
+      pill.type = 'button';
+      pill.className = 'chromeos-install-btn';
+      pill.setAttribute('data-no-i18n', 'true');
+      pill.setAttribute('aria-label', 'Update ready - Reload');
+      pill.title = 'Apply app update and reload';
+      pill.textContent = 'Update ready - Reload';
+      pill.style.borderColor = 'rgba(16, 185, 129, 0.55)';
+      pill.style.background = 'rgba(16, 185, 129, 0.18)';
+      pill.addEventListener('click', () => {
+        pill.disabled = true;
+        pill.textContent = 'Updating...';
+        triggerSwUpdateReload(pendingUpdateWorker);
+      });
+      const topActions = document.querySelector('.top-actions');
+      if (topActions) {
+        topActions.insertBefore(pill, topActions.firstChild);
+      } else if (document.body) {
+        pill.style.position = 'fixed';
+        pill.style.right = '16px';
+        pill.style.bottom = '76px';
+        pill.style.zIndex = '2500';
+        document.body.appendChild(pill);
+      }
+    }
+    pill.hidden = false;
+    pill.disabled = false;
+    pill.textContent = 'Update ready - Reload';
+  }
+
+  function handleWaitingWorker(worker) {
+    if (!worker) return;
+    pendingUpdateWorker = worker;
+    let alreadyReloaded = false;
+    try {
+      alreadyReloaded = Boolean(sessionStorage.getItem(SW_RELOADED_KEY));
+    } catch (_) {}
+    if (!isDocumentOpen() && !alreadyReloaded) {
+      triggerSwUpdateReload(worker);
+      return;
+    }
+    showUpdateReadyPill(worker);
   }
 
   async function registerOfflineServiceWorker() {
@@ -415,6 +528,17 @@
     });
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloadingForUpdate) {
+        if (!controllerReloadDone) {
+          controllerReloadDone = true;
+          window.location.reload();
+        }
+        return;
+      }
+      const activeSw = navigator.serviceWorker.controller || (activeSwReg && activeSwReg.active);
+      if (activeSw) {
+        warmActiveServiceWorker(activeSw, 300);
+      }
       if (hadInitialController && !updateToastShown) {
         updateToastShown = true;
         showShellToast('App updated - reload when ready');
@@ -423,7 +547,10 @@
     });
 
     try {
-      const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+      const reg = await navigator.serviceWorker.register('./sw.js', {
+        scope: './',
+        updateViaCache: 'none',
+      });
       activeSwReg = reg;
       const markCoreReady = () => {
         swOfflineReady = true;
@@ -434,12 +561,18 @@
       if (reg.active) {
         markCoreReady();
       }
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        handleWaitingWorker(reg.waiting);
+      }
       reg.addEventListener('updatefound', () => {
         const installing = reg.installing;
         if (!installing) return;
         installing.addEventListener('statechange', () => {
-          if (installing.state === 'activated') {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            handleWaitingWorker(installing);
+          } else if (installing.state === 'activated') {
             markCoreReady();
+            warmActiveServiceWorker(installing, 300);
           }
         });
       });
@@ -447,14 +580,8 @@
         if (readyReg) activeSwReg = readyReg;
         markCoreReady();
         const sw = navigator.serviceWorker.controller || (readyReg && readyReg.active) || reg.active;
-        if (sw && typeof sw.postMessage === 'function') {
-          // Immediately prioritize caching the active or detected language pack
-          postCacheLang(getActiveLang(), sw);
-          // Gently warm-cache core assets, standard fonts & CJK CMaps in idle background (extra language packs cache on demand via CACHE_LANG)
-          setTimeout(() => {
-            try { sw.postMessage({ type: 'WARM_CACHE_ALL' }); } catch (_) {}
-          }, 2500);
-        }
+        // Gently warm-cache core assets, standard fonts & CJK CMaps in idle background (extra language packs cache on demand via CACHE_LANG)
+        warmActiveServiceWorker(sw, 2500);
       }).catch(() => {});
     } catch (_) {
       // Non-fatal in private browsing or file:// preview

@@ -272,7 +272,7 @@ async function loadLangPack(lang) {
   if (!lang || ['en', 'zh-Hans', 'zh-Hant', 'ru'].includes(lang)) return null;
   if (DYNAMIC_PACKS[lang]) return DYNAMIC_PACKS[lang];
   if (!PACK_LOADERS[lang]) {
-    PACK_LOADERS[lang] = import(`./i18n_${lang}.js`)
+    PACK_LOADERS[lang] = import(`./i18n_${lang}.js?v=1.5.3`)
       .then((mod) => {
         DYNAMIC_PACKS[lang] = { DICT: mod.DICT || {}, translatePattern: mod.translatePattern || null };
         return DYNAMIC_PACKS[lang];
